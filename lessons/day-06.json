@@ -1,34 +1,38 @@
 {
  "day": 6,
- "title": "Visuals: the right chart, built and formatted",
- "subtitle": "Pick the chart that answers the question, build a full Overview page and make it look professional with the Format pane.",
+ "title": "Format visuals like a pro",
+ "subtitle": "Use the Format pane, Format painter, Align and themes to turn a crowded page into a clean, readable report.",
  "phase": "Visuals and interactivity",
  "level": "Intermediate",
  "minutes": 105,
- "goal": "By the end of today you can choose the right visual for a business question, build cards, line, column, donut, treemap, matrix and table visuals on your model, and format them with titles, data labels, display units, colours, sorting and alignment.",
- "you_will_build": "A new Overview page with four headline cards, a 2024 vs 2025 monthly trend, sales by region and channel, a store-by-year matrix, a product table and a category treemap, all formatted consistently.",
- "builds_on": "Day 1 (adding visuals, the Visualizations pane, Sum vs Count) and Day 5 (the Date table with sorted months and the star-schema relationships that make every chart split correctly).",
+ "goal": "By the end of today you can find any setting in the Format visual pane, set titles, data labels, display units, axes, legends, gridlines and colours, frame visuals with background, border and shadow, copy styles with Format painter, line visuals up with Align, and set the page canvas and a theme.",
+ "you_will_build": "A polished Overview page: clear titles on every visual, readable K and M numbers, a highlighted 2025 line, consistent card styles, aligned rows, a soft page background and one theme across the report.",
+ "builds_on": "Day 5 (the ten visuals on the Overview page and the Visualizations pane) and Day 1 (selecting, moving and resizing visuals). Formatting never changes the numbers you checked yesterday; it only changes how they look.",
  "files": [],
  "plan": [
   {
    "minutes": 15,
-   "label": "Which chart for which question"
+   "label": "Tour the Format pane"
+  },
+  {
+   "minutes": 20,
+   "label": "Titles, data labels and display units"
+  },
+  {
+   "minutes": 20,
+   "label": "Axes, legend, gridlines and colours"
   },
   {
    "minutes": 15,
-   "label": "Tour the Visualizations pane: Build, Format, Analytics"
+   "label": "Frame each visual: background, border, shadow, size"
   },
   {
-   "minutes": 25,
-   "label": "Build the Overview page: cards and trends"
+   "minutes": 15,
+   "label": "Format painter, align and distribute"
   },
   {
-   "minutes": 20,
-   "label": "Add parts-of-a-whole and detail visuals"
-  },
-  {
-   "minutes": 20,
-   "label": "Format like a pro: titles, labels, colours, sort, align"
+   "minutes": 10,
+   "label": "Page canvas and themes"
   },
   {
    "minutes": 10,
@@ -37,12 +41,16 @@
  ],
  "terms": [
   {
-   "term": "Legend",
-   "meaning": "The colour key of a chart. A field in the Legend well splits each bar or line into one colour per value, for example one line per Year."
+   "term": "Format visual pane",
+   "meaning": "The paintbrush part of the Visualizations pane. Every look-and-feel setting of the selected visual lives here."
   },
   {
-   "term": "Category axis and value axis",
-   "meaning": "The category axis holds the labels you group by (months, regions). The value axis holds the numbers (sales). In a column chart they are X and Y; in a bar chart they swap."
+   "term": "Visual tab and General tab",
+   "meaning": "The two tabs of the Format visual pane. Visual = things inside the chart (axes, labels, colours). General = the frame around it (title, background, border, size)."
+  },
+  {
+   "term": "Formatting card",
+   "meaning": "One collapsible section of the Format pane, such as Data labels or Title. Click its name or arrow to expand it; many have an on/off switch."
   },
   {
    "term": "Data labels",
@@ -50,367 +58,92 @@
   },
   {
    "term": "Display units",
-   "meaning": "How big numbers are shortened: Auto, None, Thousands (K), Millions (M), Billions. 2,470,158 shown in Millions with 2 decimals is 2.47M (about 24.7 lakh)."
+   "meaning": "How big numbers are shortened: Auto, None, Thousands (K), Millions (M), Billions. 2,470,158 in Millions with 2 decimals is 2.47M, about 24.7 lakh."
   },
   {
-   "term": "Line chart",
-   "meaning": "A chart that joins points in order, best for showing change over time."
+   "term": "Value decimal places",
+   "meaning": "How many digits after the decimal point a label shows. 1.48M has 2; 254K has 0."
   },
   {
-   "term": "Donut chart",
-   "meaning": "A pie chart with a hole. Shows each part's share of a whole. Only readable with a few slices."
+   "term": "Gridlines (in a chart)",
+   "meaning": "The faint lines behind a chart that line up with the axis values. Fewer, lighter gridlines make a chart cleaner."
   },
   {
-   "term": "Treemap",
-   "meaning": "Nested rectangles sized by value. Good for parts of a whole when there are many categories or two levels (category, then product)."
-  },
-  {
-   "term": "Matrix",
-   "meaning": "A table with row and column groupings and subtotals, like an Excel pivot table. Best for exact numbers across two dimensions."
+   "term": "Effects",
+   "meaning": "The General tab card that holds a visual's background colour, border and shadow."
   },
   {
    "term": "Format painter",
-   "meaning": "A tool that copies the formatting of one visual and pastes it onto another, like the paintbrush in Word or Excel."
+   "meaning": "A Home tab button that copies one visual's formatting onto another, like the paintbrush in Word or Excel."
   },
   {
-   "term": "Analytics pane",
-   "meaning": "The third tab of the Visualizations pane. Adds reference lines such as average, minimum, maximum or a constant target line to some charts."
+   "term": "Align and distribute",
+   "meaning": "Format tab commands that line selected visuals up along an edge (align) or space them evenly (distribute)."
   },
   {
-   "term": "Focus mode",
-   "meaning": "A button in a visual's header that blows one visual up to fill the canvas. Click Back to report to return."
+   "term": "Canvas settings",
+   "meaning": "Page-level settings: page size and shape (16:9 by default), background colour and wallpaper. Shown in the Format pane when no visual is selected."
+  },
+  {
+   "term": "Theme",
+   "meaning": "A report-wide style: colour palette, fonts and default visual look. Change it in one place (View > Themes) and every visual follows."
+  },
+  {
+   "term": "Reset to default",
+   "meaning": "A link at the bottom of each formatting card that undoes your changes in that card and goes back to the theme's look."
   }
  ],
  "sections": [
   {
-   "title": "Which chart for which question",
+   "title": "Tour the Format pane",
    "minutes": 15,
-   "in_one_line": "Start from the question, not the chart: each common business question has a chart that answers it best.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Beginners pick a chart because it looks nice. Professionals ask: what question will the reader ask, and which shape answers it at a glance? Use this table every time you add a visual."
-    },
-    {
-     "type": "table",
-     "head": [
-      "Question the reader asks",
-      "Best visual",
-      "Why",
-      "Avoid"
-     ],
-     "rows": [
-      [
-       "What is the one big number?",
-       "Card",
-       "Shows a single value large and clear",
-       "A chart with one bar"
-      ],
-      [
-       "How did it change over time?",
-       "Line chart (or area chart)",
-       "The eye follows the slope",
-       "Pie or donut"
-      ],
-      [
-       "Which item is biggest? (few items)",
-       "Column chart",
-       "Bars on a common baseline are easy to compare",
-       "3D charts"
-      ],
-      [
-       "Which item is biggest? (long names or many items)",
-       "Bar chart (horizontal)",
-       "Long labels fit on the left",
-       "Crowded column chart"
-      ],
-      [
-       "What share of the whole? (2 to 5 parts)",
-       "Donut or pie",
-       "Parts adding to 100% are obvious",
-       "Donut with 10+ slices"
-      ],
-      [
-       "Share of the whole with many parts or two levels",
-       "Treemap",
-       "Rectangles can nest category then product",
-       "Pie"
-      ],
-      [
-       "Exact numbers across two dimensions",
-       "Matrix",
-       "Rows, columns and subtotals like a pivot",
-       "A chart when people need the figure"
-      ],
-      [
-       "A detailed list to scan",
-       "Table",
-       "Sortable rows and columns",
-       "A chart"
-      ],
-      [
-       "Where is it happening?",
-       "Map (optional)",
-       "Location makes patterns visible",
-       "Map when location is not the point"
-      ],
-      [
-       "Do two numbers move together?",
-       "Scatter chart",
-       "Each dot is an item, placed by two measures",
-       "Two separate bar charts"
-      ],
-      [
-       "Are we on target? How did we get from A to B?",
-       "KPI, gauge, waterfall (Day 11)",
-       "Built for targets and bridges",
-       "Plain bar"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "A good test",
-     "text": "Cover the title. If a colleague can still tell what the chart is about in five seconds, it is the right chart."
-    },
-    {
-     "type": "p",
-     "text": "Today's Overview page answers these questions for Kettle & Co: How much did we sell and earn? How did sales move month by month, this year vs last? Which regions and channels matter most? Which stores and products lead?"
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Connect the dots",
-     "text": "Every chart today slices Sales by a dimension: 'Date' (Day 5), Stores, Products. That only works because of the relationships you built yesterday. Numbers today are both years together (no Year slicer yet); Day 7 adds slicers and filters."
-    },
-    {
-     "type": "check",
-     "text": "Quick self-test: for How has delivery grown each month? you should answer line chart; for What share of sales is UPI? you should answer donut."
-    }
-   ]
-  },
-  {
-   "title": "Tour the Visualizations pane: Build, Format, Analytics",
-   "minutes": 15,
-   "in_one_line": "Learn the three tabs of the Visualizations pane and where every formatting option lives.",
+   "in_one_line": "Learn where formatting lives: the Visual and General tabs, formatting cards, the search box and Reset to default.",
    "blocks": [
     {
      "type": "steps",
      "items": [
-      "Open **KettleCo.pbix** and go to **Report view** (the bar chart icon at the top of the left icon bar).",
-      "Double-click your Day 1 page tab **Overview** at the bottom and rename it **Day 1 practice**. We keep it as a sandbox.",
-      "Click the **+** next to the page tabs to add a new page. Double-click its tab and name it **Overview**. This is the page you will keep improving on Days 7, 11 and 13.",
-      "On the right, make sure the **Visualizations** pane and **Data** pane are open. If they are collapsed, click the << arrow at their top, or use the pane switcher on the far right edge."
+      "Open **KettleCo.pbix** and go to the **Overview** page in **Report view**.",
+      "Click the **line chart** once to select it (a frame with handles appears).",
+      "In the **Visualizations** pane, click the second small icon under the gallery: the **Format visual** paintbrush.",
+      "Click the **Visual** tab at the top of the pane, then the **General** tab, and scroll through each to see the list of cards.",
+      "Click empty canvas so nothing is selected. Notice the pane now says **Format page** and shows page settings instead."
      ]
     },
     {
      "type": "screen",
-     "label": "Visualizations pane",
+     "label": "Format visual pane",
      "areas": [
       {
-       "name": "Visual gallery",
-       "where": "top",
-       "what": "Small icons for each visual type: bar, column, line, area, pie, donut, treemap, map, card, table, matrix, slicer and more. Hover to see each name."
-      },
-      {
-       "name": "Build visual",
-       "where": "first small icon under the gallery",
-       "what": "Shows the wells (X-axis, Y-axis, Legend, Values, Tooltips...) for the selected visual. You drag fields here."
-      },
-      {
-       "name": "Format visual",
-       "where": "second small icon, a paintbrush",
-       "what": "All formatting, in two tabs: Visual (axes, legend, colours, data labels) and General (title, background, border, size, alt text)."
-      },
-      {
-       "name": "Analytics",
-       "where": "third small icon, a magnifying glass over a chart",
-       "what": "Reference lines: constant line, average, min, max, and on some charts trend line or forecast."
-      },
-      {
        "name": "Search box",
-       "where": "top of the Format visual tab",
-       "what": "Type a setting name such as data labels to jump straight to it."
+       "where": "very top",
+       "what": "Type a setting name, for example display units, and only matching settings stay visible. The fastest way to find anything."
       },
       {
-       "name": "Drill through",
-       "where": "bottom of Build visual",
-       "what": "Used on Day 12 for drill-through pages. Ignore for now."
+       "name": "Visual tab",
+       "where": "first tab under the search box",
+       "what": "Settings inside the chart. For a line chart: X-axis, Y-axis, Legend, Gridlines, Lines, Markers, Data labels, Plot area background. The list changes with the visual type."
+      },
+      {
+       "name": "General tab",
+       "where": "second tab",
+       "what": "Settings for the frame, the same for every visual: Properties (size, position, padding), Title, Effects (background, border, shadow), Header icons, Tooltips, Alt text."
+      },
+      {
+       "name": "Formatting cards",
+       "where": "the list in each tab",
+       "what": "Each card has a name, a > arrow to expand it and often an on/off switch. Expanded cards can have sub-sections, for example Data labels > Options, Values, Background."
+      },
+      {
+       "name": "Reset to default",
+       "where": "bottom of an expanded card",
+       "what": "Undoes your changes in that card only."
+      },
+      {
+       "name": "Format page",
+       "where": "shown when nothing is selected",
+       "what": "Page information, Canvas settings, Canvas background, Wallpaper, Filter pane. Used in the last section today."
       }
      ]
-    },
-    {
-     "type": "p",
-     "text": "Each field you drop into a well has a small dropdown arrow. It lets you switch Sum, Average, Count, Count (Distinct) or Don't summarize, and choose **Rename for this visual**, which changes the label only in this visual (for example Sum of SalesAmount becomes Sales)."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "On-object buttons",
-     "text": "Some versions show small floating buttons next to a selected visual (Add data, Format). They open the same wells and format settings as the pane. Use whichever you prefer; this lesson uses the pane because it is the same in every version."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Measures come on Day 8",
-     "text": "Today you drag columns straight into wells and Power BI sums them automatically (an implicit sum). On Day 8 you replace these with proper named measures such as Total Sales. Everything you build today will keep working."
-    },
-    {
-     "type": "check",
-     "text": "What you should see: two pages at the bottom, Day 1 practice and Overview; the empty Overview canvas is selected, and clicking the paintbrush shows Format page settings because no visual is selected yet."
-    }
-   ]
-  },
-  {
-   "title": "Build the Overview page: cards and trends",
-   "minutes": 25,
-   "in_one_line": "Put four headline numbers across the top and the monthly trend and region comparison in the middle.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A common dashboard layout: big numbers along the top, trends in the middle, detail at the bottom. Plan your canvas like this before clicking."
-    },
-    {
-     "type": "table",
-     "head": [
-      "Area of the canvas",
-      "Visuals"
-     ],
-     "rows": [
-      [
-       "Top strip (about one sixth of the height)",
-       "4 cards side by side"
-      ],
-      [
-       "Middle (about one third)",
-       "Line chart (left two thirds) and column chart by region (right third)"
-      ],
-      [
-       "Bottom (the rest)",
-       "Donut, treemap, matrix and product table, four across"
-      ]
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click an empty part of the canvas. In the gallery click the **Card** icon (a box with 123). An empty card appears.",
-      "Drag **Sales[SalesAmount]** from the Data pane onto the card (or into its **Fields** well).",
-      "Drag the card to the top left and shrink it to about a quarter of the page width.",
-      "Click empty canvas, add another card with **Sales[Profit]**.",
-      "Add a third card with **Sales[Quantity]**.",
-      "Add a fourth card with **Sales[OrderID]**. In its well, click the arrow next to the field and choose **Count (Distinct)**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: four cards reading about 4.49M (sales), 3.24M (profit), 38.81K (units, exactly 38,810) and 15.29K (orders, exactly 15,291). These are both years together. Cards shorten big numbers with K and M; 4.49M is about 45 lakh rupees."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Card or Card (new)?",
-     "text": "Newer builds have a redesigned Card and may list the old one as Card (legacy), or the other way round. Either works today. The formatting section names are slightly different (Callout value vs Callout values)."
-    },
-    {
-     "type": "p",
-     "text": "Now the trend. A line chart by month with one line per year answers Are we doing better than last year?"
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click empty canvas. Click the **Line chart** icon (a zig-zag line).",
-      "Drag **'Date'[Month]** to **X-axis**.",
-      "Drag **Sales[SalesAmount]** to **Y-axis**.",
-      "Drag **'Date'[Year]** to **Legend**.",
-      "Resize it to fill the left two thirds of the middle band.",
-      "If the months are out of order: hover over the chart, click **More options** (...) in the top-right header > **Sort axis** > **Month**, then **Sort ascending**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: two lines labelled 2024 and 2025, Jan to Dec. The 2025 line is above 2024 in every month. Both dip around April and May (May 2024 is the lowest point at about 103K) and peak in December (Dec 2025 about 254K, Dec 2024 about 219K)."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click empty canvas. Click the **Clustered column chart** icon (vertical bars).",
-      "Drag **Stores[Region]** to **X-axis** and **Sales[SalesAmount]** to **Y-axis**.",
-      "Place it in the right third of the middle band."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: four columns, tallest first: South about 1.48M, West about 1.32M, North about 1.16M, East about 0.54M. If every column is the same height, the Sales to Stores relationship is missing (Day 5)."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why Month from the Date table, not Sales[OrderDate]?",
-     "text": "'Date'[Month] is sorted by MonthNo and is shared by Sales, Returns and Targets, so the same month axis works for any fact. That is the payoff of Day 5."
-    }
-   ]
-  },
-  {
-   "title": "Add parts-of-a-whole and detail visuals",
-   "minutes": 20,
-   "in_one_line": "Fill the bottom row with a donut by channel, a category treemap, a store-by-year matrix and a product table.",
-   "blocks": [
-    {
-     "type": "steps",
-     "items": [
-      "**Donut.** Click empty canvas, click the **Donut chart** icon (a ring). Drag **Sales[Channel]** to **Legend** and **Sales[SalesAmount]** to **Values**. Place it bottom left.",
-      "**Treemap.** Click empty canvas, click the **Treemap** icon (rectangles). Drag **Products[Category]** to **Category** and **Sales[SalesAmount]** to **Values**. Optional: drag **Products[Product]** to **Details** to see products inside each category.",
-      "**Matrix.** Click empty canvas, click the **Matrix** icon. Drag **Stores[StoreName]** to **Rows**, **'Date'[Year]** to **Columns**, **Sales[SalesAmount]** to **Values**.",
-      "**Table.** Click empty canvas, click the **Table** icon. Drag in, in this order: **Products[Product]**, **Products[Category]**, **Sales[Quantity]**, **Sales[SalesAmount]**, **Sales[Profit]**.",
-      "In the table, click the **Sum of SalesAmount** column header once or twice until it sorts highest first (a small arrow shows the direction)."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see in the donut: three slices, Dine-in about 48%, Takeaway about 31%, Delivery about 20%. In the treemap Coffee is the biggest rectangle (about 1.90M), then Tea, Snacks, Desserts and Merchandise smallest."
-    },
-    {
-     "type": "check",
-     "text": "What you should see in the matrix: 12 store rows and columns 2024, 2025 and Total. The Total row reads 2,022,784.40 | 2,470,158.10 | 4,492,942.50. Kettle & Co Bandra shows 268,567.50 for 2024 and 336,571.10 for 2025. Salt Lake's 2024 value (63,330.00) is small because it opened in June 2024."
-    },
-    {
-     "type": "check",
-     "text": "What you should see in the table: 20 products, Hazelnut Frappe at the top with 2,288 units, 505,154.00 sales and 358,722.00 profit."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Rename for this visual",
-     "text": "Sum of SalesAmount is an ugly label. In the matrix's Values well, double-click the field (or click its arrow > **Rename for this visual**) and type **Sales**. It changes only this visual, not the column."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "The matrix is a pivot: `SELECT StoreName, Year, SUM(SalesAmount) ... GROUP BY ROLLUP(StoreName), Year`, with the column headers coming from Year. Power BI writes this query for you through the relationships."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Optional: map",
-     "text": "Add a **Map** visual with **Stores[City]** in **Location** and **Sales[SalesAmount]** in **Bubble size**. If the map icon shows a message that maps are disabled, look in **File** > **Options and settings** > **Options** > **GLOBAL** > **Security** for a Map and Filled Map visuals option. If your organisation has turned maps off, simply skip it."
-    },
-    {
-     "type": "check",
-     "text": "What you should see now: 10 visuals on the page. It looks crowded and unformatted. The next section fixes that."
-    }
-   ]
-  },
-  {
-   "title": "Format like a pro: titles, labels, colours, sort, align",
-   "minutes": 20,
-   "in_one_line": "Use the Format visual pane to add clear titles, readable numbers and consistent colours, then line everything up.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Select a visual first, then click the **Format visual** paintbrush. Settings are in two tabs: **Visual** (things inside the chart) and **General** (the frame around it). Each section has a toggle to turn it on or off and a > arrow to expand it."
     },
     {
      "type": "table",
@@ -426,9 +159,9 @@
        "Every visual"
       ],
       [
-       "Numbers on bars or points",
-       "Visual > Data labels (toggle On)",
-       "Line and column charts"
+       "Numbers on bars, points or slices",
+       "Visual > Data labels (switch on)",
+       "Charts"
       ],
       [
        "2.47M instead of 2,470,158",
@@ -437,55 +170,269 @@
       ],
       [
        "Card number style",
-       "Visual > Callout value > Display units and Value decimal places",
+       "Visual > Callout value (or Callout values) > Display units",
        "Cards"
       ],
       [
-       "Bar or line colours",
-       "Visual > Columns > Colors (or Lines > Colors)",
-       "Column and line charts"
+       "Axis titles on or off",
+       "Visual > X-axis > Title; Visual > Y-axis > Title",
+       "Line, column, bar"
       ],
       [
-       "Slice labels as percentages",
-       "Visual > Detail labels > Label contents > Category, percent of total",
-       "Donut"
+       "Legend position",
+       "Visual > Legend > Options > Position",
+       "Charts with a Legend field"
+      ],
+      [
+       "Series or bar colours",
+       "Visual > Lines > Colors, or Columns > Colors, or Slices > Colors",
+       "Line, column, donut"
       ],
       [
        "Background, border, shadow",
        "General > Effects",
-       "Any"
+       "Any visual"
       ],
       [
        "Exact size and position",
        "General > Properties > Size and Position",
-       "Any"
+       "Any visual"
       ],
       [
-       "Matrix look",
-       "Visual > Style presets, Grid, Values, Row headers",
-       "Matrix and table"
+       "Matrix and table look",
+       "Visual > Style presets, Grid, Values, Column headers",
+       "Matrix, table"
       ]
      ]
     },
     {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Names move between versions",
+     "text": "Microsoft reshuffles the Format pane now and then. If a card in this lesson is not where it says, type its name in the **search box** at the top of the pane. That always works."
+    },
+    {
+     "type": "check",
+     "text": "What you should see: with the line chart selected the pane is titled Format visual with Visual and General tabs; with nothing selected it changes to Format page."
+    }
+   ]
+  },
+  {
+   "title": "Titles, data labels and display units",
+   "minutes": 20,
+   "in_one_line": "Give every visual a title that says what it shows and make the numbers readable with data labels, display units and decimal places.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Default titles like Sum of SalesAmount by Month and Year are long and robotic. A good title tells the reader what they are looking at in plain words."
+    },
+    {
      "type": "steps",
      "items": [
-      "Click the **line chart**. Format visual > **General** > **Title** > **Text**: type Sales by month, 2025 vs 2024.",
-      "Still on the line chart: **Visual** > **Data labels** > switch **On**. Expand it, open **Values** and set **Display units** to **Thousands**.",
-      "**Visual** > **Lines** > **Colors**: set 2024 to a grey and 2025 to a strong colour, so this year stands out.",
-      "Click the **column chart** (regions). Title: Sales by region. Turn **Data labels** on, **Display units** = **Millions**, **Value decimal places** = 2.",
-      "On the column chart, hover > **More options** (...) > **Sort axis** > **Sum of SalesAmount** and **Sort descending**. Try **Region** and **Sort ascending** to see alphabetical, then switch back.",
-      "Click each **card**: **Visual** > **Callout value** > **Display units** = **Millions** for sales and profit, **Thousands** for units and orders. Rename the field in each card's well to Sales, Profit, Units, Orders.",
-      "Click the **donut**: **Visual** > **Detail labels** > **Label contents** = **Category, percent of total**. Title: Share of sales by channel."
+      "Select the **line chart**. In Format visual, click **General** > expand **Title**. Make sure the switch is on.",
+      "In the **Text** box, replace the text with **Sales by month, 2025 vs 2024**. Set the font size to 14 if you like, and click **B** for bold.",
+      "Click **Visual** > find **Data labels** and switch it **On**. Expand it, open **Values**, set **Display units** to **Thousands** and **Value decimal places** to **0**.",
+      "Still on the Visual tab, expand **Y-axis** > **Values** and set **Display units** to **Thousands** too, so the axis matches the labels."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: region columns labelled 1.48M, 1.32M, 1.16M, 0.54M from left to right; the line chart shows values like 254K at Dec 2025; cards read 4.49M, 3.24M, 38.81K and 15.29K under neat labels."
+     "text": "What you should see: the title Sales by month, 2025 vs 2024, and numbers on every point such as 254K at Dec 2025, 219K at Dec 2024 and 103K at May 2024. The axis also reads in K."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **region column chart**. **General** > **Title** > **Text**: **Sales by region (both years)**.",
+      "**Visual** > **Data labels** > **On**. Expand **Values**: **Display units** = **Millions**, **Value decimal places** = **2**.",
+      "Select the **treemap**. Title: **Sales by category**. Turn **Data labels** on with **Millions** and **2** decimal places.",
+      "Select the **donut**. Title: **Share of sales by channel**. Expand **Detail labels** > **Options** > **Label contents** and choose **Category, percent of total**.",
+      "Select the **matrix**. Title: **Sales by store and year**. Select the **table**. Title: **Product performance**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: region columns labelled 1.48M, 1.32M, 1.16M and 0.54M; treemap labels Coffee 1.90M, Tea 1.30M, Snacks 0.83M, Desserts 0.29M, Merchandise 0.18M; donut labels like Dine-in 48%, Takeaway 31%, Delivery 20% (decimals depend on your version)."
     },
     {
      "type": "p",
-     "text": "**Format painter** copies all the formatting from one visual to another of the same kind."
+     "text": "Now the cards. On a card the big number is called the **callout value** and the small text under it is the **category label**."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **SalesAmount** card. **Visual** > expand **Callout value** (in the new card: **Callout values** > **Values**).",
+      "Set **Display units** to **Millions** and **Value decimal places** to **2**.",
+      "In the card's **Fields** (or **Data**) well, use the field's dropdown > **Rename for this visual** and type **Sales**. The label under the number now says Sales.",
+      "Do the same for the other cards: **Profit** in Millions with 2 decimals; Quantity renamed **Units** and Count of OrderID renamed **Orders**, both in **Thousands** with 2 decimals."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: four cards reading 4.49M Sales, 3.24M Profit, 38.81K Units and 15.29K Orders (with ₹ on the money cards if you set currency format on Day 3)."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "New card vs legacy card",
+     "text": "The new card puts the number settings under **Callout values** and the label under **Label**; the legacy card uses **Callout value** and **Category label**. If you cannot find either, type display units in the Format pane's search box."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why Millions with 2 decimals?",
+     "text": "A manager reads 4.49M in half a second; 4,492,942.50 takes four. Keep exact figures for the matrix and table, where people look up a number, and use short units on cards and charts, where people compare."
+    }
+   ]
+  },
+  {
+   "title": "Axes, legend, gridlines and colours",
+   "minutes": 20,
+   "in_one_line": "Remove clutter from axes and gridlines, move the legend, and use colour on purpose so the important series stands out.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Every element on a chart should earn its place. Axis titles like Month and Sum of SalesAmount repeat what the chart title already says, so remove them."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **line chart**. **Visual** > expand **X-axis** and switch its **Title** off (the switch on the Title sub-section).",
+      "Expand **Y-axis** and switch its **Title** off. Keep the Y-axis values on.",
+      "Expand **Legend** > **Options** and set **Position** to **Top left** (or **Top**). Switch the legend's **Title** off so it shows just 2024 and 2025.",
+      "Expand **Gridlines** (in older builds it sits inside **Y-axis**). Keep **Horizontal** on but make it lighter: pick a pale grey colour or raise its **Transparency**. Switch **Vertical** off if it is on.",
+      "Expand **Lines** > **Colors**. If there is a series dropdown (**Apply settings to** or **Series**), pick **2024** and choose a light grey; then pick **2025** and choose a strong colour such as dark blue or teal. In older builds both series are listed with a colour box each."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a cleaner line chart with no axis titles, a small 2024 / 2025 legend at the top, faint horizontal gridlines only, a grey 2024 line and a bold coloured 2025 line that clearly sits above it."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **region column chart**. Switch off both axis titles as above, and switch the **Y-axis** off completely: the data labels already show the values.",
+      "Expand **Columns** > **Colors** and pick one calm colour for all columns.",
+      "Optional highlight: switch on **Show all** (or set **Apply settings to** > **Categories** to one region), then give **South** a stronger colour than the rest, so the biggest region stands out.",
+      "Select the **donut**. Expand **Slices** > **Colors** and give Dine-in, Takeaway and Delivery three distinct colours. Expand **Legend** and switch it off, because the detail labels already name each slice."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: region columns with labels but no Y-axis, all one colour (or South highlighted), and a donut with three coloured slices labelled by name and percentage, without a separate legend."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **matrix**. **Visual** > **Style presets** > choose **Alternating rows** (or another preset you like).",
+      "Expand **Column headers** > **Text** and switch **Bold** on. Expand **Values** and set the font size to 10 or 11.",
+      "Select the **table** and pick the same **Style preset** so the two detail visuals match."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Colour with care",
+     "text": "Use one strong colour for the thing you want people to notice and calm colours for everything else. Avoid red and green as the only difference between two series: about 1 in 12 men cannot tell them apart. Day 13 covers accessibility properly."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Undo a mess",
+     "text": "Each card has **Reset to default** at the bottom of its expanded settings. **Ctrl+Z** also undoes the last change."
+    }
+   ]
+  },
+  {
+   "title": "Frame each visual: background, border, shadow, size",
+   "minutes": 15,
+   "in_one_line": "Use General > Effects and Properties to give visuals a consistent frame and exact sizes.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Visuals look more professional when each one sits on its own clean tile: white background, thin border or soft shadow, rounded corners, and the same sizes in each row."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the **SalesAmount** card. Click **General** > expand **Effects**.",
+      "Under **Background**, keep it on and choose white (or a very pale colour).",
+      "Switch **Visual border** on. Pick a light grey colour and set **Rounded corners** to about 8 px.",
+      "Optional: switch **Shadow** on and pick a soft preset. Use either a border or a shadow, not heavy versions of both.",
+      "Expand **Properties** > **Size**: set **Height** to 120 and **Width** to 280. Under **Position**, note the **Horizontal** and **Vertical** numbers; you can type exact values here instead of dragging."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "General tab, Effects and Properties cards",
+     "areas": [
+      {
+       "name": "Properties > Size",
+       "where": "first card",
+       "what": "Height and Width in pixels; a Lock aspect ratio switch."
+      },
+      {
+       "name": "Properties > Position",
+       "where": "first card",
+       "what": "Horizontal and Vertical distance from the top-left corner of the page, in pixels."
+      },
+      {
+       "name": "Properties > Padding",
+       "where": "first card",
+       "what": "Space between the frame and the chart inside it."
+      },
+      {
+       "name": "Title",
+       "where": "second card",
+       "what": "Text, font, colour, alignment; newer builds also have Subtitle and Divider."
+      },
+      {
+       "name": "Effects > Background",
+       "where": "third card",
+       "what": "Colour and transparency of the visual's tile."
+      },
+      {
+       "name": "Effects > Visual border",
+       "where": "third card",
+       "what": "Border colour, width and rounded corners."
+      },
+      {
+       "name": "Effects > Shadow",
+       "where": "third card",
+       "what": "On/off, colour and preset (outer, inner, direction)."
+      },
+      {
+       "name": "Header icons",
+       "where": "lower down",
+       "what": "Which icons appear when people hover (Focus mode, More options and so on)."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the Sales card on a white tile with a thin grey border and rounded corners, exactly 280 pixels wide and 120 high."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Nudge with the keyboard",
+     "text": "With a visual selected, the arrow keys move it a little at a time. That is handy for final tweaks after you set sizes."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Exact sizes make alignment easy",
+     "text": "When the four cards share the same Height and Width, Align and Distribute in the next section produce a perfect row. Typing sizes beats eyeballing them."
+    }
+   ]
+  },
+  {
+   "title": "Format painter, align and distribute",
+   "minutes": 15,
+   "in_one_line": "Copy one finished style to the other visuals in two clicks, then line every row up with the Format tab.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "You styled one card carefully. **Format painter** copies all of that to the other cards, so you do it once, not four times."
     },
     {
      "type": "ui",
@@ -494,189 +441,324 @@
       "Clipboard",
       "Format painter"
      ],
-     "note": "The paintbrush button on the left of the Home tab."
+     "note": "The paintbrush button near the left end of the Home tab."
     },
     {
      "type": "steps",
      "items": [
-      "Click the formatted **Sales** card.",
-      "Click **Home** > **Format painter**. The pointer becomes a paintbrush.",
-      "Click the **Profit** card. It takes on the same style. Repeat for the other cards (click Format painter again each time).",
-      "Check each title afterwards: some versions copy the title text too, so retype it if needed."
+      "Click the finished **Sales** card.",
+      "Click **Home** > **Format painter**. The mouse pointer turns into a paintbrush.",
+      "Click the **Profit** card. It takes on the same background, border and font settings. If its size did not change, type the same **Height** and **Width** in **General** > **Properties** > **Size**.",
+      "Click the Sales card again, click **Format painter** again, then click the **Units** card. Repeat for **Orders**.",
+      "Check each card afterwards: number formats may be copied too, so set Units and Orders back to **Thousands** if they switched to Millions.",
+      "Use Format painter to copy the line chart's frame onto the region chart, and the matrix's frame onto the table. Then retype any title that got copied over."
      ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: four cards with identical tiles, fonts and sizes; the line and region charts share a frame style; the matrix and table match."
     },
     {
      "type": "p",
-     "text": "Finally, line everything up. Messy alignment is the fastest way to make a report look amateur."
+     "text": "Now line everything up. Messy alignment is the fastest way to make a report look amateur."
+    },
+    {
+     "type": "screen",
+     "label": "Format tab on the ribbon (appears when a visual is selected)",
+     "areas": [
+      {
+       "name": "Interactions",
+       "where": "left",
+       "what": "Edit interactions: how visuals filter each other. Day 7."
+      },
+      {
+       "name": "Arrange: Bring forward / Send backward",
+       "where": "middle",
+       "what": "Move a visual in front of or behind another when they overlap."
+      },
+      {
+       "name": "Arrange: Align",
+       "where": "middle",
+       "what": "Dropdown: Align left, Align center, Align right, Align top, Align middle, Align bottom, Distribute horizontally, Distribute vertically."
+      },
+      {
+       "name": "Arrange: Group",
+       "where": "middle",
+       "what": "Group several visuals so they move together. Day 12 uses it."
+      },
+      {
+       "name": "Selection",
+       "where": "middle",
+       "what": "Opens the Selection pane listing every object on the page. Day 12."
+      }
+     ]
     },
     {
      "type": "steps",
      "items": [
-      "Click the first card, then **Ctrl+click** the other three so all four are selected.",
-      "A **Format** tab appears on the ribbon. Click **Format** > **Align** (in the Arrange group) > **Align top**.",
+      "Click the first card, then **Ctrl+click** the other three, so all four cards are selected.",
+      "On the ribbon click **Format** > **Align** > **Align top**.",
       "Click **Format** > **Align** > **Distribute horizontally** to space them evenly.",
-      "Do the same for the four bottom visuals. Optionally turn on **View** > **Gridlines** and **Snap to grid** to help.",
-      "Hover over the matrix and click **Focus mode** (the expand icon in its header) to view it full-screen; click **Back to report** to return.",
-      "Press **Ctrl+S** to save."
+      "Select the line chart and region chart together (Ctrl+click) and choose **Align** > **Align top**.",
+      "Select the four bottom visuals and choose **Align top**, then **Distribute horizontally**.",
+      "Optional: on the **View** tab switch on **Gridlines** and **Snap to grid** to help with final placement."
      ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: three neat bands. The top edges of the four cards line up exactly with equal gaps between them, the two middle charts share a top edge, and the four bottom visuals form an evenly spaced row."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Analytics pane preview",
-     "text": "Select the line chart and click the **Analytics** icon (magnifying glass). Expand **Average line** > **Add line** to draw the average month. Remove it again if you like; Day 11 uses the Analytics pane properly."
+     "title": "The Format tab is missing",
+     "text": "It appears only while a visual is selected. Click a visual (or Ctrl+click several) and look for **Format** on the ribbon, to the right of the usual tabs."
+    }
+   ]
+  },
+  {
+   "title": "Page canvas and themes",
+   "minutes": 10,
+   "in_one_line": "Set the page background and size from Format page, then give the whole report one colour scheme with a theme.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      "Click empty canvas so nothing is selected. The pane shows **Format page**.",
+      "Expand **Canvas settings**: leave **Type** at **16:9** (the default widescreen page). Notice the other options (4:3, Letter, Custom) for later.",
+      "Expand **Canvas background**: pick a very light grey and set **Transparency** to **0%**. If nothing seems to change, the transparency slider is the usual reason.",
+      "Optional: expand **Wallpaper** (the area outside the page) and pick a slightly darker grey, again with Transparency at 0%."
+     ]
     },
     {
      "type": "check",
-     "text": "What you should see: a tidy Overview page with aligned rows, clear titles on every visual, readable K and M numbers and a highlighted 2025 line."
+     "text": "What you should see: a light grey page with your white visual tiles standing out on it, which makes each tile read as a separate block."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "View",
+      "Themes",
+      "dropdown arrow",
+      "Customize current theme"
+     ],
+     "note": "The Themes gallery is at the left of the View tab; the small arrow at its bottom right opens more options."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click the **View** tab. Hover over the theme thumbnails in the **Themes** gallery; click one to apply it to every page at once.",
+      "Click the small dropdown arrow at the bottom right of the gallery to see all themes, **Browse for themes** (load a theme file) and **Customize current theme**.",
+      "Click **Customize current theme**. In **Name and colors**, change **Color 1** and **Color 2** to colours you like. Click **Apply**.",
+      "Look at the page: visuals that still use default colours change; the 2025 line you coloured by hand keeps your colour."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Customize theme dialog",
+     "areas": [
+      {
+       "name": "Name and colors",
+       "where": "first section, left list",
+       "what": "Theme colours 1 to 8 used for series in order, plus sentiment and divergent colours."
+      },
+      {
+       "name": "Text",
+       "where": "second section",
+       "what": "Default fonts and sizes for general text, titles, cards and KPIs, tab headers."
+      },
+      {
+       "name": "Visuals",
+       "where": "third section",
+       "what": "Default background, border, header and tooltip settings for all visuals."
+      },
+      {
+       "name": "Page",
+       "where": "fourth section",
+       "what": "Default wallpaper and page background."
+      },
+      {
+       "name": "Filter pane",
+       "where": "fifth section",
+       "what": "Colours of the Filters pane and filter cards."
+      },
+      {
+       "name": "Apply / Cancel",
+       "where": "bottom right",
+       "what": "Apply changes the whole report."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Theme first, hand-formatting second",
+     "text": "A setting you change by hand on a visual always wins over the theme. That is why your grey and blue lines did not change. In a real project, pick the theme first, then hand-format only the few things that need to stand out. To give a visual back to the theme, use **Reset to default** on that card."
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the whole report in the new theme's colours, with your hand-picked 2025 colour kept. Press **Ctrl+S** to save."
     }
    ]
   }
  ],
  "exercise": {
-  "title": "Build a Customers and Quarters practice page",
-  "brief": "Add a page called Day 6 practice and build these with only the chart table and Format pane to guide you.",
+  "title": "Polish the Day 5 practice page on your own",
+  "brief": "Open the Day 5 practice page from yesterday's exercise and make it match the Overview page, using only the Format pane, Format painter and Align.",
   "tasks": [
-   "A clustered bar chart of Sum of SalesAmount by Customers[Segment] with 'Date'[Year] in Legend. Turn data labels on in Thousands.",
-   "A stacked column chart with 'Date'[Quarter] on the X-axis, Sum of SalesAmount on the Y-axis and Sales[Channel] in Legend.",
-   "A scatter chart with Products[Product] in Values, Sum of Quantity on the X-axis and Sum of SalesAmount on the Y-axis.",
-   "Use Format painter to copy the styling of your Overview region chart onto the stacked column chart, then give every visual a title that states what it shows.",
-   "Select all three visuals and use Format > Align to line them up."
+   "Give each visual a plain-words title that says what it shows.",
+   "On the segment bar chart, turn data labels on in Thousands with 0 decimals and switch off both axis titles.",
+   "On the quarter by channel stacked column chart, move the legend to the top and give Dine-in, Takeaway and Delivery the same colours as your Overview donut.",
+   "Use Format painter to copy the frame (background, border, rounded corners) of an Overview chart onto each visual on the practice page.",
+   "Give the practice page the same light grey canvas background as Overview, and line the visuals up with Format > Align.",
+   "Open Customize current theme, change Color 3, apply, and note which visuals changed and which did not."
   ],
   "expected": [
-   "Bar chart: Working Professional is the longest pair of bars (2025 about 827K, 2024 about 682K); a (Blank) bar shows walk-in customers (2025 about 497K, 2024 about 414K).",
-   "Stacked columns: Q4 is the tallest (about 1.31M across both years), Q2 the shortest (about 0.90M); Dine-in is the biggest colour in every quarter.",
-   "Scatter: Tea Gift Box sits far left (only 136 units) yet has about 120K sales; Hazelnut Frappe is highest (about 505K).",
-   "All three visuals share the same fonts and colour style and have clear titles.",
-   "Their top edges line up exactly."
+   "No visual still shows a default title like Sum of SalesAmount by Segment and Year.",
+   "Bars labelled like 827K and 682K for Working Professional, and 497K and 414K for (Blank).",
+   "A legend along the top; channel colours identical to the Overview donut, so a reader learns the colours once.",
+   "Every visual on the practice page has the same tile style as the Overview page.",
+   "Top edges line up; the page background matches Overview.",
+   "Only visuals still using theme colours change; anything you coloured by hand keeps its colour until you use Reset to default."
   ]
  },
  "quiz": [
   {
-   "q": "Your manager asks How have sales moved month by month this year compared to last year? Which visual?",
-   "options": [
-    "Donut chart",
-    "Line chart with Month on the X-axis and Year in Legend",
-    "Card",
-    "Treemap"
-   ],
-   "answer": 1,
-   "why": "Change over time is a line chart's job; Year in Legend gives one line per year."
-  },
-  {
    "q": "Where do you change a chart's title text?",
    "options": [
     "Build visual > Legend",
-    "Format visual > General > Title",
-    "Analytics > Constant line",
+    "Format visual > General > Title > Text",
+    "Analytics pane",
     "Home > Text box"
    ],
    "answer": 1,
-   "why": "Titles live in the General tab of the Format visual pane, because the title belongs to the visual's frame."
+   "why": "The title belongs to the visual's frame, so it lives on the General tab."
   },
   {
-   "q": "A card shows 2470158.1 and you want 2.47M. What do you change?",
+   "q": "A card shows 2,470,158.10 and you want 2.47M. What do you change?",
    "options": [
     "The column's data type",
-    "Callout value > Display units = Millions, 2 decimals",
+    "Callout value > Display units = Millions, 2 decimal places",
     "Summarization = Don't summarize",
     "Sort axis"
    ],
    "answer": 1,
-   "why": "Display units and decimal places control how a number is shortened on the visual."
+   "why": "Display units and decimal places control how a number is shortened on a visual."
   },
   {
-   "q": "When is a donut chart a poor choice?",
+   "q": "You cannot find the Data labels setting. What is the quickest fix?",
    "options": [
-    "With 3 channels",
-    "With 20 products",
-    "To show share of a whole",
-    "When values add up to 100%"
+    "Reinstall Power BI",
+    "Type data labels in the Format pane's search box",
+    "Switch to Table view",
+    "Change the theme"
    ],
    "answer": 1,
-   "why": "Twenty thin slices cannot be compared; use a bar chart or treemap instead."
+   "why": "The search box at the top of the Format pane finds any setting by name."
   },
   {
-   "q": "You want exact sales for each store in 2024 and 2025 with totals. Which visual?",
+   "q": "What does Format painter copy?",
    "options": [
-    "Matrix",
-    "Line chart",
-    "Card",
-    "Scatter chart"
+    "The data and fields",
+    "One visual's formatting onto another visual",
+    "The page background only",
+    "The theme file"
+   ],
+   "answer": 1,
+   "why": "Like the Office paintbrush: select the source, click Format painter, click the target."
+  },
+  {
+   "q": "The Format tab with Align is not on the ribbon. Why?",
+   "options": [
+    "Your version is too old",
+    "No visual is selected",
+    "Gridlines are off",
+    "The page is 16:9"
+   ],
+   "answer": 1,
+   "why": "Format is a contextual tab; it appears only while a visual is selected."
+  },
+  {
+   "q": "You changed the theme but your 2025 line kept its colour. Why?",
+   "options": [
+    "Themes only change fonts",
+    "Colours set by hand on a visual override the theme",
+    "The line chart does not support themes",
+    "You need to save first"
+   ],
+   "answer": 1,
+   "why": "Manual formatting wins over the theme; Reset to default hands the setting back to the theme."
+  },
+  {
+   "q": "Where do you set the page background colour?",
+   "options": [
+    "Click empty canvas, then Format page > Canvas background",
+    "General > Effects on any visual",
+    "View > Gridlines",
+    "File > Options"
    ],
    "answer": 0,
-   "why": "A matrix groups rows and columns and adds subtotals, like a pivot table."
+   "why": "With nothing selected, the Format pane shows page settings, including Canvas background."
   },
   {
-   "q": "How do you sort a column chart by its values, highest first?",
+   "q": "Which is the best way to make four cards exactly the same size?",
    "options": [
-    "Drag the bars",
-    "More options (...) > Sort axis > the value field > Sort descending",
-    "Format visual > Title",
-    "Data pane > Sort by column"
+    "Drag each corner carefully",
+    "Type the same Height and Width in General > Properties > Size",
+    "Use a theme",
+    "Use Snap to grid only"
    ],
    "answer": 1,
-   "why": "Sort axis in the visual's More options menu controls the order of categories."
-  },
-  {
-   "q": "What does Format painter do?",
-   "options": [
-    "Changes the report theme",
-    "Copies one visual's formatting onto another",
-    "Paints the canvas background",
-    "Formats a column as currency"
-   ],
-   "answer": 1,
-   "why": "It works like the paintbrush in Office: select the source visual, click Format painter, then click the target."
+   "why": "Typed sizes are exact, and then Align and Distribute line them up perfectly."
   }
  ],
  "if_stuck": [
   {
-   "problem": "I dragged a field and Power BI made a table instead of the chart I wanted.",
-   "fix": "With the visual selected, click the chart icon you want in the gallery; the visual changes type and keeps its fields where possible."
+   "problem": "The Format pane shows Canvas settings instead of my chart's settings.",
+   "fix": "No visual is selected. Click once on the chart, then look at the pane again; it should say Format visual."
   },
   {
-   "problem": "My months show Apr, Aug, Dec... instead of Jan to Dec.",
-   "fix": "Check 'Date'[Month] has Sort by column = MonthNo (Day 5). Then on the visual: More options (...) > Sort axis > Month > Sort ascending."
+   "problem": "I changed Display units on the data labels but the axis still shows full numbers.",
+   "fix": "The axis has its own setting: Visual > Y-axis (or X-axis for bar charts) > Values > Display units."
   },
   {
-   "problem": "Year appears as a number added up on the Y-axis instead of in the Legend.",
-   "fix": "Drag 'Date'[Year] out of the Y-axis well and into Legend. Set 'Date'[Year] Summarization to Don't summarize in Column tools so this cannot happen."
+   "problem": "The canvas background colour does not show.",
+   "fix": "In Format page > Canvas background, set Transparency to 0%. Also check you are changing Canvas background, not Wallpaper (the area outside the page)."
   },
   {
-   "problem": "I can't find the Format tab with Align.",
-   "fix": "It only appears when a visual is selected. Click a visual (or Ctrl+click several) and look for Format on the ribbon."
+   "problem": "Format painter changed my title text or number format too.",
+   "fix": "Format painter copies everything it can. Retype the title in General > Title > Text and reset the display units on that visual."
   },
   {
-   "problem": "The Format visual pane shows Canvas settings, not my chart's settings.",
-   "fix": "No visual is selected. Click once on the chart, then click the paintbrush again."
+   "problem": "I cannot find Lines > Colors for one series.",
+   "fix": "Newer builds show a series dropdown at the top of the Lines card (Apply settings to). Pick the year there first, then set the colour. Or search colors in the Format pane."
   },
   {
-   "problem": "Every bar shows the same number.",
-   "fix": "The field on the axis comes from a table with no relationship to Sales. Check Model view (Day 5) for a solid line between that table and Sales."
+   "problem": "I made a mess of a visual's formatting.",
+   "fix": "Press Ctrl+Z, or use Reset to default at the bottom of each card you changed."
   }
  ],
  "recap": [
-  "Pick a chart from the question it must answer.",
-  "Find any setting in Build visual, Format visual (Visual and General tabs) and Analytics.",
-  "Build cards, line, column, donut, treemap, matrix and table visuals from the model.",
-  "Set titles, data labels, display units, colours and sort order.",
+  "Find any setting in Format visual (Visual and General tabs) using the cards and the search box.",
+  "Set titles, data labels, display units and decimal places on charts and cards.",
+  "Clean up axes, legends and gridlines and use colour to highlight what matters.",
+  "Frame visuals with background, border, shadow and exact sizes.",
   "Copy styles with Format painter and line visuals up with Align and Distribute.",
-  "Rename a field for one visual without changing the model."
+  "Set the page canvas background and apply or customise a theme."
  ],
- "next": "Tomorrow (Day 7) you make this page interactive: click-to-filter between visuals, slicers for Year, Region and dates, and the Filters pane, so you can finally show 2025 on its own.",
+ "next": "Tomorrow (Day 7) you make this polished page interactive: click-to-filter between visuals, slicers for Year, Region and dates, and the Filters pane, so you can finally show 2025 on its own.",
  "resources": [
   {
-   "title": "Visualization types in Power BI",
-   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a"
-  },
-  {
-   "title": "Tips for formatting colours, titles and axes",
+   "title": "Get started formatting Power BI visualizations",
    "url": "https://learn.microsoft.com/power-bi/visuals/service-getting-started-with-color-formatting-and-axis-properties"
   },
   {
-   "title": "Create a matrix visual in Power BI",
-   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-matrix-visual"
+   "title": "Use report themes in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-report-themes"
+  },
+  {
+   "title": "Customize visualization titles, backgrounds, labels and legends",
+   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-customize-title-background-and-legend"
   }
  ]
 }

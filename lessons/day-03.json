@@ -1,869 +1,761 @@
 {
  "day": 3,
- "title": "Power Query part 1: cleaning messy data",
- "subtitle": "Open the Power Query Editor and turn a messy returns export into a clean Returns table, one recorded step at a time.",
- "phase": "Power Query",
+ "title": "Tidy your data with menus, no code",
+ "subtitle": "Use Table view, Column tools and right-click menus to make every column behave: names, types, rupees, sort order, hidden fields, groups and bins.",
+ "phase": "Foundations",
  "level": "Beginner",
- "minutes": 120,
- "goal": "By the end of today you can find your way around the Power Query Editor and clean a messy file: skip junk lines, promote headers, remove blank and duplicate rows, trim and fix text, convert text to numbers, split a column, set data types and rename. You will also know how to read and edit the Applied Steps.",
- "you_will_build": "A clean Returns table (260 rows, refunds totalling ₹32,502.60) loaded into KettleCo.pbix, plus a Returns page with a refund card and a table of return reasons.",
- "builds_on": "Day 1's Get data and its preview dialog (today you click Transform Data's big brother), and Day 2's idea of data types and the Table view row count you use to check your work.",
- "files": [
-  {
-   "name": "returns_messy.csv",
-   "note": "A deliberately messy export of 2025 product returns from the cafes' till system. Today's cleaning target."
-  }
- ],
+ "minutes": 110,
+ "goal": "By the end of today you can rename a column, check and change its data type, give it a rupee, percentage or thousands format, stop Power BI adding up numbers that should not be added, tag cities and states, sort month and weekday names in calendar order, hide fields, and make groups and bins with right-click.",
+ "you_will_build": "A tidier KettleCo.pbix: money shows ₹, months sort Jan to Dec, ID-like numbers stop being summed, LineNo is hidden, and two new grouped fields (Product (groups) and SalesAmount (bins)) drive charts on your Explore page.",
+ "builds_on": "Day 2: you loaded and renamed all seven tables and met Table view and the Column tools tab. Today you press those Column tools buttons and use the Data pane's right-click menu.",
+ "files": [],
  "plan": [
   {
+   "minutes": 15,
+   "label": "Rename columns and check data types"
+  },
+  {
+   "minutes": 15,
+   "label": "Formats: rupees, percentages and commas"
+  },
+  {
+   "minutes": 15,
+   "label": "Summarization and data category"
+  },
+  {
+   "minutes": 15,
+   "label": "Sort by column: months in calendar order"
+  },
+  {
    "minutes": 10,
-   "label": "What Power Query is"
+   "label": "Hide fields (and display folders)"
   },
   {
-   "minutes": 15,
-   "label": "Tour the Power Query Editor"
+   "minutes": 20,
+   "label": "Groups and bins with right-click"
   },
   {
-   "minutes": 15,
-   "label": "Bring in the messy file and fix the headers"
-  },
-  {
-   "minutes": 10,
-   "label": "Remove junk rows: blanks and duplicates"
-  },
-  {
-   "minutes": 25,
-   "label": "Clean text and numbers"
-  },
-  {
-   "minutes": 15,
-   "label": "Split, remove and rename"
-  },
-  {
-   "minutes": 15,
-   "label": "Check, read the steps, Close & Apply"
-  },
-  {
-   "minutes": 15,
+   "minutes": 20,
    "label": "Exercise and quiz"
   }
  ],
  "terms": [
   {
-   "term": "Power Query",
-   "meaning": "The data preparation engine inside Power BI (and Excel). It connects to sources and cleans and reshapes data before it reaches your model."
+   "term": "Data type",
+   "meaning": "What a column really is: Text, Whole number, Decimal number, Date and so on. It decides what you can do with it (you can add numbers, not text)."
   },
   {
-   "term": "Power Query Editor",
-   "meaning": "The separate window where you use Power Query. You open it with Home > Transform data."
+   "term": "Format",
+   "meaning": "How a value looks on screen: ₹ sign, commas, %, decimal places. Changing the format never changes the value itself."
   },
   {
-   "term": "Query",
-   "meaning": "One recipe in Power Query that produces one table. Each table you load (sales_2025, Products...) has its own query."
+   "term": "Thousands separator",
+   "meaning": "The commas in a big number (23,073 instead of 23073). Switched on with the comma button in Column tools."
   },
   {
-   "term": "Transformation",
-   "meaning": "One cleaning action, such as removing a column or trimming spaces."
+   "term": "Default summarization",
+   "meaning": "The aggregation Power BI uses when you drop a column into a visual (Sum, Average, Count, Don't summarize). You set it once per column."
   },
   {
-   "term": "Applied Steps",
-   "meaning": "The ordered list of every transformation in a query, shown on the right. Power Query replays it top to bottom on every refresh, like a recorded macro."
+   "term": "Data category",
+   "meaning": "Extra meaning you give a column, such as City or State or Province. It helps maps and some visuals understand the values."
   },
   {
-   "term": "M",
-   "meaning": "The formula language Power Query writes behind each step. You can read it in the formula bar or the Advanced Editor, but you rarely need to type it."
+   "term": "Sort by column",
+   "meaning": "A Column tools setting that makes one column sort by another, so month names follow MonthNo (Jan, Feb, Mar) instead of A to Z (Apr, Aug, Dec)."
   },
   {
-   "term": "Promote headers",
-   "meaning": "Turning the first row of data into column names. Power Query calls it Use First Row as Headers; the step is named Promoted Headers."
+   "term": "Hidden field",
+   "meaning": "A column kept in the model but removed from the Data pane in Report view, to reduce clutter. Hiding never deletes data."
   },
   {
-   "term": "Trim",
-   "meaning": "Removing spaces from the start and end of text, so ' kc04 ' becomes 'kc04'. Spaces in the middle stay."
+   "term": "Group",
+   "meaning": "A new field you make with right-click > New group, putting several values under one label (for example Cold Brew and Iced Peach Tea under Cold drinks)."
   },
   {
-   "term": "Duplicate row",
-   "meaning": "A row whose values are exactly the same as another row's in the columns you check. Usually caused by an export glitch."
+   "term": "Other group",
+   "meaning": "An optional tick box in the Groups window that puts every value you did not group into one bucket called Other."
   },
   {
-   "term": "Null",
-   "meaning": "Power Query's word for 'no value at all'. Different from 0 or an empty text, though both often need cleaning."
+   "term": "Bin",
+   "meaning": "A group for numbers: equal-sized ranges such as 0 to 99, 100 to 199. Good for 'how many sales were small, medium or large?'"
   },
   {
-   "term": "Column quality",
-   "meaning": "A small bar under each column header showing the share of Valid, Error and Empty values. A quick health check."
-  },
-  {
-   "term": "Column distribution",
-   "meaning": "A mini chart under each header with the count of distinct values (different values) and unique values (values that appear only once)."
-  },
-  {
-   "term": "Close & Apply",
-   "meaning": "The button that closes Power Query and loads the cleaned results into your semantic model."
+   "term": "Display folder",
+   "meaning": "An optional folder inside a table in the Data pane, to tidy long field lists. Set in Model view's Properties pane."
   }
  ],
  "sections": [
   {
-   "title": "What Power Query is",
-   "minutes": 10,
-   "in_one_line": "Power Query is the prep kitchen where raw data is cleaned before it is served in reports.",
+   "title": "Rename columns and check data types",
+   "minutes": 15,
+   "in_one_line": "Learn three ways to rename a column, then check every column's data type in Column tools.",
    "blocks": [
     {
      "type": "p",
-     "text": "A cafe does not serve vegetables straight off the truck. Someone washes, peels and chops them first. **Power Query** is that prep kitchen for data, and it writes down every step so the same prep happens automatically every day."
+     "text": "Two ideas get mixed up a lot. **Data type** is what a value IS. **Format** is how it LOOKS. Your birthday is a date whether you write 05/01 or 5 January; that is type versus format. This section is about names and types; the next one is about looks."
     },
     {
-     "type": "list",
+     "type": "steps",
      "items": [
-      "It never changes your original file. It reads the file and applies your steps to a copy.",
-      "Every click you make becomes a step in **Applied Steps**.",
-      "When you press **Refresh** (Day 2), Power Query re-reads the file and replays all the steps. Clean once, reuse forever.",
-      "On Day 1 you clicked **Load** in the CSV preview. The button next to it, **Transform Data**, opens Power Query instead."
+      "Open **KettleCo.pbix**.",
+      "Click the **Table view** icon (second icon on the left edge).",
+      "In the Data pane, click the table name **Stores** to show its rows.",
+      "Rename, way 1: in the **Data** pane, expand Stores and double-click the field **StoreSize**. Type `Store size` and press **Enter**.",
+      "Rename, way 2: double-click the **Store size** column header in the grid. Type `StoreSize` and press **Enter**. The name is back.",
+      "Rename, way 3: click the header once, then look at **Column tools** on the ribbon: the **Name** box at the far left shows the column name. You can type a new one there too. Leave it as **StoreSize**."
      ]
     },
     {
+     "type": "check",
+     "text": "What you should see: the column is called **StoreSize** again. Every later lesson uses the original column names, so keep them as they came from the files."
+    },
+    {
      "type": "p",
-     "text": "Today's file, returns_messy.csv, is a typical real-world export. Here is what is wrong with it, and the fix you will apply."
+     "text": "Now the data types. Power BI guessed them when you loaded each file, from the first 200 rows. Usually it guesses right, but always check: a number stored as text cannot be added up, and a date stored as text cannot be split by month."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Table view",
+      "click a column header",
+      "Column tools",
+      "Data type"
+     ],
+     "note": "The Data type dropdown sits in the Structure group, left side of Column tools."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Show **Sales** (click it in the Data pane). Click the **OrderID** header and read the **Data type** box on Column tools.",
+      "Click each of the other headers in turn and compare with the table below.",
+      "Click the **Data type** dropdown once to see the choices (Decimal number, Fixed decimal number, Whole number, Date/time, Date, Time, Text, True/false...). Press **Esc** without choosing.",
+      "Do the same quick check for **Products**, **Stores**, **Customers**, **Returns**, **Targets** and **Calendar**. Change a type only if it differs from the table."
+     ]
     },
     {
      "type": "table",
      "head": [
-      "Problem in the file",
-      "Today's fix"
+      "Columns",
+      "Data type they should have",
+      "Why"
      ],
      "rows": [
       [
-       "3 junk lines at the top (a title, 'Generated from POS on 2026-01-02', a blank line)",
-       "Remove Top Rows, then Use First Row as Headers"
+       "All ID and label columns: OrderID, StoreID, ProductID, CustomerID, ReturnID, Channel, PaymentMode, Product, Category, StoreName, City, State, Region, StoreSize, Segment, LoyaltyTier, HomeCity, Reason, and Calendar's Quarter, Month, MonthName, Weekday, DayType",
+       "Text",
+       "Codes and labels. Never added up."
       ],
       [
-       "3 completely blank rows in the middle",
-       "Remove Blank Rows"
+       "OrderDate, OpenDate, JoinDate, ReturnDate, Targets > Month, Calendar > Date",
+       "Date",
+       "So you can split by year and month."
       ],
       [
-       "6 rows exported twice",
-       "Remove Duplicates"
+       "LineNo, Quantity, UnitPrice, Cost, ListPrice, UnitCost, Qty, Target, Year, MonthNo, WeekdayNo",
+       "Whole number",
+       "No decimals in the files."
       ],
       [
-       "Store codes like ' kc04 ', 'KC10 ', 'kc08'",
-       "Trim, then UPPERCASE"
-      ],
-      [
-       "Refund stored as text like 'Rs 115.00'",
-       "Replace Values, then change type to Decimal Number"
-      ],
-      [
-       "Reasons like 'damaged', 'DAMAGED', ' damaged', 'Wrong Item '",
-       "Trim, then Capitalize Each Word"
-      ],
-      [
-       "Location 'Mumbai, Maharashtra' in one column",
-       "Split Column by comma into City and State"
-      ],
-      [
-       "A Notes column that is mostly empty",
-       "Remove it"
-      ],
-      [
-       "Column names with spaces and brackets",
-       "Rename them"
+       "DiscountPct, SalesAmount, Profit, Refund",
+       "Decimal number",
+       "They have decimals (0.1, 288.0)."
       ]
      ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: every column matches the table. If a date column shows **Date/time** (values end in 12:00:00 AM), set it to **Date** with the dropdown and click **Yes** if Power BI asks you to confirm."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Calendar > YearMonth",
+     "text": "YearMonth holds values like 2025-01. Some versions read it as **Text** and some as a **Date** (showing 01-01-2025, the first day of the month). Either is fine for this course; leave it as Power BI loaded it."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Some type changes are refused",
+     "text": "If you try to make OrderID a Whole number, Power BI refuses or shows errors, because SO100001 is not a number. That is Power BI protecting you. Undo (title bar arrow) and leave codes as Text."
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "Power Query is your ETL layer. Choosing columns is SELECT, filtering rows is WHERE, Remove Duplicates is SELECT DISTINCT. Applied Steps are like a chain of CTEs: each step reads the result of the step above it."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why today matters",
-     "text": "Clean data is the base of everything later. Day 4 combines and reshapes tables in Power Query, Day 5 links the Returns table to Stores and Products, and Day 8 builds measures such as Total Refunds on it."
+     "text": "This is the column type in a CREATE TABLE statement, chosen with a dropdown. Like in SQL, a VARCHAR column of digits will not SUM until it is a numeric type."
     }
    ]
   },
   {
-   "title": "Tour the Power Query Editor",
+   "title": "Formats: rupees, percentages and commas",
    "minutes": 15,
-   "in_one_line": "Open the editor and learn its five areas using a query you already have.",
+   "in_one_line": "Use the Format group in Column tools to show ₹, % and thousands separators everywhere a column appears.",
    "blocks": [
     {
-     "type": "steps",
-     "items": [
-      "Open **KettleCo.pbix**.",
-      "Click **Home** > **Transform data** (the top half of the button, in the **Queries** group). A new window called **Power Query Editor** opens.",
-      "Maximise the new window. Your report window stays open behind it.",
-      "In the **Queries** list on the left, click **sales_2025**."
-     ]
+     "type": "p",
+     "text": "A format set in Column tools follows the column into every visual on every page. Set it once here and you never format that number again."
     },
     {
      "type": "screen",
-     "label": "Power Query Editor",
+     "label": "Column tools tab, left to right",
      "areas": [
       {
-       "name": "Ribbon",
-       "where": "top",
-       "what": "Tabs **File**, **Home**, **Transform**, **Add Column**, **View**, **Tools**, **Help**. Home has the most-used buttons. Transform changes existing columns; Add Column makes new ones (Day 4)."
+       "name": "Structure group",
+       "where": "far left",
+       "what": "**Name** box and **Data type** dropdown."
       },
       {
-       "name": "Close & Apply",
-       "where": "far left of the Home tab",
-       "what": "Closes the editor and loads your changes into the model. Its small arrow offers **Apply** (load but stay open) and **Close** (leave without loading)."
+       "name": "Formatting group",
+       "where": "next to Structure",
+       "what": "**Format** dropdown (General, Currency, Decimal number, Whole number, Percentage...), then small buttons: **$** with a dropdown arrow (currency symbol), **%** (percentage), **,** (thousands separator), and a decimal places box with up and down arrows."
       },
       {
-       "name": "Queries pane",
-       "where": "left",
-       "what": "One entry per query: Customers, Products, sales_2025, Stores. Click one to see its data. Right-click for Rename, Duplicate, Reference, Delete and **Enable load**."
+       "name": "Properties group",
+       "where": "middle",
+       "what": "**Summarization** dropdown and **Data category** dropdown."
       },
       {
-       "name": "Formula bar",
-       "where": "above the grid",
-       "what": "Shows the M formula of the selected step. If it is hidden, turn it on with **View** > **Formula Bar**."
+       "name": "Sort group",
+       "where": "middle right",
+       "what": "**Sort by column**."
       },
       {
-       "name": "Data preview grid",
-       "where": "centre",
-       "what": "A preview of the query's data at the selected step. Each column header has a small **type icon** on its left: **ABC** text, **123** whole number, **1.2** decimal number, a calendar for date. Click the icon to change the type. Right-click a header for the column menu."
-      },
-      {
-       "name": "Query Settings pane",
+       "name": "Groups group",
        "where": "right",
-       "what": "**Properties** > **Name** (the table's name) and **Applied Steps**. Click a step to see the data at that point, the **X** to delete it, the gear icon to change its settings."
+       "what": "**Data groups** (the same New group window as right-click)."
       },
       {
-       "name": "Status bar",
-       "where": "very bottom",
-       "what": "'N COLUMNS, M ROWS' on the left; on the right, 'Column profiling based on top 1000 rows' (click it to switch to the entire data set)."
+       "name": "Relationships and Calculations",
+       "where": "far right",
+       "what": "**Manage relationships** (Day 4) and **New column** (not used in this course)."
+      }
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Money first. Start with the most important column, SalesAmount."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In Table view, show **Sales** and click the **SalesAmount** header.",
+      "On **Column tools**, click the small arrow next to the **$** button.",
+      "Scroll the list and pick a rupee entry such as **₹ English (India)**. The ₹ entries are grouped together.",
+      "Make sure the decimal places box shows **2**.",
+      "Click **Profit** and give it the same ₹ format with 2 decimals.",
+      "Click **UnitPrice** and give it the ₹ format. Do the same for **Cost**. Set decimal places to **0** for both (they are whole rupees)."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: SalesAmount shows a ₹ sign, for example ₹288.00, and Cost shows values like ₹80."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **DiscountPct** and click the **%** button. Set decimal places to **0**.",
+      "Click **Quantity** and click the **,** (comma) button so big totals get thousands separators. Leave decimals at **0**.",
+      "Show **Products**. Give **ListPrice** and **UnitCost** the ₹ format with **0** decimals.",
+      "Click the **Report view** icon (top of the left edge) and open the **Overview** page."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: DiscountPct shows 0%, 10% or 20%. On Overview, the card reads **₹4.49M** and the channel table shows a Total of **₹4,492,942.50** (or ₹44,92,942.50 if your Windows uses Indian digit grouping: same number) and **38,810** units."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Can't find the $ button?",
+     "text": "On a narrow window, groups shrink into one dropdown: widen the window or look for **Formatting** with a small arrow. In some versions pick **Currency** in the **Format** dropdown first, then choose ₹ from the currency list that appears. You can also type `currency` in the title bar **Search** box."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why format here and not in each chart",
+     "text": "Charts can override the look (Day 6), but a format on the column is the default everywhere, including tooltips, tables and exported data. One setting, every page."
+    }
+   ]
+  },
+  {
+   "title": "Summarization and data category",
+   "minutes": 15,
+   "in_one_line": "Stop Power BI adding up numbers like Year and LineNo, and tag place columns so maps understand them.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Power BI adds up every number column by default (that is the **Σ** icon). For sales amounts that is perfect. For a year number it is nonsense. See it for yourself first."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Go to the **Explore** page (page tab at the bottom).",
+      "Click an empty spot, click **Card** in the Visualizations gallery, then tick **Calendar** > **Year** in the Data pane."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a card showing **1.48M** labelled **Sum of Year**. Power BI added 2024 (366 times) and 2025 (365 times) to get 1,479,909: a meaningless number. Press **Delete** to remove this card."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Table view or Data pane",
+      "click a column",
+      "Column tools",
+      "Summarization",
+      "Don't summarize"
+     ],
+     "note": "Summarization sits in the Properties group of Column tools."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the Data pane, click the field name **Year** under **Calendar** (click the name, not its tick box). Column tools appears on the ribbon.",
+      "Open **Summarization** and choose **Don't summarize**.",
+      "Do the same for **Calendar** > **MonthNo** and **WeekdayNo**.",
+      "Do the same for **Sales** > **LineNo** and **UnitPrice**, and **Products** > **ListPrice** and **UnitCost** (adding up prices tells you nothing).",
+      "Leave **Quantity**, **SalesAmount**, **Cost**, **Profit**, **Refund**, **Qty** and **Target** as they are: those really should add up.",
+      "On the Explore page, click an empty spot, click **Table**, and tick **Calendar** > **Year**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the **Σ** has disappeared from Year, MonthNo, WeekdayNo, LineNo, UnitPrice, ListPrice and UnitCost in the Data pane. The new table lists **2024** and **2025** as two rows instead of one big sum. Delete that small table when you have seen it."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Not a lock, just a default",
+     "text": "Don't summarize only changes what happens when you drop the field in. In any visual you can still click the field's arrow in a well and pick Sum, Average, Count and so on."
+    },
+    {
+     "type": "p",
+     "text": "Next, **data categories** tell Power BI that a column holds places, so maps and filters treat it properly."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **Stores** > **City** in the Data pane.",
+      "On Column tools, open **Data category** and choose **City**.",
+      "Click **Stores** > **State** and choose **State or Province**.",
+      "Click **Customers** > **HomeCity** and choose **City**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a small globe icon next to City, State and HomeCity in the Data pane."
+    },
+    {
+     "type": "callout",
+     "tone": "sql",
+     "title": "If you know SQL",
+     "text": "Summarization is the default aggregate a tool wraps around a column. Don't summarize is like putting the column in GROUP BY instead of inside SUM()."
+    }
+   ]
+  },
+  {
+   "title": "Sort by column: months in calendar order",
+   "minutes": 15,
+   "in_one_line": "Make Month, MonthName and Weekday sort by their number columns, so charts read Jan to Dec and Mon to Sun.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Text sorts A to Z, so month names come out Apr, Aug, Dec, Feb... That looks broken in any chart. The Calendar table has a helper number for each name (MonthNo 1 to 12, WeekdayNo 1 = Mon to 7 = Sun). **Sort by column** tells Power BI to sort the name by the number. See the problem first."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "On the **Explore** page, click an empty spot.",
+      "In the Visualizations gallery, click **Slicer** (an icon with a funnel over a small list; hover to check the name). A slicer is a clickable list of values; Day 7 covers it properly.",
+      "With the slicer selected, tick **Calendar** > **Month** in the Data pane.",
+      "If the slicer shows a dropdown or tiles instead of a list, that is fine; open it to read the order."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Apr, Aug, Dec, Feb, Jan, Jul, Jun, Mar, May, Nov, Oct, Sep. Alphabetical, not calendar order."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Data pane",
+      "click Calendar > Month",
+      "Column tools",
+      "Sort by column",
+      "MonthNo"
+     ],
+     "note": "Sort by column sits in the Sort group of Column tools."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the Data pane, click the field name **Month** under **Calendar**.",
+      "On **Column tools**, click **Sort by column**. A list of Calendar's columns opens.",
+      "Click **MonthNo**.",
+      "Look at the slicer on the canvas: it re-sorts by itself.",
+      "Now click **Calendar** > **MonthName**, click **Sort by column** > **MonthNo**.",
+      "Click **Calendar** > **Weekday**, click **Sort by column** > **WeekdayNo**.",
+      "Add a second slicer: click an empty spot, click **Slicer**, tick **Calendar** > **Weekday**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the Month slicer now reads **Jan, Feb, Mar ... Dec**, and the Weekday slicer reads **Mon, Tue, Wed, Thu, Fri, Sat, Sun**. Every chart that uses these fields will follow the same order from now on."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "An error about 'more than one value'?",
+     "text": "Sort by column needs exactly one number for each name. Month to MonthNo is fine (Jan is always 1). If you see that error, you probably picked the wrong helper column, such as Date. Click Sort by column again and choose the right one."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Sorting in Table view is different",
+     "text": "The arrow on a Table view header (Day 2) only re-orders the rows you are looking at. Sort by column changes how the field sorts in every visual."
+    },
+    {
+     "type": "p",
+     "text": "Keep the two slicers on the Explore page for now. You can delete them at the end of today if the page feels busy."
+    }
+   ]
+  },
+  {
+   "title": "Hide fields (and display folders)",
+   "minutes": 10,
+   "in_one_line": "Hide columns nobody needs in reports, learn how to bring them back, and optionally group fields into folders.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A tidy Data pane is faster to work with. **Hide in report view** removes a field from the Data pane in Report view, but keeps it in the model. Think of it as putting it in a drawer, not throwing it away."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the Data pane, expand **Sales** and right-click **LineNo**.",
+      "Click **Hide in report view** (some versions just say **Hide**).",
+      "Look at the Data pane in Report view: LineNo has gone from the Sales list.",
+      "Click the **Table view** icon and show **Sales**: LineNo is still there, shown in grey or with a hidden marker.",
+      "Click the **Model view** icon. In the Sales box, LineNo shows an eye icon with a line through it."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: LineNo is missing from the Data pane in Report view, but still visible (greyed or with a crossed-out eye) in Table view and Model view."
+    },
+    {
+     "type": "p",
+     "text": "To bring a hidden field back: in **Model view**, hover over the field in its box and click the crossed-out eye. Or in Report view, right-click any field in the Data pane and choose **View hidden**; hidden fields then appear greyed, and right-clicking one offers **Unhide**. Leave LineNo hidden; Day 4 hides more columns the same way."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Hide is not delete",
+     "text": "**Delete from model** removes a column for good (until you reload the file into a new model). Today use only Hide. Day 13 shows when deleting columns is worth it."
+    },
+    {
+     "type": "p",
+     "text": "**Optional: display folders.** On a big table you can put fields into folders. Try it, then undo it so your Data pane matches the lessons."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In **Model view**, click **SalesAmount** in the Sales box. Hold **Ctrl** and also click **Cost** and **Profit**.",
+      "In the **Properties** pane on the right, find **Display folder** and type `Money`. Press **Enter**.",
+      "Look at the Data pane: Sales now has a **Money** folder holding the three fields.",
+      "Select the three fields again (Ctrl+click), clear the **Display folder** box and press **Enter**. The folder disappears."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the Money folder appeared and then disappeared. SalesAmount, Cost and Profit are back directly under Sales."
+    }
+   ]
+  },
+  {
+   "title": "Groups and bins with right-click",
+   "minutes": 20,
+   "in_one_line": "Build a Product (groups) field and a SalesAmount (bins) field from the right-click menu, and chart both.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Kettle & Co's managers think in hot drinks, cold drinks and food, not in 20 product names. A **group** gives you that field without touching the file. A **bin** does the same for numbers, cutting them into equal ranges."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Data pane",
+      "right-click Products > Product",
+      "New group"
+     ],
+     "note": "Same window: Column tools > Data groups > New data group."
+    },
+    {
+     "type": "screen",
+     "label": "Groups window (for a text column)",
+     "areas": [
+      {
+       "name": "Name",
+       "where": "top",
+       "what": "The new field's name. Power BI suggests **Product (groups)**. Keep it."
+      },
+      {
+       "name": "Field",
+       "where": "under Name",
+       "what": "The column being grouped (Product)."
+      },
+      {
+       "name": "Group type",
+       "where": "under Field",
+       "what": "**List** for text columns. (Numbers can use **Bin**.)"
+      },
+      {
+       "name": "Ungrouped values",
+       "where": "left list",
+       "what": "Values not in any group yet. Ctrl+click to pick several."
+      },
+      {
+       "name": "Group button",
+       "where": "between the two lists",
+       "what": "Moves the picked values into a new group."
+      },
+      {
+       "name": "Groups and members",
+       "where": "right list",
+       "what": "Your groups, each with its members. Double-click a group name to rename it."
+      },
+      {
+       "name": "Include Other group",
+       "where": "tick box under the lists",
+       "what": "Puts every value you did not group into one group called **Other**."
+      },
+      {
+       "name": "OK / Cancel",
+       "where": "bottom right",
+       "what": "OK creates the new field."
       }
      ]
     },
     {
      "type": "steps",
      "items": [
-      "Look at **Applied Steps** for sales_2025: usually **Source**, **Promoted Headers**, **Changed Type**.",
-      "Click **Source**. The headers become Column1, Column2... and the first data row reads OrderID, LineNo, OrderDate... This is the file before headers were promoted.",
-      "Click **Changed Type** (the last step) to return to the finished state.",
-      "Turn on **View** > **Formula Bar** if you cannot see a formula above the grid.",
-      "On the **View** tab, tick **Column quality** and **Column distribution**. Small bars appear under each header."
+      "In the Data pane, expand **Products** and right-click **Product** > **New group**. The Groups window opens.",
+      "In **Ungrouped values**, click **Masala Chai**, then hold **Ctrl** and click **Ginger Lemon Tea**, **Kashmiri Kahwa**, **Green Tea**, **Filter Coffee**, **Cappuccino** and **Cafe Mocha** (7 items).",
+      "Click **Group**. A new group appears on the right with a long name made of its members.",
+      "Double-click that group's name, type `Hot drinks` and press **Enter**.",
+      "Ctrl+click **Iced Peach Tea**, **Cold Brew** and **Hazelnut Frappe**, click **Group**, and rename it `Cold drinks`.",
+      "Ctrl+click the eight food items: **Samosa (2 pcs)**, **Vada Pav**, **Paneer Tikka Sandwich**, **Veg Puff**, **Masala Fries**, **Chocolate Brownie**, **Gulab Jamun (2 pcs)**, **Blueberry Muffin**. Click **Group** and rename it `Food`.",
+      "Tick **Include Other group**. Kettle Mug and Tea Gift Box (merchandise) will land in Other.",
+      "Click **OK**."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: at Source, 12 columns named Column1 to Column12; at Changed Type, the proper names with type icons (ABC on OrderID, a calendar on OrderDate, 1.2 on SalesAmount). Under each header, Valid 100% (CustomerID shows some Empty)."
+     "text": "What you should see: a new field **Product (groups)** under Products in the Data pane, with a special group icon."
     },
     {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Always click the LAST step before adding a new one",
-     "text": "If a middle step is selected when you click a button, Power Query inserts the new step there and asks you to confirm with **Insert Step**. That can break the steps after it. Leave sales_2025 unchanged today; Day 4 works on it."
+     "type": "steps",
+     "items": [
+      "On the **Explore** page, click an empty spot and click **Clustered bar chart**.",
+      "Tick **Products** > **Product (groups)**, then **Sales** > **SalesAmount**.",
+      "Switch on **Data labels** (Format visual paintbrush > Visual > Data labels)."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: **Hot drinks** about ₹1.89M (1,890,272.50), **Cold drinks** ₹1.31M (1,307,901.00), **Food** ₹1.12M (1,117,692.50), **Other** ₹0.18M (177,076.50). Just three cold drinks sell nearly 70% as much as seven hot ones. (If every bar shows ₹4.49M, the Sales to Products line is missing: see Day 2's quick fix.)"
+    },
+    {
+     "type": "p",
+     "text": "Now a **bin**: how big is a typical order line? Cut SalesAmount into ₹100 ranges."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the Data pane, right-click **Sales** > **SalesAmount** > **New group**.",
+      "The same window opens, but **Group type** shows **Bin** because this is a number. Leave **Bin type** as **Size of bins**.",
+      "Set **Bin size** to `100`. Click **OK**.",
+      "A new field **SalesAmount (bins)** appears under Sales.",
+      "On the Explore page, click an empty spot and click **Clustered column chart**.",
+      "Tick **Sales** > **SalesAmount (bins)** (it goes to the X-axis). Then drag **Sales** > **OrderID** into the **Y-axis** well. Because OrderID is text, Power BI counts it: the well says **Count of OrderID**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: ten columns, one per ₹100 range, counting order lines: **0**: 7,437; **100**: 8,558; **200**: 2,923; **300**: 1,379; **400**: 1,120; **500**: 552; **600**: 524; **700**: 238; **800**: 263; **900**: 79. They add up to 23,073. Most lines are under ₹200. (Labels may show the ₹ sign, and an axis may skip some labels if the chart is narrow.)"
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Two windows",
-     "text": "Power BI now has two windows: the report and the Power Query Editor. If you lose one, use the taskbar or Alt+Tab. You cannot edit the report while the editor is open; close it with Close & Apply (or Close) when you are done."
-    }
-   ]
-  },
-  {
-   "title": "Bring in the messy file and fix the headers",
-   "minutes": 15,
-   "in_one_line": "Load returns_messy.csv into Power Query, undo any wrong header guess, skip the junk lines and promote the real header.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "First, look at the raw file yourself so you know what Power Query is dealing with."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In File Explorer, open your data folder, right-click **returns_messy.csv** > **Open with** > **Notepad** (if Notepad is not listed, choose **Choose another app**).",
-      "Read the top: line 1 is a title, line 2 'Generated from POS on 2026-01-02', line 3 only commas (blank), line 4 the real header: Return ID, Return Date, Store, Product Code, Qty Returned, Refund (Rs), Reason, Location, Notes.",
-      "Close Notepad without saving."
-     ]
-    },
-    {
-     "type": "ui",
-     "path": [
-      "Power Query Editor",
-      "Home",
-      "New Source (click its arrow)",
-      "Text/CSV"
-     ],
-     "note": "Inside the Power Query Editor window, not the report window."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In the Power Query Editor, click the arrow on **Home** > **New Source** and choose **Text/CSV**.",
-      "Open **returns_messy.csv** from your data folder.",
-      "In the preview, notice the title text in the first column and the empty columns. Click **OK** (if your version shows **Load** and **Transform Data**, choose **Transform Data**).",
-      "A new query, **returns_messy**, appears in the Queries pane and is selected."
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "The header gotcha: check this before anything else",
-     "text": "Power Query tries to guess the header row. With junk lines on top it often guesses wrong. Look at the first column header. **Case A:** headers are Column1 to Column9 and row 1 reads 'Kettle & Co - Store returns export'. **Case B:** the first header itself reads 'Kettle & Co - Store returns export' (others Column2, Column3...) and row 1 reads 'Generated from POS on 2026-01-02'. In Case B, Power Query promoted the junk title to headers."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Look at **Applied Steps**. Delete everything below **Source**, starting from the bottom: click the **X** next to **Changed Type**, then (Case B only) the **X** next to **Promoted Headers**.",
-      "Click **Source**. You should now have only one step."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: only **Source** in Applied Steps, headers **Column1** to **Column9**, row 1 'Kettle & Co - Store returns export', row 4 'Return ID, Return Date, Store...'. Status bar: **9 COLUMNS, 273 ROWS**."
-    },
-    {
-     "type": "p",
-     "text": "Now skip the three junk lines and promote the real header."
-    },
-    {
-     "type": "ui",
-     "path": [
-      "Home",
-      "Reduce Rows group",
-      "Remove Rows",
-      "Remove Top Rows"
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **Home** > **Remove Rows** > **Remove Top Rows**.",
-      "Type `3` in **Number of rows** and click **OK**. Row 1 now reads Return ID, Return Date, Store...",
-      "Click **Home** > **Use First Row as Headers** (it is also on the Transform tab).",
-      "Power Query adds two steps: **Promoted Headers** and a **Changed Type** it guessed by itself. Click the **X** next to that new **Changed Type**. We set types ourselves later, once the data is clean, because guessing on dirty data can cause errors."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Applied Steps **Source**, **Removed Top Rows**, **Promoted Headers**. Headers Return ID, Return Date, Store, Product Code, Qty Returned, Refund (Rs), Reason, Location, Notes, all with the ABC (text) icon. Status bar: **9 COLUMNS, 269 ROWS**."
-    }
-   ]
-  },
-  {
-   "title": "Remove junk rows: blanks and duplicates",
-   "minutes": 10,
-   "in_one_line": "Drop the 3 blank rows and the 6 duplicated rows to reach 260.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "A blank row is a row with nothing in any column. A duplicate is a row exported twice. Both inflate counts and totals, so they go."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Make sure **Promoted Headers** (the last step) is selected.",
-      "Click **Home** > **Remove Rows** > **Remove Blank Rows**.",
-      "Check the status bar: it drops by 3."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: a new step **Removed Blank Rows** and **266 ROWS** in the status bar."
-    },
-    {
-     "type": "p",
-     "text": "Before deleting duplicates, it is good practice to look at them."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click the **Return ID** header, then hold **Shift** and click the **Notes** header. All nine columns are now selected (highlighted).",
-      "Click **Home** > **Keep Rows** > **Keep Duplicates**. You see only the rows that have an identical twin.",
-      "Read them: 12 rows, six pairs (RT0018, RT0037, RT0058, RT0089, RT0206, RT0253 each appear twice).",
-      "Delete this **Kept Duplicates** step with its **X**; it was only for looking.",
-      "With all nine columns still selected (reselect with Return ID, Shift+click Notes if needed), click **Home** > **Remove Rows** > **Remove Duplicates**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: a step **Removed Duplicates** and **260 ROWS**. That is the true number of returns."
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Which columns you select matters",
-     "text": "Remove Duplicates only compares the columns you selected. With all columns selected, a row goes only if every value matches another row. Select just one column, and Power Query keeps the first row for each value of that column and drops the rest, which can delete real data. Here Return ID is unique after cleaning, but get into the habit of checking."
+     "title": "Change a group later",
+     "text": "Right-click the group field (Product (groups) or SalesAmount (bins)) > **Edit groups** to reopen the window, move members or change the bin size. No formula involved."
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "Remove Duplicates on all columns is `SELECT DISTINCT *`. Keep Duplicates is like `GROUP BY all columns HAVING COUNT(*) > 1`, but returning every copy."
-    }
-   ]
-  },
-  {
-   "title": "Clean text and numbers",
-   "minutes": 25,
-   "in_one_line": "Fix the store codes, turn Refund into a real number, set types, and tidy the reasons.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "**Store codes.** Look at the distribution bar under **Store**: dozens of distinct values (59) for what should be 12 stores. ' kc04 ', 'KC04' and 'kc04' look different to a computer. Two clicks fix it."
-    },
-    {
-     "type": "ui",
-     "path": [
-      "Transform",
-      "Text Column group",
-      "Format",
-      "Trim / UPPERCASE"
-     ]
+     "text": "A group is a `CASE WHEN Product IN (...) THEN 'Hot drinks' ... ELSE 'Other' END` column, and a bin is `FLOOR(SalesAmount / 100) * 100`. Power BI writes both for you from the dialog."
     },
     {
      "type": "steps",
      "items": [
-      "Click the **Store** header to select only that column.",
-      "Click **Transform** > **Format** > **Trim**. Leading and trailing spaces disappear.",
-      "Click **Transform** > **Format** > **UPPERCASE**."
+      "Click the **Save** icon in the title bar."
      ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: steps **Trimmed Text** and **Uppercased Text**. Store values look like KC01 to KC12, and the distribution bar under Store says **12 distinct**."
-    },
-    {
-     "type": "p",
-     "text": "**Refund.** It holds text like 'Rs 115.00'. You cannot add up text, so remove the 'Rs ' prefix and any thousands commas, then make it a number."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click the **Refund (Rs)** header.",
-      "Click **Home** > **Replace Values** (also on the Transform tab, or right-click the header > **Replace Values**).",
-      "In **Value To Find**, type `Rs ` : capital R, small s, then one space. Leave **Replace With** empty. Click **OK**.",
-      "Do it again: **Replace Values**, Value To Find `,` (a comma), Replace With empty, **OK**. This file has no refunds above 999, so there are no commas today, but next month's export might; the step makes the query future-proof."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: steps **Replaced Value** and **Replaced Value1**, and Refund values like 115.00, 65.00, 216.00 (still left-aligned text for now)."
-    },
-    {
-     "type": "p",
-     "text": "**Data types.** Now that values are clean, tell Power Query what each column is. Click the small type icon on the LEFT of each header and choose the type."
-    },
-    {
-     "type": "table",
-     "head": [
-      "Column",
-      "Click the icon and choose",
-      "Icon afterwards"
-     ],
-     "rows": [
-      [
-       "Return ID",
-       "Text",
-       "ABC"
-      ],
-      [
-       "Return Date",
-       "Date",
-       "Calendar"
-      ],
-      [
-       "Store",
-       "Text",
-       "ABC"
-      ],
-      [
-       "Product Code",
-       "Text",
-       "ABC"
-      ],
-      [
-       "Qty Returned",
-       "Whole Number",
-       "123"
-      ],
-      [
-       "Refund (Rs)",
-       "Decimal Number",
-       "1.2"
-      ]
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: one step **Changed Type** (Power Query groups type changes made one after another into one step). Refund numbers are right-aligned. Column quality under Return Date, Qty Returned and Refund (Rs) shows **Valid 100%**, no Error."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "A box says Replace current or Add new step?",
-     "text": "It appears when you change a type that a previous Changed Type step already set. **Add new step** is always safe."
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Errors in Refund after changing the type?",
-     "text": "Check the first Replace Values step: the text to find must be exactly `Rs ` with the space. If your Windows uses a comma as the decimal mark, right-click the header > **Change Type** > **Using Locale**, choose **Decimal Number** and locale **English (India)**."
-    },
-    {
-     "type": "p",
-     "text": "**Reasons.** The Reason column has 14 spellings of 4 reasons. Same two-click idea, different format."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click the **Reason** header.",
-      "Click **Transform** > **Format** > **Trim**.",
-      "Click **Transform** > **Format** > **Capitalize Each Word**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: steps **Trimmed Text1** and **Capitalized Each Word**. The Reason distribution bar shows **4 distinct**: Wrong Item, Quality Issue, Damaged, Late Delivery."
-    }
-   ]
-  },
-  {
-   "title": "Split, remove and rename",
-   "minutes": 15,
-   "in_one_line": "Split Location into City and State, drop Notes, and give every column and the query clean names.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "'Mumbai, Maharashtra' is two facts in one cell. Splitting it lets you chart returns by city or by state."
-    },
-    {
-     "type": "ui",
-     "path": [
-      "Home",
-      "Transform group",
-      "Split Column",
-      "By Delimiter"
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click the **Location** header.",
-      "Click **Home** > **Split Column** > **By Delimiter**.",
-      "In the dialog, set **Select or enter delimiter** to **Comma**, and **Split at** to **Each occurrence of the delimiter**. Click **OK**.",
-      "Two columns appear: **Location.1** (city) and **Location.2** (state). Power Query adds a Changed Type step for them automatically; that is fine.",
-      "State values start with a space (' Maharashtra'). Select **Location.1**, Ctrl+click **Location.2**, then **Transform** > **Format** > **Trim**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Location.1 values like Bengaluru, Lucknow, Mumbai and Location.2 values like Karnataka, Uttar Pradesh, Maharashtra with no leading space."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click the **Notes** header. Its column quality shows about 85% Empty.",
-      "Click **Home** > **Remove Columns** (or right-click the header > **Remove**, or press **Delete**)."
-     ]
-    },
-    {
-     "type": "p",
-     "text": "Now rename the columns so they are short, have no spaces and match the other tables (StoreID and ProductID, exactly like in sales_2025, Stores and Products). Double-click a header, type the new name, press **Enter**."
-    },
-    {
-     "type": "table",
-     "head": [
-      "Old name",
-      "New name"
-     ],
-     "rows": [
-      [
-       "Return ID",
-       "ReturnID"
-      ],
-      [
-       "Return Date",
-       "ReturnDate"
-      ],
-      [
-       "Store",
-       "StoreID"
-      ],
-      [
-       "Product Code",
-       "ProductID"
-      ],
-      [
-       "Qty Returned",
-       "Qty"
-      ],
-      [
-       "Refund (Rs)",
-       "Refund"
-      ],
-      [
-       "Reason",
-       "Reason (no change)"
-      ],
-      [
-       "Location.1",
-       "City"
-      ],
-      [
-       "Location.2",
-       "State"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "text": "Finally, name the query itself. The query name becomes the table name in your report."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In **Query Settings** on the right, under **Properties**, click the **Name** box.",
-      "Replace returns_messy with `Returns` and press **Enter**. (Or right-click the query in the Queries pane > **Rename**.)"
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: a query called **Returns** with 9 columns in this order: ReturnID, ReturnDate, StoreID, ProductID, Qty, Refund, Reason, City, State. Status bar **9 COLUMNS, 260 ROWS**. The renames show as a single **Renamed Columns** step."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Renaming here is like `AS` aliases in a view, except it is stored once and every report uses the new names. Matching names (StoreID, ProductID) across tables also help relationships, as you saw with autodetect on Day 2."
-    }
-   ]
-  },
-  {
-   "title": "Check, read the steps, Close & Apply",
-   "minutes": 15,
-   "in_one_line": "Health-check the result, read your recipe, load it, and verify the totals in the report.",
-   "blocks": [
-    {
-     "type": "steps",
-     "items": [
-      "On the **View** tab, tick **Column profile**, then click the **Reason** header. A panel at the bottom shows column statistics and a value distribution chart.",
-      "Read the bottom-right status bar: **Column profiling based on top 1000 rows**. Profiling looks at the first 1,000 rows only. This table has 260, so it sees everything. On big tables click that text and choose **Column profiling based on entire data set**.",
-      "Look at the column quality bars: every column should show **Valid 100%**, no Error, no Empty."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Reason's value distribution shows four bars (hover a bar to see its count): Wrong Item 69, Quality Issue 67, Damaged 66, Late Delivery 58. Column statistics show Count 260."
-    },
-    {
-     "type": "p",
-     "text": "Your Applied Steps are now the full recipe. Click a few to watch the data change, then click the last one again. They should read roughly like this (names can differ slightly by version):"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Source, Removed Top Rows, Promoted Headers",
-      "Removed Blank Rows, Removed Duplicates",
-      "Trimmed Text, Uppercased Text, Replaced Value, Replaced Value1, Changed Type",
-      "Trimmed Text1, Capitalized Each Word",
-      "Split Column by Delimiter, Changed Type1, Trimmed Text2, Removed Columns, Renamed Columns"
-     ]
-    },
-    {
-     "type": "p",
-     "text": "Curious what Power Query wrote? Click **Home** > **Advanced Editor** (or View > Advanced Editor). You will see M code like this. Read it, do not edit it, and click **Cancel** or **Done**. Your file path will show your own user name."
-    },
-    {
-     "type": "code",
-     "lang": "m",
-     "code": "let\n    Source = Csv.Document(File.Contents(\"C:\\Users\\YourName\\Documents\\PowerBI-15-days\\data\\returns_messy.csv\"), [Delimiter = \",\", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),\n    #\"Removed Top Rows\" = Table.Skip(Source, 3),\n    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Removed Top Rows\", [PromoteAllScalars = true]),\n    #\"Removed Blank Rows\" = Table.SelectRows(#\"Promoted Headers\", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {\"\", null}))),\n    #\"Removed Duplicates\" = Table.Distinct(#\"Removed Blank Rows\"),\n    #\"Trimmed Text\" = Table.TransformColumns(#\"Removed Duplicates\", {{\"Store\", Text.Trim, type text}}),\n    #\"Uppercased Text\" = Table.TransformColumns(#\"Trimmed Text\", {{\"Store\", Text.Upper, type text}}),\n    #\"Replaced Value\" = Table.ReplaceValue(#\"Uppercased Text\", \"Rs \", \"\", Replacer.ReplaceText, {\"Refund (Rs)\"}),\n    #\"Replaced Value1\" = Table.ReplaceValue(#\"Replaced Value\", \",\", \"\", Replacer.ReplaceText, {\"Refund (Rs)\"}),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Replaced Value1\", {{\"Return ID\", type text}, {\"Return Date\", type date}, {\"Store\", type text}, {\"Product Code\", type text}, {\"Qty Returned\", Int64.Type}, {\"Refund (Rs)\", type number}}),\n    #\"Trimmed Text1\" = Table.TransformColumns(#\"Changed Type\", {{\"Reason\", Text.Trim, type text}}),\n    #\"Capitalized Each Word\" = Table.TransformColumns(#\"Trimmed Text1\", {{\"Reason\", Text.Proper, type text}}),\n    #\"Split Column by Delimiter\" = Table.SplitColumn(#\"Capitalized Each Word\", \"Location\", Splitter.SplitTextByDelimiter(\",\", QuoteStyle.Csv), {\"Location.1\", \"Location.2\"}),\n    #\"Changed Type1\" = Table.TransformColumnTypes(#\"Split Column by Delimiter\", {{\"Location.1\", type text}, {\"Location.2\", type text}}),\n    #\"Trimmed Text2\" = Table.TransformColumns(#\"Changed Type1\", {{\"Location.1\", Text.Trim, type text}, {\"Location.2\", Text.Trim, type text}}),\n    #\"Removed Columns\" = Table.RemoveColumns(#\"Trimmed Text2\", {\"Notes\"}),\n    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Columns\", {{\"Return ID\", \"ReturnID\"}, {\"Return Date\", \"ReturnDate\"}, {\"Store\", \"StoreID\"}, {\"Product Code\", \"ProductID\"}, {\"Qty Returned\", \"Qty\"}, {\"Refund (Rs)\", \"Refund\"}, {\"Location.1\", \"City\"}, {\"Location.2\", \"State\"}})\nin\n    #\"Renamed Columns\""
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **Home** > **Close & Apply** (far left). The editor closes and the report window loads the new table.",
-      "Open **Table view**, click **Returns** in the Data pane and read the status bar.",
-      "Click the **Refund** column and give it the ₹ currency format with Column tools, as on Day 2.",
-      "Go to **Report view**, add a new page with **+** and rename it `Returns`.",
-      "Build a **Card** with **Returns** > **Refund**.",
-      "Build a **Table** with **Reason**, **ReturnID** and **Refund**. In the Columns well, click the arrow next to **ReturnID** and choose **Count**.",
-      "Press **Ctrl+S**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Table view says **Returns (260 rows)**. The card shows about **₹32.5K** (Sum of Refund, exactly ₹32,502.60). The table (rows may be in a different order): Damaged 66 / ₹8,573.00, Late Delivery 58 / ₹7,614.50, Quality Issue 67 / ₹8,616.10, Wrong Item 69 / ₹7,699.00; Total **260** / **₹32,502.60**."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "New lines in Model view?",
-     "text": "Because Returns has StoreID and ProductID columns, autodetect may have linked it to Stores and Products. Leave whatever you see; Day 5 checks every relationship properly."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Need to change something later?",
-     "text": "Click **Home** > **Transform data**, select the **Returns** query, click the step to change, and use its gear icon or the X. Then Close & Apply again."
     }
    ]
   }
  ],
  "exercise": {
-  "title": "Explore your clean Returns table",
-  "brief": "Prove the recipe works step by step, then answer a few questions with visuals on the Returns page.",
+  "title": "Finish the tidy-up on your own",
+  "brief": "Apply today's menus to the tables you have not touched yet, and rebuild Day 2's channel grouping without an extra table.",
   "tasks": [
-   "Open the Power Query Editor, select the **Returns** query and click each Applied Step from Source to Renamed Columns. Note the row count in the status bar at Source, Removed Top Rows, Promoted Headers, Removed Blank Rows and Removed Duplicates.",
-   "Right-click the **Removed Top Rows** step > **Rename** and call it `Skip 3 junk lines`. Click the last step again, then Close & Apply.",
-   "On the Returns page, build a **Clustered column chart** of Count of ReturnID by **Returns** > **StoreID**. Which store has the most returns and which the fewest?",
-   "Add a card with Sum of **Qty**.",
-   "Build a bar chart of Count of ReturnID by **Returns** > **City**.",
-   "Save with Ctrl+S."
+   "Format **Returns** > **Refund** as ₹ with 2 decimals and **Targets** > **Target** as ₹ with 0 decimals. Check them on the Explore page with a card each.",
+   "Set the data category of **Returns** > **City** to City and **Returns** > **State** to State or Province.",
+   "Right-click **Sales** > **Channel** > **New group**. Put Takeaway and Delivery into a group called `Off-premise` and Dine-in into a group called `In-store`. Chart it as a bar chart with SalesAmount.",
+   "Right-click **Sales** > **Quantity** > **New group** and make bins of size `1`. Build a column chart of Quantity (bins) with Count of OrderID.",
+   "Find **Calendar** > **DayType** in Table view and confirm its data type is Text. Make sure **Calendar** > **Year** shows no Σ.",
+   "Delete the two slicers on Explore if you like, then save."
   ],
   "expected": [
-   "Row counts: 273 at Source, 270 after Removed Top Rows, 269 after Promoted Headers, 266 after Removed Blank Rows, 260 after Removed Duplicates.",
-   "The renamed step shows as 'Skip 3 junk lines' and the query still returns 260 rows.",
-   "Most returns: **KC08** with 42 (Connaught Place, New Delhi). Fewest: **KC05** with 9 (HSR Layout, Bengaluru).",
-   "Sum of Qty: **274** items returned.",
-   "City bars: Mumbai 58 is the longest, New Delhi 42 next, Lucknow 11 the shortest."
+   "Refund card about **₹32.5K** (₹32,502.60, all 2025 returns). Target card **₹2.41M** (₹2,413,000).",
+   "A globe icon next to Returns > City and Returns > State.",
+   "Channel groups: **Off-premise** ₹2.31M (2,314,311.90) and **In-store** ₹2.18M (2,178,630.60): the same answer as Day 2's Enter data table, with no extra table needed.",
+   "Quantity bins: 1 unit 15,246 lines; 2 units 2,594; 3 units 2,556; 4 units 2,677. Most order lines are a single item.",
+   "DayType is Text (values Weekday and Weekend); Year has no Σ."
   ]
  },
  "quiz": [
   {
-   "q": "Does Power Query change your original CSV file?",
+   "q": "What is the difference between data type and format?",
    "options": [
-    "Yes, every step edits the file",
-    "No, it applies the steps to a copy every time it loads",
-    "Only when you click Close & Apply",
-    "Only Replace Values does"
+    "None, they are the same",
+    "Type is what the value is; format is how it looks",
+    "Format changes the stored value",
+    "Type only matters for text"
    ],
    "answer": 1,
-   "why": "The source file is never touched. Power Query replays the Applied Steps on fresh data each refresh."
+   "why": "SalesAmount stays a Decimal number whether it shows as 288 or ₹288.00. Format changes only the look."
   },
   {
-   "q": "After loading returns_messy.csv, the first column header reads 'Kettle & Co - Store returns export'. What should you do first?",
+   "q": "Where do you give SalesAmount a ₹ sign so it shows everywhere?",
    "options": [
-    "Rename the column",
-    "Remove the top 2 rows",
-    "Delete the Changed Type and Promoted Headers steps, then remove the top 3 rows and promote headers",
-    "Remove blank rows"
-   ],
-   "answer": 2,
-   "why": "Power Query promoted the junk title line to headers. Undo that by deleting those steps, then skip the 3 junk lines and promote the real header row."
-  },
-  {
-   "q": "Which removes spaces at the start and end of text?",
-   "options": [
-    "Clean",
-    "Trim",
-    "UPPERCASE",
-    "Split Column"
+    "In each chart's Format pane",
+    "Column tools > the $ dropdown > a ₹ entry",
+    "In the CSV file",
+    "Model view > Manage relationships"
    ],
    "answer": 1,
-   "why": "Trim removes leading and trailing spaces. Clean removes non-printing characters."
+   "why": "A format set on the column in Column tools is the default in every visual and page."
   },
   {
-   "q": "Why change the Refund column type only after Replace Values?",
+   "q": "A card with Calendar > Year shows 1.48M. What should you change?",
    "options": [
-    "Replace Values only works on numbers",
-    "Text like 'Rs 115.00' cannot become a number, so the conversion would give errors",
-    "Types must always be the last step",
-    "It makes refresh faster"
+    "The data type to Text",
+    "Summarization to Don't summarize",
+    "The data category to City",
+    "Nothing, it is correct"
    ],
    "answer": 1,
-   "why": "A number type cannot hold 'Rs '. Clean the text first, then convert, and every value converts cleanly."
+   "why": "Power BI summed the year on every row. Don't summarize makes Year behave like a label."
   },
   {
-   "q": "You select only the Reason column and click Remove Duplicates. What happens?",
+   "q": "Month names show Apr, Aug, Dec... How do you fix the order?",
    "options": [
-    "Nothing",
-    "Exact duplicate rows are removed",
-    "Only one row per reason is kept, so you lose most of your data",
-    "Reasons are trimmed"
-   ],
-   "answer": 2,
-   "why": "Remove Duplicates compares only the selected columns. With just Reason selected, you would keep 4 rows."
-  },
-  {
-   "q": "The status bar says 'Column profiling based on top 1000 rows'. What does that mean?",
-   "options": [
-    "Only 1000 rows will load",
-    "Quality and distribution bars look at the first 1000 rows only",
-    "The file is limited to 1000 rows",
-    "Close & Apply loads 1000 rows at a time"
+    "Rename the months",
+    "Select Calendar > Month, Column tools > Sort by column > MonthNo",
+    "Sort the Table view header",
+    "Change Month to a Date type"
    ],
    "answer": 1,
-   "why": "Profiling is a preview statistic. All rows still load. Switch to the entire data set for exact profiles on big tables."
+   "why": "Sort by column makes Month sort by its MonthNo helper, in every visual."
   },
   {
-   "q": "Where do you see, reorder or delete the transformations of a query?",
+   "q": "What does Hide in report view do to LineNo?",
    "options": [
-    "The Data pane",
-    "Applied Steps in the Query Settings pane",
-    "The Filters pane",
-    "Model view"
+    "Deletes it",
+    "Removes it from the Data pane in Report view but keeps it in the model",
+    "Hides it from Table view only",
+    "Moves it to another table"
    ],
    "answer": 1,
-   "why": "Applied Steps lists every transformation in order. Click to view, X to delete, gear to edit."
+   "why": "Hiding tidies the field list. The data stays, and you can unhide it anytime."
   },
   {
-   "q": "What does Close & Apply do?",
+   "q": "You want Kettle Mug and Tea Gift Box in one bucket without picking them. Which option in the Groups window does that?",
    "options": [
-    "Discards your changes",
-    "Closes the editor and loads the query results into the model",
-    "Publishes the report",
-    "Saves the .pbix file"
+    "Bin size",
+    "Include Other group",
+    "Group type: Bin",
+    "Display folder"
    ],
    "answer": 1,
-   "why": "It applies the queries and loads the tables. You still need Ctrl+S to save the file."
+   "why": "Include Other group puts every ungrouped value into a group called Other."
+  },
+  {
+   "q": "What does a bin of size 100 on SalesAmount do?",
+   "options": [
+    "Rounds every sale to 100",
+    "Cuts sales into ranges 0-99, 100-199 and so on",
+    "Deletes sales over 100",
+    "Counts orders over 100"
+   ],
+   "answer": 1,
+   "why": "Bins make equal-sized ranges, so you can count how many lines fall in each."
   }
  ],
  "if_stuck": [
   {
-   "problem": "After Use First Row as Headers, my headers are 'Generated from POS...' or blank.",
-   "fix": "You removed too few or too many rows, or the header gotcha happened. Delete steps from the bottom until only Source is left, check headers are Column1 to Column9, then Remove Top Rows 3 and Use First Row as Headers."
+   "problem": "Column tools does not appear.",
+   "fix": "Click the field NAME (not its tick box) in the Data pane, or a column header in Table view. Column tools only shows while a column is selected."
   },
   {
-   "problem": "A box asks me to Insert Step.",
-   "fix": "You had a middle step selected. Click Cancel, click the last step in Applied Steps, then repeat the action."
+   "problem": "The ₹ symbol is not in the currency list.",
+   "fix": "Scroll the $ dropdown; currencies are listed by symbol and language. Any ₹ entry works. Or choose Currency in the Format dropdown first and then pick ₹."
   },
   {
-   "problem": "Refund shows Error after changing it to Decimal Number.",
-   "fix": "Click the Error cell to read the message. Usually 'Rs ' was not fully removed (check the space) or a locale issue: use Change Type > Using Locale > Decimal Number, English (India)."
+   "problem": "Sort by column shows an error.",
+   "fix": "Check you selected the name column (Month) and picked its number helper (MonthNo). Each name must map to exactly one number."
   },
   {
-   "problem": "I have 266 rows instead of 260.",
-   "fix": "Remove Duplicates was skipped or only some columns were selected. Select all nine columns (Return ID, then Shift+click the last column) and Remove Duplicates again, or check the step order."
+   "problem": "New group is missing from the right-click menu.",
+   "fix": "Right-click the field itself (Product), not the table name. Or select the field and use Column tools > Data groups > New data group."
   },
   {
-   "problem": "I can't see the formula bar or the quality bars.",
-   "fix": "Power Query Editor > View tab > tick Formula Bar, Column quality and Column distribution."
+   "problem": "My group chart shows the same value on every bar.",
+   "fix": "The Sales to Products relationship is missing. In Model view drag Sales ProductID onto Products ProductID (Day 2's quick fix)."
   },
   {
-   "problem": "I closed the Power Query window and lost my work.",
-   "fix": "If you clicked Close & Apply, it is loaded; just save the .pbix. If you chose Close without applying, Power BI shows a yellow bar 'pending changes'; click Apply changes."
+   "problem": "I hid the wrong field.",
+   "fix": "Model view: hover the field and click its crossed-out eye. Or right-click in the Data pane > View hidden, then right-click the greyed field > Unhide."
   }
  ],
  "recap": [
-  "Explain what Power Query is and why its steps replay on every refresh.",
-  "Find the Queries pane, formula bar, preview grid, type icons, Applied Steps and status bar in the Power Query Editor.",
-  "Spot and undo a wrong header guess, then Remove Top Rows and Use First Row as Headers.",
-  "Remove blank rows and duplicates, and know why the selected columns matter.",
-  "Trim, change case, replace values, set data types, split a column, remove and rename columns.",
-  "Read data profiling (quality, distribution, profile) and confirm results with row counts and totals."
+  "Rename a column three ways and check or change its data type in Column tools.",
+  "Show ₹, % and thousands separators with the Format group, once for every visual.",
+  "Set Don't summarize for numbers that are labels (Year, MonthNo, LineNo, prices) and tag City and State columns.",
+  "Make Month, MonthName and Weekday sort in calendar order with Sort by column.",
+  "Hide and unhide fields, and optionally use display folders.",
+  "Create groups (List) and bins with right-click > New group, edit them, and chart them."
  ],
- "next": "Tomorrow you stay in Power Query and combine tables: append 2024 sales under 2025, merge product costs into sales, add calculated columns such as Profit, and unpivot the wide targets file.",
+ "next": "Tomorrow you connect the tables properly in Model view: drag to create relationships, check them in Manage relationships, mark Calendar as the date table and build a Year > Quarter > Month hierarchy, all with the mouse.",
  "resources": [
   {
-   "title": "What is Power Query?",
-   "url": "https://learn.microsoft.com/power-query/power-query-what-is-power-query"
+   "title": "Data types in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/connect-data/desktop-data-types"
   },
   {
-   "title": "Query overview in Power BI Desktop",
-   "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-query-overview"
+   "title": "Use grouping and binning in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-grouping-and-binning"
   },
   {
-   "title": "Using the data profiling tools",
-   "url": "https://learn.microsoft.com/power-query/data-profiling-tools"
+   "title": "Sort one column by another column in Power BI",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-sort-by-column"
+  },
+  {
+   "title": "Specify data categories in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-data-categorization"
   }
  ]
 }

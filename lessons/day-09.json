@@ -1,38 +1,38 @@
 {
  "day": 9,
- "title": "DAX part 2: CALCULATE and context",
- "subtitle": "Change a measure's lens with CALCULATE, remove filters for percent of total, walk tables row by row with SUMX, and rank and compare against target.",
- "phase": "DAX",
+ "title": "Measures without formulas, part 2: time and trends",
+ "subtitle": "Year-to-date, year-over-year, month-over-month, rolling average and running total from the Quick measures pane, plus Analyze to explain a change.",
+ "phase": "Measures without code",
  "level": "Intermediate",
- "minutes": 120,
- "goal": "By the end of today you can use CALCULATE to change the filter context of a measure, use ALL, REMOVEFILTERS and ALLSELECTED for shares of total, write iterators with SUMX and RELATED, tidy formulas with VAR and RETURN, rank with RANKX and build Sales vs Target %.",
- "you_will_build": "A new DAX Lab page with Delivery Sales, % of Total Sales, % of Selected, an iterator check, a product ranking table and a store table showing Sales vs Target % and Target Gap for 2025.",
- "builds_on": "Day 8 (your _Measures table, [Total Sales] and [Total Target], and the idea of filter context as the lens each cell looks through), Day 5 (relationships that RELATED follows) and Day 7 (slicers that ALLSELECTED respects).",
+ "minutes": 115,
+ "goal": "By the end of today you can create time quick measures on your marked Calendar table, read them correctly in a Year and Month matrix, tell YTD from a running total, and use Analyze to look for the cause of a change.",
+ "you_will_build": "A Trends page with a Year and Month matrix of sales, YTD, YoY %, MoM % and running total, a YTD line chart for 2024 vs 2025, a rolling average line chart and headline cards driven by the synced Year slicer.",
+ "builds_on": "Day 4 (the Calendar table marked as date table, its relationship to Sales and Auto date/time switched off), Day 7 (synced slicers and click filtering) and Day 8 (the Quick measures pane, _Measures table and Measure tools formatting).",
  "files": [],
  "plan": [
   {
-   "minutes": 15,
-   "label": "See filter context in a matrix"
-  },
-  {
-   "minutes": 20,
-   "label": "CALCULATE: change the lens"
-  },
-  {
-   "minutes": 20,
-   "label": "ALL, REMOVEFILTERS and ALLSELECTED"
-  },
-  {
-   "minutes": 20,
-   "label": "RELATED and SUMX: row by row"
-  },
-  {
-   "minutes": 20,
-   "label": "VAR, RETURN and RANKX"
+   "minutes": 10,
+   "label": "Why the Calendar table matters for time"
   },
   {
    "minutes": 10,
-   "label": "Sales vs Target %"
+   "label": "A Trends page with a Year and Month matrix"
+  },
+  {
+   "minutes": 20,
+   "label": "Year-to-date with a quick measure"
+  },
+  {
+   "minutes": 20,
+   "label": "Year-over-year and month-over-month change"
+  },
+  {
+   "minutes": 20,
+   "label": "Rolling average and running total"
+  },
+  {
+   "minutes": 20,
+   "label": "Headline cards and asking Power BI why"
   },
   {
    "minutes": 15,
@@ -41,271 +41,400 @@
  ],
  "terms": [
   {
-   "term": "CALCULATE",
-   "meaning": "The function that evaluates a measure through a changed lens. You give it a measure and one or more filter instructions."
+   "term": "Time intelligence",
+   "meaning": "Calculations that compare or accumulate over time, such as year-to-date or growth vs last year. A group in the Quick measures dropdown."
   },
   {
-   "term": "Filter argument",
-   "meaning": "An instruction inside CALCULATE after the measure, such as Sales[Channel] = \"Delivery\". It adds or replaces a filter for that calculation only."
+   "term": "Year-to-date (YTD)",
+   "meaning": "Total from 1 January up to the end of the period you are looking at. Restarts every January."
   },
   {
-   "term": "Filter modifier",
-   "meaning": "A function used inside CALCULATE that changes filters rather than adding one, such as REMOVEFILTERS or ALL."
+   "term": "Quarter-to-date (QTD)",
+   "meaning": "Total from the first day of the quarter up to the end of the period you are looking at."
   },
   {
-   "term": "REMOVEFILTERS",
-   "meaning": "Takes filters off a table or column for this calculation. Like taking off the coloured glasses for one look."
+   "term": "Year-over-year (YoY) change",
+   "meaning": "Growth compared with the same period one year earlier, as a percentage: this period minus last year, divided by last year."
   },
   {
-   "term": "ALL",
-   "meaning": "Older, more flexible cousin of REMOVEFILTERS. Inside CALCULATE it removes filters; elsewhere it returns a whole table or column ignoring filters, which RANKX uses."
+   "term": "Month-over-month (MoM) change",
+   "meaning": "Growth compared with the previous month, as a percentage. Only meaningful on month rows."
   },
   {
-   "term": "ALLSELECTED",
-   "meaning": "Removes the filters coming from the visual's own rows and columns but keeps the slicer and filter-pane choices. Used for percent of what the viewer selected."
+   "term": "Rolling average",
+   "meaning": "The average over a moving window of periods, such as this month and the two before it. It smooths a bumpy line."
   },
   {
-   "term": "RELATED",
-   "meaning": "Fetches a value from the one side of a relationship, for example the UnitCost of the product on the current Sales row. Like a VLOOKUP that follows the model's lines."
+   "term": "Running total",
+   "meaning": "A total that keeps adding period after period from the first date in view, without restarting each year."
   },
   {
-   "term": "Iterator",
-   "meaning": "A function that walks a table row by row, works something out for each row, then combines the results. Names usually end in X: SUMX, AVERAGEX, RANKX."
+   "term": "Blank",
+   "meaning": "An empty result. Time measures show blank when there is nothing to compare with, such as 2024 YoY with no 2023 data."
   },
   {
-   "term": "SUMX",
-   "meaning": "Iterator that computes an expression for every row of a table and adds the results."
+   "term": "Analyze (Explain the increase)",
+   "meaning": "A right-click option on a chart's data point that suggests which categories explain a rise or fall. Not available in every version."
   },
   {
-   "term": "Context transition",
-   "meaning": "When a measure is used inside an iterator, Power BI turns the current row into a filter so the measure is evaluated for that row only. It is why RANKX can compute sales per product."
-  },
-  {
-   "term": "VAR / RETURN",
-   "meaning": "VAR stores a value under a name inside a formula; RETURN says what the formula finally gives back. Makes long formulas readable and avoids repeating work."
-  },
-  {
-   "term": "RANKX",
-   "meaning": "Ranks the current item against a list of items by a measure, for example product rank by Total Sales."
-  },
-  {
-   "term": "HASONEVALUE",
-   "meaning": "Returns TRUE when exactly one value of a column is visible in the current cell. Used to hide a rank on the Total row."
+   "term": "Visual calculation",
+   "meaning": "A newer kind of calculation that lives inside one visual only, created from templates such as Running sum or Versus previous."
   }
  ],
  "sections": [
   {
-   "title": "See filter context in a matrix",
-   "minutes": 15,
-   "in_one_line": "Every cell of a matrix has its own lens made of its row, its column and the slicers.",
+   "title": "Why the Calendar table matters for time",
+   "minutes": 10,
+   "in_one_line": "Time quick measures slide along your marked Calendar table, so it must be complete, marked and the one you drag into the Date box.",
    "blocks": [
     {
      "type": "p",
-     "text": "On Day 8 you met filter context: the lens each cell looks through. Today you learn to change that lens on purpose. First, look at it closely."
+     "text": "Managers ask about time all the time: **How much have we sold so far this year?** **Is this December better than last December?** **Did sales grow since last month?** The **Time intelligence** group of the Quick measures pane answers these, with no formulas."
     },
     {
-     "type": "steps",
-     "items": [
-      "Open **KettleCo.pbix** from your `Documents\\PowerBI-15-days` folder.",
-      "Add a page with the **+** at the bottom and rename it **DAX Lab**.",
-      "Go to **Overview**, select the Year slicer, open **View** > **Sync slicers** and tick sync and visible for **DAX Lab**. Go back to **DAX Lab** and set the slicer to **2025**.",
-      "On DAX Lab add a **Matrix** visual.",
-      "Drag **Products** > **Category** into **Rows**, **Sales** > **Channel** into **Columns**, and **_Measures** > **Total Sales** into **Values**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see for 2025: the Coffee row under Delivery shows 202,355.50. The Delivery column total is 494,716.10, the Coffee row total is 1,066,283.00, and the bottom-right grand total is 2,470,158.10."
+     "type": "p",
+     "text": "Picture the **Calendar** table from Day 4 as the company's wall calendar. A time quick measure puts its finger on the dates of the current cell, then slides: back one year, back one month, or from 1 January up to that date. It can only slide along a calendar that has every day and no gaps."
     },
     {
      "type": "table",
      "head": [
-      "Cell",
-      "Its lens (filter context)",
-      "Total Sales"
+      "Business question",
+      "Quick measure",
+      "Group in the dropdown"
      ],
      "rows": [
       [
-       "Coffee, Delivery",
-       "Year 2025, Category Coffee, Channel Delivery",
-       "202,355.50"
+       "Sales so far this year",
+       "Year-to-date total",
+       "Time intelligence"
       ],
       [
-       "Coffee, Total",
-       "Year 2025, Category Coffee, any channel",
-       "1,066,283.00"
+       "Sales so far this quarter or month",
+       "Quarter-to-date total, Month-to-date total",
+       "Time intelligence"
       ],
       [
-       "Total, Delivery",
-       "Year 2025, any category, Channel Delivery",
-       "494,716.10"
+       "Growth vs the same period last year",
+       "Year-over-year change",
+       "Time intelligence"
       ],
       [
-       "Total, Total",
-       "Year 2025 only",
-       "2,470,158.10"
+       "Growth vs last month",
+       "Month-over-month change",
+       "Time intelligence"
+      ],
+      [
+       "Smoothed trend",
+       "Rolling average",
+       "Time intelligence"
+      ],
+      [
+       "Total that keeps adding up across years",
+       "Running total",
+       "Totals"
       ]
      ]
-    },
-    {
-     "type": "p",
-     "text": "The formula is the same in every cell: `SUM ( Sales[SalesAmount] )`. Only the lens changes. CALCULATE lets you write a measure that changes the lens itself."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Each cell is like one result row of `SELECT SUM(SalesAmount) ... WHERE Year = 2025 GROUP BY Category, Channel`, and the totals are extra queries with fewer GROUP BY columns. CALCULATE is how a DAX measure rewrites its own WHERE clause."
-    }
-   ]
-  },
-  {
-   "title": "CALCULATE: change the lens",
-   "minutes": 20,
-   "in_one_line": "CALCULATE ( measure, filter ) evaluates the measure with a filter added or replaced.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "CALCULATE is the most important function in DAX. Its shape is `CALCULATE ( what to compute, filter, filter, ... )`. Think of it as saying: work out this measure, but look through these glasses instead."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Delivery Sales = CALCULATE ( [Total Sales], Sales[Channel] = \"Delivery\" )"
-    },
-    {
-     "type": "list",
-     "items": [
-      "`[Total Sales]` is what to compute (your Day 8 measure).",
-      "`Sales[Channel] = \"Delivery\"` is the filter argument. It replaces any existing filter on the Channel column with Delivery.",
-      "Filters on other columns (Year, Category, Region) are left alone."
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In the Data pane click **_Measures**, then **Home** > **New measure**.",
-      "Type the **Delivery Sales** formula above and press **Enter**. Format it as rupee currency with 2 decimals on **Measure tools**.",
-      "Add a **Card** with **Delivery Sales** (Year 2025).",
-      "Drag **Delivery Sales** into the matrix **Values** as well, under Total Sales."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: the card shows 494.72K (exact 494,716.10). In the matrix, Delivery Sales for Coffee is 202,355.50 in every channel column, including Dine-in and Takeaway, and the grand total is 494,716.10."
     },
     {
      "type": "callout",
      "tone": "why",
-     "title": "Why does Dine-in show Delivery's number?",
-     "text": "In the Coffee, Dine-in cell the lens says Channel = Dine-in. CALCULATE replaces that with Channel = Delivery, so the cell shows Coffee Delivery sales. The Category filter (Coffee) survives because you did not touch it. This replace-not-add behaviour is the key thing to remember about CALCULATE."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Delivery Share % = DIVIDE ( [Delivery Sales], [Total Sales] )"
+     "title": "What Day 4 set up for today",
+     "text": "1) **Complete calendar**: Calendar has one row per day from 1 January 2024 to 31 December 2025, 731 rows. 2) **Marked as date table**: you told Power BI that Calendar[Date] is the official date column, so time measures can jump cleanly between years and months. 3) **Auto date/time off**: there are no hidden extra calendars competing with yours. 4) **Relationship** from Calendar[Date] to Sales[OrderDate]: picking dates in Calendar filters Sales."
     },
     {
      "type": "steps",
      "items": [
-      "Create **Delivery Share %** above and format it as a percentage with 2 decimals.",
-      "Add a **Table** visual with **Stores** > **Region**, **Total Sales**, **Delivery Sales** and **Delivery Share %**."
+      "Open **KettleCo.pbix** from `Documents\\PowerBI-15-days`.",
+      "Click **Table view** on the left edge (the grid icon) and click the **Calendar** table in the **Data** pane.",
+      "Look at the status bar at the bottom left: it should say 731 rows.",
+      "On the ribbon, open the **Table tools** tab and click **Mark as date table**.",
+      "If the dialog shows the setting already switched on with **Date** chosen as the date column, click **Cancel**. If it is off, switch it on, pick **Date** and click **OK** (the Day 4 step).",
+      "Click **Model view** (three connected boxes) and check that a line joins **Calendar** to **Sales**. Hover over it: it should highlight Calendar[Date] and Sales[OrderDate].",
+      "Go back to **Report view** (bar chart icon, top of the left edge)."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see for 2025: South has the highest Delivery Share % at 23.45% (185,476.90 of 790,957.10), West 18.51%, North 17.86%, East 19.29%. The total row shows 20.03%."
+     "text": "What you should see: 731 rows in Calendar, the mark-as-date-table setting on with Date chosen, and a solid one-to-many line from Calendar to Sales. Older versions call the dialog **Date table settings**; it does the same thing."
     },
     {
      "type": "callout",
-     "tone": "tip",
-     "title": "More than one filter",
-     "text": "You can stack filter arguments, separated by commas: `CALCULATE ( [Total Sales], Sales[Channel] = \"Delivery\", Products[Category] = \"Coffee\" )` gives Coffee delivered. All of them apply together, like AND."
+     "tone": "warn",
+     "title": "Always drag Calendar > Date into the Date box",
+     "text": "Every time quick measure has a **Date** box. Always drop **Calendar** > **Date** there, and use **Calendar** > **Year** and **Month** in your visuals. If you used a date column from another table, the measure shows an error or blanks."
     }
    ]
   },
   {
-   "title": "ALL, REMOVEFILTERS and ALLSELECTED",
+   "title": "A Trends page with a Year and Month matrix",
+   "minutes": 10,
+   "in_one_line": "A matrix with Year and Month on rows is the best place to read time measures, one month per row.",
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      "Click the **+** next to the page tabs and name the new page **Trends** (double-click the tab).",
+      "Click the **Matrix** icon in the Visualizations pane. Resize the matrix to fill the left half of the page.",
+      "Drag **Calendar** > **Year** into **Rows**, then drag **Calendar** > **Month** into **Rows** just below Year.",
+      "Drag **Sales** > **SalesAmount** into **Values**.",
+      "Hover over the matrix. In the visual header (top-right), click the forked arrow icon, **Expand all down one level in the hierarchy**. Each year now opens into 12 months."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Matrix visual header when rows have two levels (hover over the matrix)",
+     "areas": [
+      {
+       "name": "Drill up",
+       "where": "upward arrow, first of the drill icons",
+       "what": "Goes back up from months to years."
+      },
+      {
+       "name": "Drill down mode",
+       "where": "single downward arrow in a circle",
+       "what": "When on, clicking a year row opens only that year."
+      },
+      {
+       "name": "Go to the next level",
+       "where": "double downward arrow",
+       "what": "Replaces years with months for all years."
+      },
+      {
+       "name": "Expand all down one level",
+       "where": "forked arrow",
+       "what": "Keeps years and shows their months underneath. Use this one today."
+      },
+      {
+       "name": "Filter, Focus mode and More options",
+       "where": "right end of the header",
+       "what": "The visual's filters, full-screen view and the ... menu."
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: 2024 with Jan to Dec under it, then 2025 with Jan to Dec. Dec 2024 is 219,386.50 and Dec 2025 is 254,116.50. The year rows show 2,022,784.40 and 2,470,158.10, and the Total is 4,492,942.50. Do not add the Year slicer to this page yet."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Months in the wrong order?",
+     "text": "If you see Apr, Aug, Dec..., the Day 3 sort step is missing. Click **Calendar** > **Month** in the Data pane, then **Column tools** > **Sort by column** > **MonthNo**. Drill icons are covered properly on Day 11; today you only need Expand all."
+    }
+   ]
+  },
+  {
+   "title": "Year-to-date with a quick measure",
    "minutes": 20,
-   "in_one_line": "Remove filters to get a grand total in every row, then divide for percent of total or percent of selection.",
+   "in_one_line": "Year-to-date total adds up sales from 1 January to the end of each period and restarts every year.",
    "blocks": [
     {
      "type": "p",
-     "text": "To answer what share of sales is Coffee, each row needs two numbers: its own sales and the grand total. The grand total needs the Category filter taken off. That is what REMOVEFILTERS does inside CALCULATE."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "% of Total Sales =\nDIVIDE (\n    [Total Sales],\n    CALCULATE ( [Total Sales], REMOVEFILTERS ( Products ) )\n)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "`REMOVEFILTERS ( Products )` takes off every filter on the Products table (Category, Product, Price Band) for the bottom half of the division.",
-      "Filters on other tables stay, so the Year 2025 slicer still applies. The bottom number is total 2025 sales.",
-      "`ALL ( Products )` in the same place gives the same result. REMOVEFILTERS is the newer, clearer name; you will see ALL a lot in older examples."
-     ]
+     "text": "**Year-to-date (YTD)** means everything from 1 January up to the end of the period you are looking at. The June 2025 YTD is January to June 2025. In January it starts again from zero."
     },
     {
      "type": "steps",
      "items": [
-      "Create the **% of Total Sales** measure (press **Shift+Enter** for new lines, or type it on one line). Format as percentage, 2 decimals.",
-      "Add a **Table** visual with **Products** > **Category**, **Total Sales** and **% of Total Sales**.",
-      "Sort by Total Sales, high to low."
+      "In the **Data** pane, right-click **_Measures** and choose **New quick measure**.",
+      "Open **Select a calculation** and choose **Year-to-date total** (under Time intelligence).",
+      "Drag **Sales** > **SalesAmount** into **Base value**.",
+      "Drag **Calendar** > **Date** into **Date**.",
+      "Click **Add** and close the pane. Power BI names it something like **SalesAmount YTD**.",
+      "Double-click it in the Data pane and rename it `Sales YTD`. On **Measure tools**, click the comma button and set decimals to **2**.",
+      "Click the matrix and drag **Sales YTD** into its **Values** well, under Sum of SalesAmount."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see for 2025: Coffee 43.17%, Tea 29.06%, Snacks 17.72%, Desserts 6.21%, Merchandise 3.84%, and 100.00% on the Total row."
+     "text": "What you should see: 2025 Jan 236,952.60 (same as the month), Jun 1,116,662.60, Dec 2,470,158.10 (the whole year). 2024 Jun is 883,301.20 and Dec 2,022,784.40. The YTD column drops back to January's own value at the start of 2025. The Total row shows 2,470,158.10, not 4.49M, because the YTD at the very last date in the data is the 2025 year so far."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why YTD restarts",
+     "text": "YTD answers one question for each cell: from 1 January of this cell's year up to the last date of this cell, how much? For Jan 2025 that is just January. Finance teams report this way, so year-end numbers are comparable."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Optional: the formula version",
+     "text": "This is roughly what the Year-to-date quick measure wrote; read it, never retype it."
+    },
+    {
+     "type": "code",
+     "lang": "dax",
+     "code": "Sales YTD = TOTALYTD ( SUM ( Sales[SalesAmount] ), 'Calendar'[Date] )"
     },
     {
      "type": "p",
-     "text": "Now suppose the viewer picks only Coffee and Tea in a slicer. Should Coffee be 43% (of everything) or a share of just those two? ALLSELECTED gives the second answer: it removes the table visual's own row filters but keeps what the viewer selected."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "% of Selected =\nDIVIDE (\n    [Total Sales],\n    CALCULATE ( [Total Sales], ALLSELECTED ( Products ) )\n)"
+     "text": "A picture makes YTD easy to compare across years."
     },
     {
      "type": "steps",
      "items": [
-      "Create **% of Selected** and format it as a percentage, 2 decimals.",
-      "Add it to the category table from the previous steps.",
-      "Add a **Slicer** with **Products** > **Category** (Vertical list style) next to the table.",
-      "Hold **Ctrl** and tick **Coffee** and **Tea** in the slicer."
+      "Click an empty part of the Trends page and click the **Line chart** icon.",
+      "Drag **Calendar** > **Month** into **X-axis**, **Sales YTD** into **Y-axis** and **Calendar** > **Year** into **Legend**.",
+      "Place it on the right half of the page."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see with Coffee and Tea selected (2025): % of Total Sales still says Coffee 43.17% and Tea 29.06% (total 72.23%), but % of Selected says Coffee 59.77% and Tea 40.23% (total 100.00%). Clear the Category slicer when done."
+     "text": "What you should see: two lines that both climb all year. The 2025 line sits above 2024 in every month: June about 1.12M vs 883.30K, December 2.47M vs 2.02M."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Quarter-to-date and Month-to-date",
+     "text": "**Quarter-to-date total** and **Month-to-date total** sit in the same group and take the same two boxes. In a matrix that stops at months, Month-to-date simply equals each month's sales; it becomes interesting only with days on the rows. You will try Quarter-to-date in the exercise."
+    }
+   ]
+  },
+  {
+   "title": "Year-over-year and month-over-month change",
+   "minutes": 20,
+   "in_one_line": "Change quick measures compare each period with the same period last year or with the previous month, as a percentage.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "**Year-over-year (YoY) change** asks: compared with the same period last year, how much did we grow? Dec 2025 is compared with Dec 2024; the whole of 2025 with the whole of 2024. The answer is a percentage: (this period minus last year) divided by last year."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Right-click **_Measures** > **New quick measure**.",
+      "Choose **Year-over-year change** (under Time intelligence).",
+      "Drag **Sales** > **SalesAmount** into **Base value** and **Calendar** > **Date** into **Date**. If your version shows an extra box for the number of periods, leave its default.",
+      "Click **Add**, close the pane and rename the measure `Sales YoY%` (Power BI's name is something like SalesAmount YoY%).",
+      "On **Measure tools**, set **Format** to **Percentage** and decimals to **2**. (Many versions already format it as a percentage.)",
+      "Drag **Sales YoY%** into the matrix **Values** well."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: every 2024 cell is blank. 2025 shows 22.12% on its year row, Jan 2025 27.06%, May 2025 58.28% (the biggest jump, because May 2024 was a weak month) and Dec 2025 15.83%."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why 2024 is blank",
+     "text": "For 2024 the measure looks for 2023 sales. There are none in your data, so there is nothing to compare with and it shows blank instead of a fake number. Blank is Power BI's polite way of saying not applicable."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Optional: the formula version",
+     "text": "Roughly what the Year-over-year quick measure wrote, with the safe divide that avoids errors; this course never needs you to type it."
+    },
+    {
+     "type": "code",
+     "lang": "dax",
+     "code": "Sales YoY% =\nVAR LastYear = CALCULATE ( SUM ( Sales[SalesAmount] ), DATEADD ( 'Calendar'[Date], -1, YEAR ) )\nRETURN DIVIDE ( SUM ( Sales[SalesAmount] ) - LastYear, LastYear )"
+    },
+    {
+     "type": "p",
+     "text": "**Month-over-month (MoM) change** compares each month with the month just before it."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Right-click **_Measures** > **New quick measure** > **Month-over-month change**.",
+      "Drag **Sales** > **SalesAmount** into **Base value** and **Calendar** > **Date** into **Date**.",
+      "Click **Add**, close the pane, rename it `Sales MoM %`, and check it is formatted as Percentage with 2 decimals.",
+      "Drag it into the matrix **Values** well. The matrix now has five value columns; drag its right edge to widen it if needed."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Jan 2024 is blank (no Dec 2023). Dec 2025 shows 7.42%, Nov 2025 10.18%, Feb 2025 -20.41%. Jan 2025 shows 8.01%, because it is compared with Dec 2024: the calendar slides across the year boundary on its own."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Read change measures at the right level",
+     "text": "Month-over-month only makes sense on **month** rows. On a year row or the Total it compares a whole year with the year shifted back by one month, which means nothing. In the same way, read Year-over-year with one year selected or on rows inside a year: on the grand total, with both years in view, it gives a meaningless big number."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "If a time measure shows an error",
+     "text": "Some versions add a safety check to time quick measures: if the visual is grouped or filtered by the date column itself (for example the Day 7 date-range slicer set to a range, or Calendar > Date on the rows), they show an error instead of a number. Keep the date slicer cleared and use Year and Month on rows, and the error goes away."
+    }
+   ]
+  },
+  {
+   "title": "Rolling average and running total",
+   "minutes": 20,
+   "in_one_line": "A rolling average smooths the bumps; a running total keeps adding across years instead of restarting like YTD.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Monthly sales jump around. A **rolling average** looks at a small window of months, say this month and the two before it, and averages them, so the line is smoother. Think of judging a cricketer on their last three innings instead of just today's."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Right-click **_Measures** > **New quick measure** > **Rolling average** (under Time intelligence).",
+      "Drag **Sales** > **SalesAmount** into **Base value** and **Calendar** > **Date** into **Date**.",
+      "Set **Period** to **Months**, **Periods before** to **2** and **Periods after** to **0**. That is a 3-month window: this month and the two before it.",
+      "Click **Add**, close the pane and rename it `Sales Rolling Avg`. Give it the comma format with 0 decimals.",
+      "Click an empty part of the page and add a **Line chart** under the matrix.",
+      "Drag **Calendar** > **YearMonth** into **X-axis** (24 points, 2024-01 to 2025-12), and **Sales** > **SalesAmount** plus **Sales Rolling Avg** into **Y-axis**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the Sum of SalesAmount line zig-zags month to month (for example the dip in May 2024), while the rolling average line follows the same overall rise but with gentler bends. Both end higher in late 2025 than at any point in 2024."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Rolling line far below the other line?",
+     "text": "Versions differ in what the rolling average averages over: some average the monthly totals, some average per day inside the window. If your rolling line sits far below the monthly line, it is averaging per day. Read its shape, not its height, or move it to its own chart."
+    },
+    {
+     "type": "p",
+     "text": "A **running total** is different from YTD in one way: it never restarts. It keeps adding month after month across the years, like the odometer of a car rather than a trip meter."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Right-click **_Measures** > **New quick measure** > **Running total** (under Totals).",
+      "Drag **Sales** > **SalesAmount** into **Base value** and **Calendar** > **Date** into the **Field** box. Leave **Direction** on **Ascending**.",
+      "Click **Add**, close the pane, rename it `Sales Running Total` and give it the comma format with 2 decimals.",
+      "Drag it into the matrix **Values** well, next to Sales YTD."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Dec 2024 2,022,784.40 in both Sales YTD and Sales Running Total. Then they split: Jan 2025 YTD restarts at 236,952.60 but the running total carries on to 2,259,737.00. Dec 2025 running total is 4,492,942.50, both years together. If your Jan 2025 running total shows only 236,952.60, check that Calendar is marked as a date table (first section)."
     },
     {
      "type": "table",
      "head": [
-      "Inside CALCULATE",
-      "Removes",
-      "Keeps",
-      "Use for"
+      "",
+      "Year-to-date total",
+      "Running total"
      ],
      "rows": [
       [
-       "REMOVEFILTERS ( Products )",
-       "All filters on Products, including slicers",
-       "Other tables' filters",
-       "Share of the grand total"
+       "Starts from",
+       "1 January of each year",
+       "The first date in view"
       ],
       [
-       "ALL ( Products )",
-       "Same as REMOVEFILTERS here",
-       "Other tables' filters",
-       "Same; older style"
+       "Restarts",
+       "Every year",
+       "Never (only the dates in view)"
       ],
       [
-       "ALLSELECTED ( Products )",
-       "Only the visual's own rows and columns",
-       "Slicers and Filters pane choices",
-       "Share of what the viewer picked"
+       "Dec 2025 with both years in view",
+       "2,470,158.10",
+       "4,492,942.50"
+      ],
+      [
+       "Typical use",
+       "Finance year-end reporting",
+       "Cumulative growth, customer counts, stock built up"
       ]
      ]
     },
@@ -313,351 +442,229 @@
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "% of Total Sales is like `SUM(SalesAmount) / SUM(SUM(SalesAmount)) OVER ()` in a grouped query: the window function sees all groups while the WHERE clause (here, Year 2025) still applies."
+     "text": "YTD is like `SUM(sales) OVER (PARTITION BY year ORDER BY month)`. The running total is the same window without the PARTITION BY. The rolling average is like `AVG(monthly_sales) OVER (ORDER BY month ROWS 2 PRECEDING)`."
     }
    ]
   },
   {
-   "title": "RELATED and SUMX: row by row",
+   "title": "Headline cards and asking Power BI why",
    "minutes": 20,
-   "in_one_line": "Iterators walk a table row by row, and RELATED fetches values from a linked table for the current row.",
+   "in_one_line": "Put the time measures on cards driven by the Year slicer, then right-click a column and let Analyze suggest what explains a change.",
    "blocks": [
     {
-     "type": "p",
-     "text": "SUM can only add up a column that already exists. What if the number you need must be worked out per row first, like quantity times price times one minus discount? That is a job for an **iterator**."
-    },
-    {
-     "type": "p",
-     "text": "SUMX is like a cashier ringing up a bill line by line: for each line it multiplies quantity by price, then it totals the bill. The X means it iterates."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales (SUMX) =\nSUMX (\n    Sales,\n    Sales[Quantity] * Sales[UnitPrice] * ( 1 - Sales[DiscountPct] )\n)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "First argument `Sales`: the table to walk through, one row at a time (row context, the finger from Day 8).",
-      "Second argument: the expression worked out for each row.",
-      "SUMX adds all those row results. Other iterators: AVERAGEX, MINX, MAXX, COUNTX."
-     ]
-    },
-    {
      "type": "steps",
      "items": [
-      "Create **Sales (SUMX)** and format it as rupee currency, 2 decimals.",
-      "Add a **Card** with **Sales (SUMX)** next to your Total Sales card on DAX Lab."
+      "Go to **Overview**, click the Year slicer, and open **View** > **Sync slicers**. Tick sync and visible for **Trends**. Close the pane.",
+      "Go to **Trends**. The Year slicer is there on **2025**. Drag it to the top of the page.",
+      "Add two **Card** visuals in the top strip: one with **Sales YTD**, one with **Sales YoY%**.",
+      "Look at the matrix: it now shows 2025 only. Note the Sales Running Total column."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see for 2025: 2.47M, exactly 2,470,158.10, the same as Total Sales. The SalesAmount column already held this row calculation; SUMX proves you could have computed it yourself."
-    },
-    {
-     "type": "p",
-     "text": "**RELATED** reaches across a relationship to the one side. On each Sales row it can read that row's product from Products, because of the Sales to Products line you drew on Day 5."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Go to **Table view** (grid icon, left edge) and click the **Sales** table.",
-      "On **Table tools** click **New column** and enter `Product Category = RELATED ( Products[Category] )`.",
-      "Scroll right: each Sales row now shows its category, fetched from Products.",
-      "This was only a demo. Right-click the **Product Category** column header and choose **Delete**, then confirm. The relationship already lets Products[Category] filter Sales, so copying it is waste.",
-      "Back in **Report view**, create the measure below and put it on a card."
-     ]
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Cost (RELATED) =\nSUMX (\n    Sales,\n    Sales[Quantity] * RELATED ( Products[UnitCost] )\n)"
-    },
-    {
-     "type": "check",
-     "text": "What you should see for 2025: Cost (RELATED) shows 675,619.00, exactly the same as your Day 8 Total Cost. On Day 4 you copied UnitCost into Sales with Merge Queries; RELATED does the same look-up in DAX without copying a column."
+     "text": "What you should see with 2025 selected: Sales YTD card about 2.47M, Sales YoY% card 22.12%. In the matrix the running total now equals YTD (Dec 2025 2,470,158.10), because a running total only runs over the dates in view, and the slicer hides 2024."
     },
     {
      "type": "callout",
-     "tone": "warn",
-     "title": "RELATED goes one way",
-     "text": "RELATED works from the many side to the one side (Sales row looks up its single product). From Products you cannot RELATED into Sales, because one product has many sales rows. Use an aggregate such as a measure for that direction."
+     "tone": "tip",
+     "title": "Cards show the last period's value",
+     "text": "A YTD card with 2025 selected shows the YTD at the last date of 2025, the full year. Click Jun in the matrix and the card shows the YTD for June, 1,116,662.60, because the click filters the card too (Day 7)."
     },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "`SUMX ( Sales, Sales[Quantity] * RELATED ( Products[UnitCost] ) )` is `SELECT SUM(s.Quantity * p.UnitCost) FROM Sales s JOIN Products p ON s.ProductID = p.ProductID`, with the WHERE supplied by the filter context."
-    }
-   ]
-  },
-  {
-   "title": "VAR, RETURN and RANKX",
-   "minutes": 20,
-   "in_one_line": "Name the steps of a formula with variables, then rank products by sales.",
-   "blocks": [
     {
      "type": "p",
-     "text": "As formulas grow, they get hard to read. **VAR** lets you name an intermediate result, like writing subtotals on a rough sheet before the final answer. **RETURN** gives the final answer."
+     "text": "Power BI can also suggest why a number went up. This is the **Analyze** option on the right-click menu of a data point. It is an older AI feature, so it is not in every version and does not work with every measure."
     },
     {
-     "type": "code",
-     "lang": "dax",
-     "code": "Profit Margin % (VAR) =\nVAR SalesValue = [Total Sales]\nVAR CostValue = [Total Cost]\nVAR ProfitValue = SalesValue - CostValue\nRETURN\n    DIVIDE ( ProfitValue, SalesValue )"
+     "type": "ui",
+     "path": [
+      "right-click a column",
+      "Analyze",
+      "Explain the increase"
+     ],
+     "note": "Works on bar, column and line charts, comparing a point with the one before it."
     },
     {
      "type": "steps",
      "items": [
-      "Create **Profit Margin % (VAR)** using **Shift+Enter** between lines. Format as percentage, 2 decimals.",
-      "Put it on a card next to your Day 8 Profit Margin % card."
+      "Add a **Clustered column chart** at the bottom of the page with **Calendar** > **Month** on the **X-axis** and **Sales** > **SalesAmount** on the **Y-axis** (Year slicer on 2025).",
+      "Right-click the **Dec** column.",
+      "If the menu shows **Analyze**, hover it and click **Explain the increase**. A window opens with small suggested charts.",
+      "Scroll through them. Look for one that splits the change by **Category** or **Channel**.",
+      "Close the window with its X. If **Analyze** is missing or says it cannot explain this visual, skip it; your version may have retired it or the visual may not qualify."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see for 2025: both cards show 72.65%. Same answer, easier to read. Each VAR is computed once and reused, which can also make big formulas faster."
+     "text": "What you should see if it works: Dec 2025 rose by 17,542.20 over Nov 2025 (254,116.50 vs 236,574.30). A Category breakdown, if offered, shows Coffee doing most of it (up 13,794.50) while Merchandise fell (down 3,371.30). The suggestions vary by version, so the exact charts you see may differ."
     },
     {
-     "type": "p",
-     "text": "**RANKX** answers: where does this product stand among all products? It walks a list of every product, works out each one's Total Sales, and finds the position of the current product."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Product Rank =\nIF (\n    HASONEVALUE ( Products[Product] ),\n    RANKX ( ALL ( Products[Product] ), [Total Sales] )\n)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "`ALL ( Products[Product] )` here is not inside CALCULATE. It returns the full list of 20 products, ignoring the table's row filter, so each product is ranked against all of them.",
-      "`[Total Sales]` is evaluated once per product in that list. Because it is a measure inside an iterator, Power BI turns each product row into a filter (context transition), so it gets that product's sales.",
-      "`HASONEVALUE ( Products[Product] )` is TRUE on product rows and FALSE on the Total row, so the Total row shows blank instead of a meaningless rank of 1.",
-      "Ties get the same rank. Add `, , DESC, DENSE` after [Total Sales] if you want 1, 2, 2, 3 instead of 1, 2, 2, 4."
-     ]
+     "type": "callout",
+     "tone": "tip",
+     "title": "Optional, newer builds: visual calculations",
+     "text": "Recent versions add **visual calculations**: select a visual and click **New visual calculation** (Home tab, or right-click a value in the visual). Templates such as **Running sum**, **Moving average** and **Versus previous** calculate inside one visual only. Each template inserts a short formula where you swap a placeholder for a field name, so it is a halfway house between menus and formulas. Try it only if you are curious; quick measures cover everything this course needs."
     },
     {
      "type": "steps",
      "items": [
-      "Create **Product Rank** and format it as a whole number.",
-      "Add a **Table** visual with **Products** > **Product**, **Total Sales** and **Product Rank**.",
-      "Click the **Product Rank** column header to sort from 1 upward."
+      "Tidy up: in **Model view**, select Sales YTD, Sales YoY%, Sales MoM %, Sales Rolling Avg and Sales Running Total with **Ctrl**+click and set **Display folder** to `Time` in the Properties pane.",
+      "Back in Report view, press **Ctrl+S**."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see for 2025: 1 Hazelnut Frappe (281,612.00), 2 Cafe Mocha, 3 Cold Brew, 4 Iced Peach Tea, 5 Cappuccino, 6 Kashmiri Kahwa ... 20 Kettle Mug (32,490.00). The Total row has no rank. Click 2024: Cold Brew becomes 2."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Product Rank is `RANK() OVER (ORDER BY SUM(SalesAmount) DESC)` over a `GROUP BY Product`. HASONEVALUE plays the role of not showing a rank on the ROLLUP total row."
-    }
-   ]
-  },
-  {
-   "title": "Sales vs Target %",
-   "minutes": 10,
-   "in_one_line": "Compare actual sales to the 2025 targets, store by store, and see why the year filter matters.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "On Day 4 you unpivoted the targets file into the Targets table, and on Day 5 you linked it to Stores and Date. Now the two meet in one measure."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales vs Target % = DIVIDE ( [Total Sales], [Total Target] )\n\nTarget Gap =\nVAR SalesValue = [Total Sales]\nVAR TargetValue = [Total Target]\nRETURN\n    IF ( NOT ISBLANK ( TargetValue ), SalesValue - TargetValue )"
-    },
-    {
-     "type": "list",
-     "items": [
-      "These are two measures: create **Sales vs Target %** first, then **Target Gap**.",
-      "`ISBLANK ( TargetValue )` is TRUE when there is no target. `NOT` flips it. So Target Gap is only calculated where a target exists, and is blank otherwise.",
-      "Without that IF, a 2024 cell would show sales minus nothing, which looks like a huge beat. Guarding against blanks is a habit pros have."
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Format **Sales vs Target %** as a percentage (2 decimals) and **Target Gap** as rupee currency.",
-      "Add a **Table** visual with **Stores** > **StoreID**, **Stores** > **StoreName**, **Total Sales**, **Total Target**, **Sales vs Target %** and **Target Gap**.",
-      "Make sure the Year slicer is on **2025**.",
-      "Sort by **Sales vs Target %**, high to low.",
-      "Press **Ctrl+S**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see for 2025: KC11 Kettle & Co Park Street on top at 117.57% (gap 30,922.20) and KC12 Kettle & Co Salt Lake at the bottom at 72.54% (gap -44,479.30). The Total row shows 2,470,158.10 against 2,413,000, which is 102.37%, a gap of 57,158.10."
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Targets exist only for 2025",
-     "text": "Clear the Year slicer and the total jumps to 186.20%, because Total Sales now includes 2024 but Total Target is still only 2025. Always show Sales vs Target % with Year = 2025, using the slicer or a page-level filter on Date > Year from Day 7."
+     "text": "What you should see: _Measures now holds folders Ratios and Time (plus Sales if you did yesterday's exercise), and the Trends page has a matrix, two line charts, a column chart and two cards, all following the Year slicer."
     }
    ]
   }
  ],
  "exercise": {
-  "title": "Answer business questions with CALCULATE",
-  "brief": "Write four measures on your own and check them against the numbers below. Keep the Year slicer on 2025.",
+  "title": "Quarters, categories and regions over time",
+  "brief": "Use the Time intelligence quick measures on your own. Work on the Trends page unless a task says otherwise.",
   "tasks": [
-   "Create `Coffee Sales = CALCULATE ( [Total Sales], Products[Category] = \"Coffee\" )` and show it on a card.",
-   "Create `Discount Given = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] ) - [Total Sales]`, which is the rupee value of discounts.",
-   "Create `% of Category = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Products[Product] ) ) )`. Build a matrix with **Products** > **Category** then **Products** > **Product** in Rows, and expand Coffee (use the visual's expand controls or right-click a category > Expand).",
-   "Create `Store Rank = IF ( HASONEVALUE ( Stores[StoreName] ), RANKX ( ALL ( Stores ), [Sales vs Target %] ) )` and add it to your store target table. It uses ALL ( Stores ), not ALL ( Stores[StoreName] ), because that table also has StoreID in it, and a leftover StoreID filter would make every store rank 1.",
-   "Explain in one sentence why Delivery Sales shows the same value in the Dine-in and Takeaway columns of your first matrix."
+   "Create a **Quarter-to-date total** quick measure (SalesAmount, Calendar > Date) and rename it `Sales QTD`. Add **Calendar** > **Quarter** to the matrix Rows between Year and Month, expand all, and read Dec 2025.",
+   "Create a **Quarter-over-quarter change** quick measure, rename it `Sales QoQ %`, format as Percentage, and read it on the quarter rows of 2025.",
+   "On the **Measures** page (Year slicer 2025), make a table with **Products** > **Category** and **Sales YoY%**. Sort high to low.",
+   "Make a table with **Stores** > **Region** and **Sales YoY%**. Which region grew fastest, and can you guess why from the store list?",
+   "Clear the Year slicer and look at Sales YoY% on the Trends matrix's 2024 rows and Total row. Explain to yourself why they are blank or not meaningful, then click 2025 again and save."
   ],
   "expected": [
-   "Coffee Sales card: about 1.07M (exact 1,066,283.00).",
-   "Discount Given: 50,380.90 in 2025, about 2% of the 2,520,539.00 that would have been charged at full price.",
-   "% of Category inside Coffee: Hazelnut Frappe 26.41%, Cafe Mocha 22.53%, Cold Brew 21.56%, Cappuccino 19.36%, Filter Coffee 10.14%, and Coffee's own row 100.00%. It only works with Category above Product in Rows; with Product alone it equals the share of all sales.",
-   "Store Rank: Park Street 1, Powai 2 (110.98%), HSR Layout 3 (110.78%), down to Salt Lake 12 (72.54%).",
-   "CALCULATE replaces the Channel filter from the column with Channel = Delivery, while the Category filter from the row stays."
+   "Sales QTD at Dec 2025 is 705,411.30, the whole of Q4 2025. At Oct 2025 it equals October's own sales, 214,720.50, because QTD restarts each quarter.",
+   "Q4 2025 vs Q3 2025: 8.85%. Q2 2025: -15.19% (summer dip). Q3 2025: 26.47%.",
+   "YoY by category for 2025: Coffee 28.00% (fastest), Tea 23.51%, Merchandise 15.43%, Desserts 13.92%, Snacks 11.77%.",
+   "East grew fastest at 49.57% (North 19.97%, West 21.70%, South 15.43%), largely because Kettle & Co Salt Lake opened in June 2024 and sold a full year only in 2025.",
+   "2024 rows are blank because there is no 2023 data. The Total row with both years compares two years with one shifted year, so it is not a real growth figure."
   ]
  },
  "quiz": [
   {
-   "q": "What does CALCULATE ( [Total Sales], Sales[Channel] = \"Delivery\" ) show in a cell whose lens is Channel = Takeaway, Category = Tea?",
+   "q": "Which box must get Calendar > Date when you build a Year-to-date total quick measure?",
    "options": [
-    "Takeaway Tea sales",
-    "Delivery Tea sales",
-    "All Delivery sales",
-    "Blank"
+    "Base value",
+    "Date",
+    "Category",
+    "Filter"
    ],
    "answer": 1,
-   "why": "The Channel filter is replaced by Delivery; the Category filter (Tea) is untouched."
+   "why": "Time quick measures slide along the marked Calendar date column, which goes in the Date box. Base value gets the number, such as SalesAmount."
   },
   {
-   "q": "Which formula gives each category's share of total 2025 sales when a Year slicer is set to 2025?",
+   "q": "Jan 2025 shows Sales YTD of 236,952.60, the same as January's sales. Is that a mistake?",
    "options": [
-    "DIVIDE ( [Total Sales], SUM ( Sales[SalesAmount] ) )",
-    "DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Products ) ) )",
-    "DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( 'Date' ) ) )",
-    "CALCULATE ( [Total Sales], ALL ( Sales ) )"
+    "Yes, YTD should include 2024",
+    "No, YTD restarts every 1 January",
+    "Yes, the Calendar table is not marked",
+    "No, YTD always equals the month"
    ],
    "answer": 1,
-   "why": "Removing filters on Products gives the total across categories while keeping the Year filter on the Date table."
+   "why": "Year-to-date starts from 1 January of the cell's own year, so January's YTD is just January."
   },
   {
-   "q": "A viewer selects Coffee and Tea in a slicer. Which modifier makes Coffee plus Tea add up to 100%?",
+   "q": "Why is Sales YoY% blank for every 2024 row?",
    "options": [
-    "ALL",
-    "REMOVEFILTERS",
-    "ALLSELECTED",
-    "RELATED"
+    "2024 is filtered out",
+    "There is no 2023 data to compare with",
+    "The format is wrong",
+    "Quick measures ignore 2024"
+   ],
+   "answer": 1,
+   "why": "Year-over-year needs last year's value. With no 2023 rows, there is nothing to divide by, so the result is blank."
+  },
+  {
+   "q": "With both years in view, Dec 2025 shows 2,470,158.10 in one column and 4,492,942.50 in another. Which is the running total?",
+   "options": [
+    "2,470,158.10",
+    "4,492,942.50",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "why": "A running total keeps adding from the first date in view, across both years. YTD restarted in January 2025."
+  },
+  {
+   "q": "On which rows should you read Sales MoM %?",
+   "options": [
+    "Year rows",
+    "The Total row",
+    "Month rows",
+    "Any row, it is always meaningful"
    ],
    "answer": 2,
-   "why": "ALLSELECTED removes the visual's own row filters but keeps the slicer selection, so the base is Coffee plus Tea."
+   "why": "Month-over-month compares a month with the previous month. On year rows or the total it compares shifted whole periods, which means nothing."
   },
   {
-   "q": "What does SUMX do that SUM cannot?",
+   "q": "What does a rolling average with Period Months, 2 periods before and 0 after look at?",
    "options": [
-    "Adds text",
-    "Works out an expression for each row first, then adds the results",
-    "Ignores filters",
-    "Counts distinct values"
+    "The whole year",
+    "This month and the two months before it",
+    "Two months after this one",
+    "Only last month"
    ],
    "answer": 1,
-   "why": "SUM adds an existing column. SUMX is an iterator that computes per row, such as Quantity times UnitPrice, then sums."
+   "why": "Two periods before plus the current period gives a 3-month window that moves forward one month per row."
   },
   {
-   "q": "Why does the Product Rank formula use HASONEVALUE?",
+   "q": "You right-click a column and Analyze is missing. What is the best reaction?",
    "options": [
-    "To make ranking faster",
-    "To show blank instead of a meaningless rank on the Total row",
-    "To break ties",
-    "To rank only 2025"
+    "Reinstall Power BI",
+    "Skip it: the feature is not in every version and does not suit every visual",
+    "Rebuild the Calendar table",
+    "Turn Auto date/time back on"
    ],
    "answer": 1,
-   "why": "On the Total row many products are visible, so HASONEVALUE is FALSE and the IF returns blank."
-  },
-  {
-   "q": "You can write RELATED ( Products[UnitCost] ) in a Sales calculated column. Why does it work?",
-   "options": [
-    "Because both tables have a UnitCost column",
-    "Because Sales is on the many side of a relationship to Products, so each Sales row has exactly one related product",
-    "Because RELATED ignores relationships",
-    "Because Products is a fact table"
-   ],
-   "answer": 1,
-   "why": "RELATED follows a relationship from the many side to the one side, where there is exactly one matching row."
-  },
-  {
-   "q": "Sales vs Target % shows 186.20% with no Year filter. What is going on?",
-   "options": [
-    "Stores beat target by a lot",
-    "Total Sales includes 2024 but targets exist only for 2025",
-    "The relationship to Targets is broken",
-    "DIVIDE is wrong"
-   ],
-   "answer": 1,
-   "why": "The top number covers two years and the bottom only one. Filter Year to 2025 to compare like with like (102.37%)."
-  },
-  {
-   "q": "What is the main benefit of VAR and RETURN?",
-   "options": [
-    "They change the filter context",
-    "They name intermediate results so a formula is easier to read and each value is computed once",
-    "They create new columns",
-    "They are required in every measure"
-   ],
-   "answer": 1,
-   "why": "Variables are named steps. They make formulas readable and avoid repeating the same calculation."
+   "why": "Explain the increase is an optional AI feature with limits. Your measures and visuals do not depend on it."
   }
  ],
  "if_stuck": [
   {
-   "problem": "CALCULATE says the syntax is incorrect.",
-   "fix": "Check that text is in straight double quotes (\"Delivery\", not curly quotes from a word processor), that there is a comma between the measure and each filter, and that brackets balance. Retype the quotes in Power BI if you pasted from elsewhere."
+   "problem": "A time quick measure shows an error mentioning the date hierarchy or primary date column.",
+   "fix": "Delete it and create it again with Calendar > Date in the Date box (not a date column from Sales). Make sure Calendar is marked as a date table, the date-range slicer is cleared, and the visual uses Calendar > Year and Month, not Calendar > Date, on its rows."
   },
   {
-   "problem": "% of Total Sales shows 100% on every row.",
-   "fix": "The rows probably come from a column of a different table than the one you removed filters on. Use REMOVEFILTERS ( Products ) when the rows are Products > Category, and make sure the field in Rows really is from Products."
+   "problem": "Sales YTD or the running total shows the same number as the month on every row.",
+   "fix": "Calendar is probably not marked as a date table, or the matrix uses a date column from another table. Do the first section's check, then rebuild the matrix with Calendar > Year and Calendar > Month."
   },
   {
-   "problem": "Product Rank shows 1 on every row.",
-   "fix": "You probably wrote RANKX ( Products, ... ) or forgot ALL. Use ALL ( Products[Product] ) so each product is ranked against the full list, not only itself."
+   "problem": "Sales YoY% shows 0.22 instead of 22.12%.",
+   "fix": "Select the measure in the Data pane and on Measure tools set Format to Percentage with 2 decimals."
   },
   {
-   "problem": "RELATED does not show up in IntelliSense or gives an error.",
-   "fix": "Check in Model view that Sales is linked to Products on ProductID (Day 5), and that you are writing the column in the Sales table, not in Products."
+   "problem": "The matrix shows only years, no months.",
+   "fix": "Hover the matrix and click the forked arrow, Expand all down one level in the hierarchy, in the visual header."
   },
   {
-   "problem": "Sales vs Target % looks far too high.",
-   "fix": "Set the Year slicer to 2025. Targets exist only for 2025, so including 2024 sales inflates the ratio."
+   "problem": "Months appear as Apr, Aug, Dec...",
+   "fix": "Select Calendar > Month in the Data pane, then Column tools > Sort by column > MonthNo (Day 3)."
   },
   {
-   "problem": "My multi-line formula will not accept Enter for a new line.",
-   "fix": "Use Shift+Enter for a new line. Plain Enter commits the formula."
+   "problem": "Time Intelligence calculations are missing from the dropdown.",
+   "fix": "Scroll down inside the Select a calculation list; it is grouped by heading. In older versions the dialog shows the same groups in a long list."
   }
  ],
  "recap": [
-  "Read a matrix cell's filter context and explain why every cell gives a different answer from the same formula.",
-  "Use CALCULATE with a filter argument and explain that it replaces filters on the same column.",
-  "Build percent of total with REMOVEFILTERS or ALL, and percent of selection with ALLSELECTED.",
-  "Write iterators with SUMX and fetch values across a relationship with RELATED.",
-  "Use VAR and RETURN to make formulas readable, and rank items with RANKX and HASONEVALUE.",
-  "Build Sales vs Target % and Target Gap, and know to use them with Year = 2025."
+  "Explain why time quick measures need the marked Calendar table and Calendar > Date in the Date box.",
+  "Build a Year and Month matrix and expand all levels from the visual header.",
+  "Create Year-to-date, Year-over-year change and Month-over-month change quick measures and read them at the right level.",
+  "Create a rolling average and a running total, and tell a running total from YTD.",
+  "Drive time cards with a synced Year slicer and use right-click > Analyze where your version offers it.",
+  "Group measures into display folders."
  ],
- "next": "Tomorrow is time intelligence: year-to-date, same period last year, month-on-month and rolling three months. They are all CALCULATE with special date filters, which is why your marked Date table from Day 5 matters so much.",
+ "next": "Tomorrow you make these numbers jump out: conditional formatting on Sales vs target, KPI and gauge visuals, combo and waterfall charts, the Analytics pane and a field parameter that switches the metric, all through menus.",
  "resources": [
   {
-   "title": "CALCULATE function (DAX)",
-   "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+   "title": "Use quick measures for common calculations",
+   "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-quick-measures"
   },
   {
-   "title": "ALLSELECTED function (DAX)",
-   "url": "https://learn.microsoft.com/en-us/dax/allselected-function-dax"
+   "title": "Set and use date tables in Power BI Desktop",
+   "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables"
   },
   {
-   "title": "RANKX function (DAX)",
-   "url": "https://learn.microsoft.com/en-us/dax/rankx-function-dax"
+   "title": "Apply insights in Power BI to explain fluctuations in visuals",
+   "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-insights"
   },
   {
-   "title": "Use variables to improve your DAX formulas",
-   "url": "https://learn.microsoft.com/en-us/dax/best-practices/dax-variables"
+   "title": "Using visual calculations in Power BI Desktop",
+   "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview"
   }
  ]
 }

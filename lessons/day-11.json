@@ -1,38 +1,34 @@
 {
  "day": 11,
- "title": "Advanced visuals and formatting",
- "subtitle": "Make numbers speak: colour rules, KPI and gauge, combo and waterfall, analytics lines, small multiples, themes and a metric switcher",
- "phase": "Polish and navigation",
+ "title": "Drill down and drill through",
+ "subtitle": "Move through detail: hierarchies and the drill buttons, a Store Details drill-through page, and report page tooltips",
+ "phase": "Advanced visuals and navigation",
  "level": "Advanced",
- "minutes": 115,
- "goal": "By the end of today you can choose and build the advanced visuals managers expect (KPI, gauge, combo, waterfall, decomposition tree, small multiples), colour numbers by rules, add reference lines, apply a theme and let viewers switch the metric with a field parameter.",
- "you_will_build": "Three new pages: **Targets** (colour-coded store table, KPI, gauge), **Analysis** (combo, waterfall, line with reference lines, small multiples) and **Explore** (decomposition tree and a chart whose metric changes with a slicer).",
- "builds_on": "Day 6 (visuals and the Format pane), Day 7 (page filters and slicers), Day 8 (measures such as Total Sales, Total Target, Profit Margin %), Day 9 (Sales vs Target %) and Day 10 (Sales LY).",
+ "minutes": 105,
+ "goal": "By the end of today you can drill up and down a hierarchy in four ways (header buttons, right-click, the Data / Drill tab, matrix +/- icons), build a drill-through details page that opens for any store, and replace the hover box with a mini report page.",
+ "you_will_build": "A **Year by year** page with drillable date and product visuals, a **Store Details** page you reach by right-clicking a store, and a **Region tip** tooltip page that pops up over the Explore chart.",
+ "builds_on": "Day 4 (the Calendar Year > Quarter > Month hierarchy and Create hierarchy), Day 7 (page filters), Days 8 and 9 (the quick measures Sales vs target and Profit margin) and Day 10 (the Targets table, the Tooltips well and the Explore page's Metric chart).",
  "files": [],
  "plan": [
   {
-   "minutes": 10,
-   "label": "Apply and customise a theme"
+   "minutes": 25,
+   "label": "Hierarchies and the drill buttons"
+  },
+  {
+   "minutes": 15,
+   "label": "Drill with right-click, the ribbon and a matrix"
   },
   {
    "minutes": 25,
-   "label": "Conditional formatting on the Targets page"
-  },
-  {
-   "minutes": 15,
-   "label": "KPI and gauge"
+   "label": "Drill-through page: Store Details"
   },
   {
    "minutes": 20,
-   "label": "Combo chart, waterfall and the Tooltips well"
+   "label": "Report page tooltip"
   },
   {
-   "minutes": 15,
-   "label": "Analytics pane and small multiples"
-  },
-  {
-   "minutes": 20,
-   "label": "Decomposition tree and a field parameter"
+   "minutes": 10,
+   "label": "Default tooltips and tidy-up"
   },
   {
    "minutes": 10,
@@ -41,494 +37,453 @@
  ],
  "terms": [
   {
-   "term": "Report theme",
-   "meaning": "A saved set of colours, fonts and default styles for the whole report. Like a dress code: change it once and every visual follows."
+   "term": "Hierarchy level",
+   "meaning": "One step inside a hierarchy, such as Quarter inside Year Hierarchy. The order of levels decides the drill path."
   },
   {
-   "term": "Conditional formatting",
-   "meaning": "Formatting that changes with the value, such as a red background when a store is below target. Mostly used in tables and matrices."
+   "term": "Drill down",
+   "meaning": "Open the level below for one data point, for example click 2025 to see its four quarters."
   },
   {
-   "term": "Formatting rule",
-   "meaning": "An 'if the value is between X and Y, use this colour' line inside conditional formatting."
+   "term": "Drill up",
+   "meaning": "Go back to the level above, for example from months back to quarters."
   },
   {
-   "term": "Data bars",
-   "meaning": "Small horizontal bars drawn inside table cells, so you can compare sizes without a separate chart."
+   "term": "Drill down mode",
+   "meaning": "A switch in the visual header. While it is on, clicking a bar drills into it instead of cross-filtering other visuals."
   },
   {
-   "term": "KPI visual",
-   "meaning": "A visual that shows one key number, whether it is above or below its goal (green or red), and a faint trend line behind it."
+   "term": "Next level",
+   "meaning": "Show the level below for everything at once, merged, for example Q1 to Q4 with both years added together."
   },
   {
-   "term": "Gauge",
-   "meaning": "A half-circle dial, like a car speedometer, showing a value against a target and a maximum."
+   "term": "Expand all",
+   "meaning": "Show the level below while keeping the level above, for example 2024 Q1 ... 2025 Q4 as eight separate bars."
   },
   {
-   "term": "Combo chart",
-   "meaning": "Columns and a line in one chart, used when two measures share an axis but have different scales, like sales in rupees and margin in %."
+   "term": "Drill-through",
+   "meaning": "Right-click a data point and jump to another page that is automatically filtered to that item. Like tapping a name in a list to open that person's profile."
   },
   {
-   "term": "Secondary axis",
-   "meaning": "A second value scale, on the right side of a chart, used by the line in a combo chart."
+   "term": "Drill-through field",
+   "meaning": "The field placed in a page's Drill through well. Any visual using that field gets a Drill through option to this page."
   },
   {
-   "term": "Waterfall chart",
-   "meaning": "Bars that step up or down from a starting point to show how parts add up to a total change, like a bank statement of gains and losses."
+   "term": "Keep all filters",
+   "meaning": "A Drill through setting: when On, the filters of the page you came from travel with you to the details page."
   },
   {
-   "term": "Reference line",
-   "meaning": "A line added from the Analytics pane, such as an average, a fixed goal (constant line), minimum or maximum, to give the data a yardstick."
+   "term": "Back button",
+   "meaning": "A button Power BI adds to a drill-through page that returns to the previous page. Ctrl+click it in Desktop."
   },
   {
-   "term": "Trend line",
-   "meaning": "A straight line drawn through the points to show the general direction. Needs a continuous (date or number) axis."
+   "term": "Report page tooltip",
+   "meaning": "A small report page that pops up when the viewer hovers over a data point, instead of the plain hover box."
   },
   {
-   "term": "Small multiples",
-   "meaning": "The same small chart repeated once per category (for example one per Region) side by side, all on the same scale."
-  },
-  {
-   "term": "Decomposition tree",
-   "meaning": "An interactive visual that splits a total step by step (Region, then City, then Store), letting you choose the next split, or let AI pick it."
-  },
-  {
-   "term": "Field parameter",
-   "meaning": "A special table that lists measures or columns, so a slicer can switch which one a chart shows."
+   "term": "Default tooltip",
+   "meaning": "The plain hover box every visual has, listing the fields in its wells plus anything in the Tooltips well."
   }
  ],
  "sections": [
   {
-   "title": "Apply and customise a theme",
-   "minutes": 10,
-   "in_one_line": "Change the whole report's colours and fonts in one place.",
+   "title": "Hierarchies and the drill buttons",
+   "minutes": 25,
+   "in_one_line": "Put the Day 4 date hierarchy on a chart and move between years, quarters and months with the visual header buttons.",
    "blocks": [
     {
      "type": "p",
-     "text": "Until now you coloured visuals one by one. A **theme** sets the colours and fonts for the whole report at once. Do this first today, so all the new visuals you build pick it up."
-    },
-    {
-     "type": "ui",
-     "path": [
-      "View",
-      "Themes"
-     ],
-     "note": "Top ribbon, View tab, the gallery of colour swatches on the left"
+     "text": "A hierarchy is like the folders on your computer: a Year contains Quarters, each Quarter contains Months. On Day 4 you built one on the Calendar table (right-click **Year** > **Create hierarchy**, then added Quarter and Month). Today you use it. Put it on a chart and a viewer can open one folder at a time: that is **drilling**."
     },
     {
      "type": "steps",
      "items": [
       "Open **KettleCo.pbix**.",
-      "Click the **View** tab. The **Themes** group shows a row of colour swatches.",
-      "Click any swatch, for example **Executive** or **Innovate**. Every page changes colour.",
-      "Click the small dropdown arrow at the right or bottom of the swatch gallery and choose **Customize current theme**.",
-      "In the dialog, stay on **Name and colors**. Set **Name** to **KettleCo**.",
-      "Click the colour box for **Color 1** and type a hex code such as `#6F4E37` (a coffee brown). Optionally set **Color 2** to `#2E7D32` (tea green).",
-      "Click **Text** on the left of the dialog and choose a font family you like, for example Segoe UI.",
-      "Click **Apply**."
+      "In the **Data** pane expand **Calendar**. Find the hierarchy (stacked-lines icon). Power BI named it **Year Hierarchy** unless you renamed it on Day 4.",
+      "Click the small arrow next to it and check the levels read **Year**, **Quarter**, **Month**, in that order.",
+      "Add a page with **+** and rename it **Year by year**. Do NOT add a year filter to this page: you want both years.",
+      "Click the canvas and add a **Clustered column chart**.",
+      "Drag the whole **Year Hierarchy** (the hierarchy name, not one level) into **X-axis**. All three levels appear in the well.",
+      "Drag **Sales[SalesAmount]** into **Y-axis**.",
+      "Hover over the chart and look at the small icons in its header (top-right corner)."
      ]
     },
     {
+     "type": "callout",
+     "tone": "tip",
+     "title": "No hierarchy, or levels in the wrong order?",
+     "text": "Build it now: right-click **Calendar[Year]** > **Create hierarchy**; then right-click **Quarter** > **Add to hierarchy** > **Year Hierarchy**, and the same for **Month**. If the order is wrong, go to **Model view**, click the hierarchy and fix the levels in the **Properties** pane (click **Apply level changes**). Month keeps its Day 3 sort by MonthNo, so months stay in calendar order."
+    },
+    {
      "type": "screen",
-     "label": "Customize theme dialog",
+     "label": "Drill icons in the visual header",
      "areas": [
       {
-       "name": "Name and colors",
-       "where": "first item, left list",
-       "what": "Theme name, the 8 main Theme colors, Sentiment colors (good/neutral/bad) and Divergent colors"
+       "name": "Drill up",
+       "where": "up arrow",
+       "what": "Go back one level (greyed out at the top level)"
       },
       {
-       "name": "Text",
-       "where": "left list",
-       "what": "Fonts and sizes for general text, titles, cards and KPIs, tab headers"
+       "name": "Drill down mode",
+       "where": "down arrow in a circle",
+       "what": "Switches drill mode on: then clicking a bar opens the level below for that bar only"
       },
       {
-       "name": "Visuals",
-       "where": "left list",
-       "what": "Default background, border, header and tooltip style for every visual"
+       "name": "Go to the next level in the hierarchy",
+       "where": "two down arrows",
+       "what": "Shows the next level for everything, merged across the level above"
       },
       {
-       "name": "Page",
-       "where": "left list",
-       "what": "Page background and wallpaper"
+       "name": "Expand all down one level in the hierarchy",
+       "where": "forked arrow",
+       "what": "Shows the next level while keeping the level above in the labels"
       },
       {
-       "name": "Filter pane",
-       "where": "left list",
-       "what": "Colours and fonts of the Filters pane"
+       "name": "Focus mode",
+       "where": "square with arrows",
+       "what": "Enlarges the visual to fill the canvas (Day 1)"
       },
       {
-       "name": "Apply / Cancel",
-       "where": "bottom right",
-       "what": "Apply saves the theme into this .pbix file"
+       "name": "More options (...)",
+       "where": "three dots",
+       "what": "Sort axis, Export data, Show as a table"
       }
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: the first series in every chart (for example the bars on your Overview page) turns coffee brown. Visuals where you picked a colour by hand on Day 6 keep that colour."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Hand-picked colours beat the theme",
-     "text": "A colour you set on a visual overrides the theme. To make that visual follow the theme again, open **Format visual**, find the colour setting and click **Reset to default** at the bottom of that card. The theme dropdown also has **Browse for themes** (load a .json theme file) and **Save current theme** (export yours to reuse in other reports)."
-    }
-   ]
-  },
-  {
-   "title": "Conditional formatting on the Targets page",
-   "minutes": 25,
-   "in_one_line": "Colour each store's target achievement red, amber or green, and draw bars inside cells.",
-   "blocks": [
-    {
-     "type": "steps",
-     "items": [
-      "Click **+** at the bottom to add a page. Double-click the tab and rename it **Targets**.",
-      "Open the **Filters** pane (the pane nearest the canvas; click its << arrow if collapsed). From the Data pane drag **Date[Year]** into **Filters on this page**.",
-      "In that filter card tick **2025**. Targets only exist for 2025, so this page always shows 2025.",
-      "Click an empty spot on the canvas. In **Visualizations** click the **Table** icon.",
-      "Add, in this order: **Stores[StoreName]**, **Total Sales**, **Total Target**, **Sales vs Target %** (from _Measures).",
-      "Make the table tall enough to show all 12 stores plus the total.",
-      "Click the **Sales vs Target %** column header once or twice until it sorts high to low."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: 12 store rows. Top: Kettle & Co Park Street 117.57%. Bottom: Kettle & Co Salt Lake 72.54%. Total row: Total Sales 2,470,158.10, Total Target 2,413,000, Sales vs Target % 102.37%."
-    },
-    {
-     "type": "p",
-     "text": "Now the colour rule. The question: which stores missed target? Red below 95%, amber from 95% to just under 100%, green at 100% or more."
+     "text": "What you should see at the top level: two bars, 2024 at 2.02M (2,022,784.40) and 2025 at 2.47M (2,470,158.10). Hover any icon to read its name."
     },
     {
      "type": "steps",
      "items": [
-      "In the **Visualizations** pane, **Build visual**, find **Sales vs Target %** in the **Columns** well.",
-      "Click the small dropdown arrow on that field and choose **Conditional formatting** > **Background color**.",
-      "Set **Format style** to **Rules**. Leave **Apply to** as **Values only**.",
-      "First rule: **If value** `>=` `0` **Number** **and** `<` `0.95` **Number**, then pick a red colour.",
-      "Click **+ New rule**: `>=` `0.95` **Number** and `<` `1` **Number**, then pick amber or yellow.",
-      "Click **+ New rule**: `>=` `1` **Number** and `<` `10` **Number**, then pick green.",
-      "Click **OK**."
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Number, not Percent",
-     "text": "Each rule box has a dropdown: **Percent** or **Number**. **Percent** does NOT mean the value's percentage. It means 'percent of the way from the lowest to the highest value in the column'. Your measure stores 102.37% as the number 1.0237, so choose **Number** and type 0.95 for 95% and 1 for 100%. The 10 in the last rule just means 'anything up to 1000%'."
-    },
-    {
-     "type": "check",
-     "text": "What you should see: 7 green rows; 3 amber (Hazratganj 97.48%, Indiranagar 96.00%, Koregaon Park 95.15%); 2 red (Jubilee Hills 92.51%, Salt Lake 72.54%). The Total row stays uncoloured because Apply to is Values only."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "On **Total Sales** in the Columns well, click the dropdown > **Conditional formatting** > **Data bars**.",
-      "Pick a positive bar colour (the default is fine) and click **OK**.",
-      "On **Sales vs Target %**, click the dropdown > **Conditional formatting** > **Icons**.",
-      "Set **Format style** to **Rules**. The default three rules split by Percent of the range; change each to **Number** with limits 0 to 0.95, 0.95 to 1, and 1 to 10, matching the colours above.",
-      "Pick an icon style (for example red/amber/green circles) and click **OK**."
+      "Click the **Drill down mode** icon (down arrow in a circle). It turns dark to show it is on.",
+      "Click the **2025** bar. You now see 2025's four quarters.",
+      "Click the **Q4** bar. You now see Oct, Nov and Dec 2025.",
+      "Click **Drill up** (up arrow) twice to get back to years.",
+      "Click **Go to the next level in the hierarchy** (two down arrows). Look, then click **Drill up**.",
+      "Click **Expand all down one level in the hierarchy** (forked arrow). Look, then click **Drill up**.",
+      "Click the **Drill down mode** icon again to switch it off."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: a bar inside each Total Sales cell; Kettle & Co Bandra has the longest (336,571.10) and Salt Lake the shortest (117,520.70). Each Sales vs Target % cell has a coloured icon that agrees with its background colour."
+     "text": "What you should see: 2025 quarters Q1 604.23K, Q2 512.43K, Q3 648.08K, Q4 705.41K. Q4 months: Oct 214.72K, Nov 236.57K, Dec 254.12K. **Next level** shows only four bars with both years merged: Q1 1.10M, Q2 895.39K, Q3 1.18M, Q4 1.31M. **Expand all** shows eight bars, 2024 Q1 to 2025 Q4, with 2024 Q2 the lowest (382.96K)."
     },
     {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Other ways in, and other styles",
-     "text": "The same settings live in **Format visual** > **Visual** > **Cell elements**: choose the column in **Apply settings to**, then switch on Background color, Font color, Data bars or Icons and click the **fx** button. **Gradient** style colours from low to high automatically; **Field value** takes the colour name from a column or measure. To remove formatting, use the field dropdown > **Remove conditional formatting**."
+     "type": "table",
+     "head": [
+      "Button",
+      "Shows",
+      "Use it when"
+     ],
+     "rows": [
+      [
+       "Drill down mode + click",
+       "Children of ONE bar",
+       "You want to look inside one year or quarter"
+      ],
+      [
+       "Next level",
+       "All children, merged",
+       "You want seasonality: 'which quarter is usually strongest?'"
+      ],
+      [
+       "Expand all",
+       "All children, kept separate",
+       "You want the full timeline: 2024 Q1 ... 2025 Q4"
+      ],
+      [
+       "Drill up",
+       "The level above",
+       "Going back"
+      ]
+     ]
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "A Rules format is a CASE expression on the result: `CASE WHEN pct < 0.95 THEN 'red' WHEN pct < 1 THEN 'amber' ELSE 'green' END`, applied to the display instead of the data."
+     "text": "Each level is a different GROUP BY: `GROUP BY year`; drill down on 2025 is `GROUP BY year, quarter WHERE year = 2025`; Next level is `GROUP BY quarter` (years merged); Expand all is `GROUP BY year, quarter`."
     }
    ]
   },
   {
-   "title": "KPI and gauge",
+   "title": "Drill with right-click, the ribbon and a matrix",
    "minutes": 15,
-   "in_one_line": "One headline number against its goal, two ways.",
+   "in_one_line": "The same drill actions live in right-click menus and a ribbon tab, and a matrix drills with + and - icons.",
    "blocks": [
-    {
-     "type": "p",
-     "text": "A **KPI visual** answers 'are we on target right now?' It shows the value for the last point on its trend axis (here December 2025), colours it green or red against the goal, and draws the monthly trend faintly behind."
-    },
     {
      "type": "steps",
      "items": [
-      "Still on **Targets**, click an empty spot. In **Visualizations** click the **KPI** icon (hover the icons until the name **KPI** shows).",
-      "Drag **Total Sales** into **Value**.",
-      "Drag **Date[Month]** into **Trend axis**.",
-      "Drag **Total Target** into **Target**.",
-      "Resize it to a small box beside the table."
+      "On **Year by year**, right-click the **2025** bar. The menu shows drill options such as **Drill down**, **Show next level** and **Expand to next level** (names vary slightly by version).",
+      "Click **Drill down**. The chart shows 2025's quarters, just like drill mode did.",
+      "With the chart selected, look at the top ribbon: a contextual tab **Data / Drill** has appeared next to **Format**. Click it.",
+      "Use its **Drill up** button to go back to years."
      ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: a big number of about 254.12K (December 2025 sales of 254,116.50), in green, with a line like Goal: 253000 (+0.44%) (the exact wording and number format vary by version). December's target is 253,000, so December beat it by 0.44%. A faint area chart of Jan to Dec sits behind the number."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "KPI blank or showing the wrong month?",
-     "text": "The KPI needs all three wells filled and the Year filter on 2025 (the page filter does this). If it shows January, the trend axis is sorted wrongly: check Date[Month] is sorted by MonthNo. **Format visual** > **Visual** > **Trend axis** lets you set the direction (High is good / Low is good) and the colours."
+     "title": "If you do not see Data / Drill",
+     "text": "The tab appears only while a visual that can drill is selected. Older versions call it **Data/Drill**, newer ones may group the drill buttons slightly differently. The header icons and right-click menu always work."
     },
     {
      "type": "p",
-     "text": "A **gauge** shows the whole year as a dial: how far along the arc we are, and where the target needle sits."
+     "text": "Hierarchies are not only for dates. Make a product hierarchy now: **Category** contains **Product**."
     },
     {
      "type": "steps",
      "items": [
-      "Click an empty spot and choose the **Gauge** icon (a half circle).",
-      "Drag **Total Sales** into **Value** and **Total Target** into **Target value**.",
-      "Open **Format visual** > **Visual** > **Gauge axis** and type `3000000` in **Max** (and `0` in **Min**).",
-      "Optional: **Format visual** > **General** > **Title**, text **2025 sales vs target**."
+      "In the **Data** pane expand **Products**. Right-click **Category** and choose **Create hierarchy**. A new **Category Hierarchy** appears.",
+      "Right-click **Product** and choose **Add to hierarchy** > **Category Hierarchy**. (In some builds you drag Product onto the hierarchy instead.)",
+      "On **Year by year**, click an empty spot and add a **Matrix** visual.",
+      "Drag **Category Hierarchy** into **Rows**, **Calendar[Year]** into **Columns** and **Sales[SalesAmount]** into **Values**.",
+      "Select the matrix, open **Format visual** > **Visual** > **Row headers** and switch on **+/- icons**.",
+      "Click the **+** next to **Coffee**."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: the arc filled to 2.47M, a thin target line at 2.41M (2,413,000), and the scale running from 0 to 3M. Without a Max, Power BI picks the end of the arc automatically, which can make a good result look tiny or huge."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "KPI or gauge or card?",
-     "text": "Use a **card** for a plain number, a **KPI** when you also care about the latest period versus its goal and the trend, and a **gauge** for progress toward a single target. Gauges take a lot of space for one number, so use them sparingly (more on layout on Day 13)."
-    }
-   ]
-  },
-  {
-   "title": "Combo chart, waterfall and the Tooltips well",
-   "minutes": 20,
-   "in_one_line": "Show two different scales in one chart, and show what drove growth.",
-   "blocks": [
-    {
-     "type": "steps",
-     "items": [
-      "Add a page and rename it **Analysis**.",
-      "In the **Filters** pane, drag **Date[Year]** into **Filters on this page** and tick **2025**.",
-      "Click the canvas. In **Visualizations** click **Line and clustered column chart** (columns with a line over them).",
-      "Drag **Date[Month]** into **X-axis**.",
-      "Drag **Total Sales** into **Column y-axis**.",
-      "Drag **Profit Margin %** into **Line y-axis**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: 12 columns, December the tallest (254.12K), plus a line for margin with its own scale on the right (the secondary axis). Margin stays between about 72% and 73%: highest in July (72.98%), lowest in September (72.13%)."
+     "text": "What you should see: five category rows by 2024 and 2025. Coffee 833,061 and 1,066,283, total 1,899,344. After clicking +, Coffee opens into its five products; Hazelnut Frappe is the biggest (223,542 in 2024 and 281,612 in 2025). The grand total stays 4,492,942.50."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Margin line looks flat?",
-     "text": "If the right-hand axis starts at 0%, a 1-point wiggle looks flat. In **Format visual** > **Visual**, open the **Y-axis** card, find the **Secondary y-axis** settings and set **Range** Minimum `0.7` and Maximum `0.75`. In some versions secondary axis is its own card or a toggle called **Show secondary**."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "With the combo chart selected, drag **Orders** and **Total Profit** into the **Tooltips** well (in Build visual, below the axes).",
-      "Hover over the December column."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see in the hover box: Month Dec, Total Sales 254,116.50, Profit Margin % 72.89%, Orders 866, Total Profit 185,216.50. The Tooltips well adds extra numbers to the hover without cluttering the chart. Tomorrow you will build a whole report page as a tooltip."
-    },
-    {
-     "type": "p",
-     "text": "Next, a **waterfall** that answers: of the 447K growth from 2024 to 2025, how much came from each category? First a small measure that reuses Day 10's Sales LY."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales Change vs LY = [Total Sales] - [Sales LY]"
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **_Measures** in the Data pane, then **Home** > **New measure**, type the formula above, press Enter, and format it as **Currency**.",
-      "Click an empty spot on the Analysis page and choose **Waterfall chart** (bars floating up and down).",
-      "Drag **Products[Category]** into **Category**.",
-      "Drag **Sales Change vs LY** into **Y-axis**.",
-      "To change the bar order, hover the chart, click **More options (...)** > **Sort axis** and pick the field and direction."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: five rising bars, one per category, then a Total bar of 447.37K (2,470,158.10 - 2,022,784.40). Coffee adds the most (233,222), then Tea (136,603.50), Snacks (46,109.50), Desserts (18,754) and Merchandise (12,684.70). All are increases, so all bars use the 'increase' colour."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "When a waterfall shines",
-     "text": "Waterfalls explain a change: last year to this year, budget to actual, opening to closing balance. If some categories had shrunk, their bars would step down in a different colour. The **Breakdown** well can split a single step further, for example by Region."
+     "title": "Matrix drill icons",
+     "text": "A matrix with a hierarchy in **Rows** also shows the drill icons in its header. **Expand all down one level** opens every category at once; **Drill down mode** + click a row shows only that category's products. The +/- icons are the friendliest for viewers."
     }
    ]
   },
   {
-   "title": "Analytics pane and small multiples",
-   "minutes": 15,
-   "in_one_line": "Add yardstick lines, then repeat one chart per region.",
+   "title": "Drill-through page: Store Details",
+   "minutes": 25,
+   "in_one_line": "One details page that opens filtered to whichever store you right-click, anywhere in the report.",
    "blocks": [
+    {
+     "type": "p",
+     "text": "**Drill-through** is like tapping a contact in your phone to open their details screen. You build one **Store Details** page and tell it 'I show one store'. Every visual that uses StoreName then gets a right-click option to open that page for the clicked store."
+    },
     {
      "type": "steps",
      "items": [
-      "On the **Analysis** page, add a **Line chart** with **Date[Month]** on **X-axis** and **Total Sales** on **Y-axis**.",
-      "With the line chart selected, click the third small icon under the visual gallery: **Analytics** (a magnifying glass over a chart).",
-      "Expand **Average line**, click **+ Add line**, and switch its **Data label** on.",
-      "Expand **Constant line** (the Y-axis one), click **+ Add line**, set **Value** to `200000` and give it a different colour and a data label.",
-      "Optional: add a **Max line** and a **Min line** the same way."
+      "Add a page with **+** and rename it **Store Details**.",
+      "Click an empty part of the canvas so **no visual is selected**.",
+      "In the **Visualizations** pane, **Build visual**, scroll down to the **Drill through** section at the bottom.",
+      "Drag **Stores[StoreName]** into **Add drill-through fields here**.",
+      "Leave **Keep all filters** On and **Cross-report** Off.",
+      "Look at the top-left corner of the canvas: Power BI has added a **Back** button (a left-arrow icon)."
      ]
     },
     {
      "type": "screen",
-     "label": "Analytics pane (line chart)",
+     "label": "Drill through section (Build visual, nothing selected)",
      "areas": [
       {
-       "name": "Constant line",
-       "where": "top",
-       "what": "A fixed value you type, such as a goal; X-axis or Y-axis versions"
+       "name": "Cross-report",
+       "where": "top toggle",
+       "what": "Lets other reports in the same workspace drill into this page; leave Off"
       },
       {
-       "name": "Min line / Max line",
-       "where": "middle",
-       "what": "Lines at the lowest and highest point"
+       "name": "Keep all filters",
+       "where": "toggle",
+       "what": "On: the source page's filters (such as Year = 2025) travel with you; Off: only the drill field travels"
       },
       {
-       "name": "Average line / Median line",
-       "where": "middle",
-       "what": "Lines at the average or median of the series"
+       "name": "Add drill-through fields here",
+       "where": "well",
+       "what": "The field this page is 'about', here StoreName"
       },
       {
-       "name": "Percentile line",
-       "where": "middle",
-       "what": "A line at, say, the 90th percentile"
-      },
-      {
-       "name": "Trend line / Forecast",
-       "where": "lower",
-       "what": "Only listed when the X-axis is continuous (dates or numbers)"
-      },
-      {
-       "name": "Error bars",
-       "where": "bottom (newer builds)",
-       "what": "Upper and lower bounds around each point"
+       "name": "Back button",
+       "where": "top-left of the canvas",
+       "what": "Added automatically; returns to the page you came from"
       }
      ]
     },
     {
-     "type": "check",
-     "text": "What you should see: an average line at about 205.85K (2,470,158.10 / 12) and a constant line at 200K. Five months sit below 200K: Feb, Mar, Apr, May and Jun. The max line touches December (254.12K) and the min line May (162.38K)."
-    },
-    {
      "type": "callout",
      "tone": "tip",
-     "title": "No Trend line in the list?",
-     "text": "Date[Month] is text, so the axis is 'categorical' and Power BI hides Trend line and Forecast. To try them, replace the X-axis with **Date[MonthNo]** (a number), then in **Format visual** > **Visual** > **X-axis** set **Type** to **Continuous**. Trend line then appears in the Analytics pane."
-    },
-    {
-     "type": "p",
-     "text": "**Small multiples** repeat one chart for each value of a field, on the same scale, so you can compare shapes at a glance."
+     "title": "Can't see the Drill through section?",
+     "text": "It sits at the bottom of the Build visual pane, under the wells; scroll down. If your version only shows it when a visual is selected, add any visual first, select it, and drag StoreName into Drill through there; the setting still applies to the whole page."
     },
     {
      "type": "steps",
      "items": [
-      "Click an empty spot and add a **Clustered column chart**.",
-      "Drag **Date[Month]** into **X-axis** and **Total Sales** into **Y-axis**.",
-      "Drag **Stores[Region]** into the **Small multiples** well.",
-      "Open **Format visual** > **Visual** > **Small multiples** (some versions: **Grid layout**) and set **Rows** 2 and **Columns** 2."
+      "In the **Filters** pane drag **Calendar[Year]** into **Filters on this page** and tick **2025**, like the Targets page.",
+      "Add a **Card** and drag **Stores[StoreName]** into it. It shows **First StoreName**. Make it wide across the top: this is the page heading.",
+      "Add four more cards: **Sum of SalesAmount**, **Sales[OrderID]** set to **Count (Distinct)**, **Sales vs target** and **Profit margin**.",
+      "Add a **Line chart**: **Calendar[Month]** on **X-axis**, **Sales[SalesAmount]** and **Targets[Target]** both on **Y-axis**.",
+      "Add a **Table** with **Products[Product]** and **Sales[SalesAmount]**; click the SalesAmount header to sort high to low."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: four mini column charts titled East, North, South and West, all sharing one Y-axis scale. East's bars are clearly the shortest (324,442.90 for the year); South and West are the tallest (790,957.10 and 722,196.40)."
+     "text": "What you should see on Store Details before drilling: the heading card says Kettle & Co Bandra and SalesAmount is 2.47M. That is normal: with no store chosen, the card simply shows the first name alphabetically, while the numbers are for all stores. The page makes sense only after a drill-through."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Card shows a count instead of a name?",
+     "text": "Some newer card visuals start with **Count of StoreName**. Click the dropdown arrow on the field in the well and choose **First**. Newer builds also let one card hold several values; separate cards are fine for this course."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Go to the **Targets** page (Day 10).",
+      "In the store table, right-click the row **Kettle & Co Bandra**.",
+      "Choose **Drill through** > **Store Details**.",
+      "Look at the page, then open the **Filters** pane: a **Drill through** filter card shows StoreName is Kettle & Co Bandra.",
+      "Hold **Ctrl** and click the **Back** button (top-left) to return to Targets.",
+      "Repeat for **Kettle & Co Salt Lake**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see for Bandra: heading Kettle & Co Bandra, SalesAmount 336.57K (336,571.10), Count of OrderID 1,076, Sales vs target 109.28%, Profit margin 72.60%. Top products Cafe Mocha (37,905) then Hazelnut Frappe (36,478). On the line chart, December sales (32,758) sit below December's target (41,000). For Salt Lake: 117.52K, 410 orders, 72.54% of target, margin 72.87%, top product Hazelnut Frappe (15,686)."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Ctrl+click while editing",
+     "text": "In Power BI Desktop's editing view, a plain click on a button only selects it so you can format it. Hold **Ctrl** and click to press it. Viewers in the Power BI Service (Day 14) just click."
     },
     {
      "type": "callout",
      "tone": "why",
-     "title": "Why the same scale matters",
-     "text": "Four separate charts would each auto-scale, so East would look as big as South. Small multiples share the axis, which keeps the comparison honest."
+     "title": "Why one details page beats twelve",
+     "text": "You design the store page once; it works for all 12 stores and any store added later. **Keep all filters** also carries the source page's filters, so the numbers match what the viewer was looking at. If you drill from a page filtered to 2024, this page's own 2025 filter would clash and show blanks; that is why it is safest to drill into Store Details from 2025 pages."
     }
    ]
   },
   {
-   "title": "Decomposition tree and a field parameter",
+   "title": "Report page tooltip",
    "minutes": 20,
-   "in_one_line": "Let viewers explore a total, and switch a chart's metric with a slicer.",
+   "in_one_line": "Hovering a bar shows a mini report page filtered to that bar, instead of the plain hover box.",
    "blocks": [
+    {
+     "type": "p",
+     "text": "On Day 10 you added extra numbers to the hover box with the **Tooltips** well. A **report page tooltip** goes further: the hover shows a whole small page with cards and a chart, filtered to the point under the mouse."
+    },
     {
      "type": "steps",
      "items": [
-      "Add a page and rename it **Explore**. Add a page filter **Date[Year]** = **2025** as before.",
-      "Click the canvas and choose **Decomposition tree** (icon of a branching tree). Make it wide.",
-      "Drag **Total Sales** into **Analyze**.",
-      "Drag these into **Explain by**: **Stores[Region]**, **Stores[City]**, **Stores[StoreName]**, **Products[Category]**, **Sales[Channel]**.",
-      "On the canvas, click the **+** next to the **Total Sales** bubble and choose **Region**.",
-      "Click **+** next to **South** and choose **City**.",
-      "Click **+** next to **Bengaluru** and choose **StoreName**."
+      "Add a page and rename it **Region tip**.",
+      "Click an empty part of the canvas so nothing is selected. In **Visualizations** click the paintbrush, which now says **Format page**.",
+      "Expand **Page information** and switch on **Allow use as tooltip**.",
+      "Expand **Canvas settings** and set **Type** to **Tooltip**. The page shrinks to a small box (320 x 240 pixels).",
+      "In the **Filters** pane add **Calendar[Year]** = **2025** to **Filters on this page**.",
+      "Add three small cards: **Sum of SalesAmount**, **Sales[OrderID]** as **Count (Distinct)**, and **Profit margin**. Use small font sizes (**Format visual** > **Visual** > **Callout value**) so they fit.",
+      "Add a small **Clustered bar chart** with **Products[Category]** on **Y-axis** and **Sales[SalesAmount]** on **X-axis**."
      ]
     },
     {
-     "type": "check",
-     "text": "What you should see: Total Sales 2.47M splits into South 790.96K, West 722.20K, North 632.56K, East 324.44K. South splits into Bengaluru 422.94K, Chennai 198.73K, Hyderabad 169.29K. Bengaluru splits into Indiranagar 296.65K and HSR Layout 126.29K."
+     "type": "screen",
+     "label": "Format page (nothing selected)",
+     "areas": [
+      {
+       "name": "Page information",
+       "where": "top",
+       "what": "Page name, and the Allow use as tooltip switch"
+      },
+      {
+       "name": "Canvas settings",
+       "where": "below",
+       "what": "Type: 16:9, 4:3, Letter, Tooltip or Custom; height and width"
+      },
+      {
+       "name": "Canvas background",
+       "where": "middle",
+       "what": "Colour or image behind the visuals"
+      },
+      {
+       "name": "Wallpaper",
+       "where": "middle",
+       "what": "Colour around the page"
+      },
+      {
+       "name": "Filter pane / Filter cards",
+       "where": "lower",
+       "what": "How the Filters pane looks to viewers"
+      }
+     ]
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "AI splits",
-     "text": "In the **+** menu you also see **High value** and **Low value** with a light-bulb icon. Pick one and Power BI chooses the field that best explains the highest (or lowest) number at that point. To remove a level, click the **x** at the top of that column."
+     "title": "Names differ by version",
+     "text": "Older versions call the switch **Tooltip** (under **Page information**) and put Type under **Page size**. If the page looks huge or tiny on screen, use **View** > **Page view** > **Actual size**."
     },
     {
+     "type": "steps",
+     "items": [
+      "Go to the **Explore** page and select the column chart of the **Metric** field by **Region** (Day 10).",
+      "Open **Format visual** > **General** > expand **Tooltips**.",
+      "Set **Type** to **Report page** and **Page** to **Region tip**.",
+      "In the Metric slicer pick any metric, then hover over the **West** column."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a mini page pops up with SalesAmount 722.20K (722,196.40), Count of OrderID 2,421, Profit margin 72.70%, and a category bar chart where Coffee is the longest bar (308,209). Hover **East**: 324.44K, 1,064 orders, margin 72.67%."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Automatic tooltips",
+     "text": "With nothing selected on the **Region tip** page, the **Build visual** pane may show a **Tooltip** fields well (near Drill through). Dropping **Stores[Region]** there makes the page appear automatically on any visual that uses Region, when that visual's Tooltips **Type** is left on **Auto** or **Report page** with Page **Auto**. Setting it by hand, as you did, always works."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "When to use tooltip pages",
+     "text": "They keep a busy page clean while still answering 'tell me more about this bar'. Keep them small and fast: 3 to 5 simple visuals. Tomorrow you hide helper pages like this one so viewers do not see them as tabs."
+    }
+   ]
+  },
+  {
+   "title": "Default tooltips and tidy-up",
+   "minutes": 10,
+   "in_one_line": "Control what the normal hover box shows and how it looks.",
+   "blocks": [
+    {
      "type": "p",
-     "text": "A **field parameter** lets a viewer pick the metric. You will make one chart that shows Total Sales, Total Profit, Orders or Units Sold by Region, chosen from a slicer."
+     "text": "Every visual has a **default tooltip**: the plain hover box listing the fields in its wells. You already know two controls: the **Tooltips** well (Day 10) adds numbers, and **Format visual** > **General** > **Tooltips** switches to a report page. A few more are worth knowing."
     },
     {
      "type": "ui",
      "path": [
-      "Modeling",
-      "New parameter",
-      "Fields"
+      "Format visual",
+      "General",
+      "Tooltips"
      ],
-     "note": "Top ribbon, Modeling tab"
+     "note": "Right side, Visualizations pane, paintbrush icon, General tab"
     },
     {
      "type": "steps",
      "items": [
-      "On the **Modeling** tab click **New parameter** > **Fields**.",
-      "In **Name** type `Metric`.",
-      "From the list on the right, expand **_Measures** and tick (or drag in) **Total Sales**, **Total Profit**, **Orders**, **Units Sold**, in that order.",
-      "Keep **Add slicer to this page** ticked and click **Create**.",
-      "A slicer appears and a new table **Metric** appears in the Data pane. Select the slicer, open **Format visual** > **Visual** > **Slicer settings** > **Selection** and turn on **Single select**.",
-      "Click an empty spot, add a **Clustered column chart**, drag **Stores[Region]** to **X-axis** and the **Metric** field from the **Metric** table to **Y-axis**.",
-      "Click each option in the slicer and watch the chart."
+      "Select the **Year by year** column chart and open **Format visual** > **General** > **Tooltips**.",
+      "Check **Type** is **Default**.",
+      "Expand **Text** (or **Values** in some builds) and change the label and value font size or colour.",
+      "Expand **Background** and pick a light colour with some transparency.",
+      "Hover a bar to see the result. Then switch the whole **Tooltips** card Off and hover again: no hover box at all."
      ]
     },
     {
-     "type": "code",
-     "lang": "dax",
-     "code": "Metric = {\n    (\"Total Sales\", NAMEOF ( '_Measures'[Total Sales] ), 0),\n    (\"Total Profit\", NAMEOF ( '_Measures'[Total Profit] ), 1),\n    (\"Orders\", NAMEOF ( '_Measures'[Orders] ), 2),\n    (\"Units Sold\", NAMEOF ( '_Measures'[Units Sold] ), 3)\n}"
-    },
-    {
-     "type": "p",
-     "text": "You do not type that DAX: Power BI writes it. Click the **Metric** table in the Data pane to see it in the formula bar. Each line is: the label in the slicer, the measure it points to, and its sort order."
-    },
-    {
      "type": "check",
-     "text": "What you should see: Total Sales: South 790.96K highest, East 324.44K lowest. Total Profit: South 574.30K, East 235.76K. Orders: South 2,626, West 2,421. Units Sold: South 6,704. The axis title changes with the choice."
+     "text": "What you should see: the hover box shows Year and Sum of SalesAmount in your chosen style; with Tooltips Off nothing pops up. Switch it back On before moving on."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "No Fields option under New parameter?",
-     "text": "In older versions field parameters are a preview feature. Turn it on at **File** > **Options and settings** > **Options** > **GLOBAL** > **Preview features** > **Field parameters**, click OK and restart Power BI Desktop."
+     "title": "Renaming what the hover box says",
+     "text": "The hover box uses the field names from the wells, such as **Sum of SalesAmount**. To show a friendlier label on this visual only, click the field's dropdown arrow in the well > **Rename for this visual** and type `Sales`. The data and other visuals are unchanged."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Buttons inside the hover box",
+     "text": "Newer builds show **modern tooltips**: at the bottom of the hover box there may be **Drill down** and **Drill through** links. If you see them, they do the same as the right-click menu. Older reports can turn them on in **File** > **Options and settings** > **Options** > **CURRENT FILE** > **Report settings**, if the option is offered in your version."
     },
     {
      "type": "steps",
@@ -540,153 +495,149 @@
   }
  ],
  "exercise": {
-  "title": "Polish on your own",
-  "brief": "Repeat today's techniques with less guidance on other fields. Save when done.",
+  "title": "Drill on your own",
+  "brief": "Reuse today's features on other visuals with less guidance. Ctrl+click to press buttons.",
   "tasks": [
-   "On the **Targets** table, add **Orders** as a column and give it data bars.",
-   "On the **Analysis** line chart, add a **Median line** with a data label and compare it with the Average line.",
-   "Duplicate the waterfall (Ctrl+C, Ctrl+V) and change its **Category** to **Stores[Region]**.",
-   "Add Profit Margin % to the field parameter: click the **Metric** table, and in the formula bar add the line `(\"Profit Margin %\", NAMEOF ( '_Measures'[Profit Margin %] ), 4)` after the Units Sold line (put a comma after the Units Sold line). Press Enter.",
-   "Save your theme: **View** > Themes dropdown > **Save current theme**, as `KettleCo-theme.json` in your PowerBI-15-days folder."
+   "On **Explore**, expand the decomposition tree down to **StoreName** under South > Bengaluru, right-click the **Indiranagar** bubble and drill through to **Store Details**.",
+   "On **Store Details**, add a **Donut chart** of **Sales[Channel]** by **Sales[SalesAmount]**. Drill through to Bandra from the Targets table and read the donut.",
+   "On **Year by year**, add a second **Matrix** with **Year Hierarchy** in **Rows** and **Sales[SalesAmount]** in **Values**, then use the + icons to open 2025 down to months.",
+   "On **Analysis**, set the small multiples chart's **Tooltips** to **Report page** > **Region tip** and hover the **December** column in the **West** panel.",
+   "On the **Year by year** column chart, click **Expand all**, then in **Format visual** > **Visual** > **X-axis** switch **Concatenate labels** off and on to compare the label styles."
   ],
   "expected": [
-   "Orders bars: Connaught Place (1,083) and Bandra (1,076) longest; Hazratganj (392) shortest.",
-   "Median line at about 213.54K, a little above the 205.85K average, because a few weak months (Apr, May) pull the average down.",
-   "Region waterfall total still 447.37K; West adds the most (128,776.40), then East (107,529.90), South (105,755.40) and North (105,312).",
-   "The slicer now has 5 options; with Profit Margin % chosen, all four regions sit near 72.6%, West highest at 72.70%.",
-   "A .json file you can load into another report with View > Themes > Browse for themes."
+   "Store Details opens for Kettle & Co Indiranagar: SalesAmount 296.65K, 983 orders, Sales vs target 96.00%.",
+   "Bandra by channel: Dine-in 162,164.10, Takeaway 107,803, Delivery 66,604.",
+   "2025 total 2,470,158.10; Q4 2025 705,411.30; Dec 2025 254,116.50.",
+   "The tooltip page shows West in December 2025 only: SalesAmount 75.56K (75,560), 273 orders, margin 73.17%, Coffee the longest bar (32,010). The tooltip page receives both the month and the region of the hovered bar.",
+   "On: labels read '2024 Q1', '2024 Q2' and so on. Off: quarters sit under a shared year label."
   ]
  },
  "quiz": [
   {
-   "q": "Your measure shows 102.37%. In a colour rule, what should you type for 'below 100%' with the Number option?",
+   "q": "You want to see the four quarters of 2025 only. Which action do you use?",
    "options": [
-    "< 100",
-    "< 1",
-    "< 100%",
-    "< 0.1"
-   ],
-   "answer": 1,
-   "why": "The measure stores the value as 1.0237, so 100% is the number 1. The Percent option means percent of the column's range, not the value."
-  },
-  {
-   "q": "What does a KPI visual show as its big number?",
-   "options": [
-    "The total for all dates",
-    "The average of the trend axis",
-    "The value at the last point of the trend axis",
-    "The target"
+    "Go to the next level",
+    "Expand all down one level",
+    "Drill down mode, then click the 2025 bar",
+    "Drill up"
    ],
    "answer": 2,
-   "why": "The KPI shows the latest period on the trend axis (December 2025 here) compared with its goal."
+   "why": "Drill down on one bar opens the level below for that bar only. Next level would merge both years' quarters."
   },
   {
-   "q": "Why put Profit Margin % on the Line y-axis of a combo chart instead of in the same columns as Total Sales?",
+   "q": "Next level on the Year Hierarchy chart shows Q1 as 1.10M. Why is it bigger than 2025's Q1 (604.23K)?",
    "options": [
-    "Lines are prettier",
-    "Margin is a % around 0.73 and sales are in lakhs, so it needs its own (secondary) scale",
-    "Columns cannot show percentages",
-    "Combo charts need two measures"
+    "It is a bug",
+    "Next level merges both years: 2024 Q1 plus 2025 Q1",
+    "It includes targets",
+    "It counts rows instead of summing"
    ],
    "answer": 1,
-   "why": "The secondary axis gives the margin its own scale, otherwise it would be a flat line at the bottom."
+   "why": "Next level drops the year level, so each quarter adds up both years (500,338.40 + 604,234 = 1,104,572.40)."
   },
   {
-   "q": "What does the waterfall's Total bar show in today's chart?",
+   "q": "What makes a page a drill-through page?",
    "options": [
-    "2025 sales",
-    "2024 sales",
-    "The 2025 minus 2024 change, 447.37K",
-    "The average change per category"
+    "Its name ends in 'Details'",
+    "A field in its Drill through well (with no visual selected)",
+    "A Back button",
+    "A page filter"
+   ],
+   "answer": 1,
+   "why": "The Drill through well tells Power BI which field this page is about; the Back button is added automatically as a result."
+  },
+  {
+   "q": "In Power BI Desktop, how do you press the Back button while editing?",
+   "options": [
+    "Double-click it",
+    "Right-click > Press",
+    "Ctrl+click it",
+    "It only works in the Service"
    ],
    "answer": 2,
-   "why": "Each bar is a category's Sales Change vs LY; the Total bar adds them up to the overall change."
+   "why": "A plain click selects the button for formatting; Ctrl+click presses it. Viewers in the Service just click."
   },
   {
-   "q": "Why might Trend line be missing from the Analytics pane?",
+   "q": "What does Keep all filters do on a drill-through page?",
    "options": [
-    "Your licence is Free",
-    "The X-axis is text (categorical) rather than dates or numbers",
-    "The chart has a title",
-    "Trend lines only work on pie charts"
+    "Locks the page so viewers cannot filter",
+    "Carries the source page's filters (such as Year = 2025) to the details page",
+    "Keeps the drill-through filter after you go back",
+    "Copies slicers onto the page"
    ],
    "answer": 1,
-   "why": "Trend line and Forecast need a continuous axis such as Date or a numeric column."
+   "why": "With it On, the details page matches what the viewer was looking at; with it Off, only the drill field is passed."
   },
   {
-   "q": "What is the main benefit of small multiples?",
+   "q": "Which two settings turn a page into a report page tooltip?",
    "options": [
-    "They load faster",
-    "Each mini chart has its own scale",
-    "The same chart is repeated per category on a shared scale, so shapes compare fairly",
-    "They replace slicers"
-   ],
-   "answer": 2,
-   "why": "A shared axis keeps the comparison honest: East looks smaller because it is smaller."
-  },
-  {
-   "q": "What does a field parameter let a viewer do?",
-   "options": [
-    "Edit measures",
-    "Switch which measure or column a visual shows, using a slicer",
-    "Filter rows by date",
-    "Change the theme"
+    "Hide page and Duplicate page",
+    "Format page > Page information > Allow use as tooltip, and Canvas settings > Type = Tooltip",
+    "Insert > Buttons > Tooltip",
+    "View > Page view > Actual size"
    ],
    "answer": 1,
-   "why": "The parameter table lists fields; the slicer's choice decides which one the chart uses."
+   "why": "Allow use as tooltip makes the page selectable as a tooltip; the Tooltip canvas type gives it the small size."
+  },
+  {
+   "q": "How do you make a visual use your tooltip page?",
+   "options": [
+    "Drag the page tab onto the visual",
+    "Format visual > General > Tooltips > Type = Report page, Page = Region tip",
+    "Add the page to the Drill through well",
+    "Right-click the visual > Show as a table"
+   ],
+   "answer": 1,
+   "why": "Each visual chooses its tooltip in Format visual > General > Tooltips."
   }
  ],
  "if_stuck": [
   {
-   "problem": "My colour rule paints every row the same colour.",
-   "fix": "Open the rule again and change each dropdown from **Percent** to **Number**, and type decimals (0.95, 1) instead of 95 or 100."
+   "problem": "The drill icons do not appear on my chart.",
+   "fix": "Drill icons appear only when the axis holds more than one level. Drag the whole **Year Hierarchy** into **X-axis**, not just Year."
   },
   {
-   "problem": "I can't find Conditional formatting in the field dropdown.",
-   "fix": "It appears for values in a **Table** or **Matrix** (and some charts under Format visual > Columns or Bars > fx). Make sure the field is in the Columns/Values well, not Rows."
+   "problem": "Right-click shows no Drill through option.",
+   "fix": "The visual must use the exact drill-through field (**Stores[StoreName]**). Check Store Details has StoreName in its Drill through well, and right-click directly on a store's row or bar."
   },
   {
-   "problem": "The KPI is blank.",
-   "fix": "Fill all three wells (Value, Trend axis, Target) and check the page filter Year = 2025 is applied, because Total Target only has 2025 data."
+   "problem": "Store Details shows blank cards after drilling.",
+   "fix": "You probably drilled from a page filtered to 2024 while Store Details is filtered to 2025. Drill from the Targets page, or turn **Keep all filters** Off."
   },
   {
-   "problem": "New parameter has no Fields option.",
-   "fix": "Turn on the preview feature: File > Options and settings > Options > GLOBAL > Preview features > Field parameters, then restart."
+   "problem": "The tooltip page does not appear when I hover.",
+   "fix": "On **Region tip** check **Allow use as tooltip** is On. On the source chart set **Format visual** > **General** > **Tooltips** > **Type** = **Report page** and **Page** = **Region tip**."
   },
   {
-   "problem": "The theme did not change some visuals.",
-   "fix": "Those visuals have hand-picked colours. In Format visual, click **Reset to default** on the colour card."
+   "problem": "Clicking a bar filters other visuals instead of drilling.",
+   "fix": "Switch on **Drill down mode** (down arrow in a circle) in the visual header first, or right-click the bar > **Drill down**."
   },
   {
-   "problem": "The decomposition tree shows no + button.",
-   "fix": "Add at least one field to **Explain by**, then hover just right of the Total Sales bubble."
+   "problem": "The hierarchy shows Month before Quarter.",
+   "fix": "In **Model view** select the hierarchy, reorder the levels in the **Properties** pane and click **Apply level changes**, or delete it and add the levels again in order."
   }
  ],
  "recap": [
-  "Apply and customise a report theme, and know that hand-set colours override it.",
-  "Colour table cells with rules (using Number, not Percent), data bars and icons.",
-  "Build KPI and gauge visuals against Total Target.",
-  "Use a combo chart with a secondary axis, a waterfall of change vs last year, and the Tooltips well.",
-  "Add average, constant, min and max lines from the Analytics pane, and repeat a chart with small multiples.",
-  "Explore totals with a decomposition tree and switch metrics with a field parameter."
+  "Drill a date hierarchy with Drill down mode, Next level, Expand all and Drill up, and explain how each differs.",
+  "Drill from the right-click menu, the Data / Drill ribbon tab and a matrix's +/- icons.",
+  "Create a second hierarchy (Category > Product) with right-click > Create hierarchy.",
+  "Build a Store Details drill-through page with Keep all filters and an automatic Back button.",
+  "Turn a page into a report page tooltip and attach it to a visual.",
+  "Style or switch off a visual's default tooltip and rename fields for one visual."
  ],
- "next": "Day 12 adds navigation: a Year > Quarter > Month hierarchy you can drill into, a Store Details drill-through page reached from today's Targets table, a report page tooltip, and bookmarks plus buttons that toggle the Targets table and a chart.",
+ "next": "Day 12 turns the report into an app: the Selection pane, bookmarks that switch the Targets table and a chart, buttons with actions, a page navigator, a Home landing page, and hiding helper pages like Store Details and Region tip.",
  "resources": [
   {
-   "title": "Apply conditional formatting in tables and matrices",
-   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-conditional-table-formatting"
+   "title": "Set up drillthrough in Power BI reports",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-drillthrough"
   },
   {
-   "title": "Create key performance indicator (KPI) visualizations",
-   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-kpi"
+   "title": "Create tooltips based on report pages",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-tooltips"
   },
   {
-   "title": "Create and view decomposition tree visuals",
-   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-decomposition-tree"
-  },
-  {
-   "title": "Use report themes in Power BI Desktop",
-   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-report-themes"
+   "title": "Drill mode in a visual in Power BI",
+   "url": "https://learn.microsoft.com/power-bi/consumer/end-user-drill"
   }
  ]
 }

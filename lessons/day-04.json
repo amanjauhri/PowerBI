@@ -1,761 +1,969 @@
 {
  "day": 4,
- "title": "Power Query part 2: combine and shape",
- "subtitle": "Stack two years of sales, look up product costs, add calculated columns and turn a wide targets sheet into a proper list.",
- "phase": "Power Query",
+ "title": "Connect the tables with the mouse",
+ "subtitle": "Turn seven separate tables into one data model by dragging lines in Model view, then make Calendar the official calendar.",
+ "phase": "Foundations",
  "level": "Beginner",
  "minutes": 110,
- "goal": "By the end of today you can combine tables in Power Query (Append and Merge), add your own columns with formulas and if/else rules, unpivot a wide sheet and summarise with Group By.",
- "you_will_build": "One Sales table holding both 2024 and 2025 (23,073 rows) with Cost, Profit and DiscountBand columns, plus a clean Targets table of 144 rows, and your Day 1 card now reading 4.49M.",
- "builds_on": "Day 3 (Power Query Editor, Applied Steps, changing types, renaming queries) and Day 1-2 (the sales_2025, products, stores and customers tables you loaded).",
- "files": [
-  {
-   "name": "sales_2024.csv",
-   "note": "Last year's sales, same 12 columns as sales_2025. You will stack it under 2025."
-  },
-  {
-   "name": "targets_2025.csv",
-   "note": "Monthly sales targets per store, in a wide layout that you will unpivot."
-  }
- ],
+ "goal": "By the end of today you can explain a star schema in plain words, create, edit and delete relationships in Model view and the Manage relationships dialog, mark Calendar as the date table, switch off Auto date/time, hide key columns and build a Year > Quarter > Month hierarchy, all with the mouse.",
+ "you_will_build": "A star-shaped model with nine relationship lines (Sales, Returns and Targets in the middle; Products, Stores, Customers and Calendar around them), proved on a Model test page where one Year or Region choice splits sales, refunds and targets correctly.",
+ "builds_on": "Day 2 (you loaded all seven tables, renamed them and peeked at the lines in Model view) and Day 3 (you sorted Calendar[Month] by MonthNo and set Year to Don't summarize). Today you finish the job Day 2 started.",
+ "files": [],
  "plan": [
   {
-   "minutes": 10,
-   "label": "Warm up: what we combine today and why"
+   "minutes": 15,
+   "label": "Why connect tables: the star schema in plain words"
   },
   {
    "minutes": 20,
-   "label": "Append: stack 2024 under 2025 and rename to Sales"
+   "label": "Tour Model view and clean up what Power BI guessed"
+  },
+  {
+   "minutes": 25,
+   "label": "Drag to create the missing relationships"
   },
   {
    "minutes": 15,
-   "label": "Merge: look up UnitCost from Products"
-  },
-  {
-   "minutes": 20,
-   "label": "Custom and conditional columns: Cost, Profit, DiscountBand"
+   "label": "Make Calendar the official calendar"
   },
   {
    "minutes": 15,
-   "label": "Unpivot the wide targets sheet"
+   "label": "Hide keys and build a date hierarchy"
   },
   {
    "minutes": 15,
-   "label": "Group By, Close & Apply, and check the numbers"
+   "label": "Test the model on a new page"
   },
   {
-   "minutes": 15,
+   "minutes": 5,
    "label": "Do-it-yourself exercise and quiz"
   }
  ],
  "terms": [
   {
-   "term": "Append",
-   "meaning": "Stacking one table under another so you get more rows. Like putting last year's register under this year's register, page after page."
+   "term": "Data model",
+   "meaning": "All your tables plus the lines (relationships) between them. It is the engine under every visual: if the model is right, every chart adds up correctly."
   },
   {
-   "term": "Merge",
-   "meaning": "Bringing columns from another table into this one by matching a shared column. Like looking up each bill line's product in a price list and writing the cost next to it."
+   "term": "Fact table",
+   "meaning": "A long table of things that happened, with numbers to add up: sales lines, returns, monthly targets. Many rows."
   },
   {
-   "term": "Key (matching column)",
-   "meaning": "The column two tables share and that you match on, such as ProductID. Values must be spelt exactly the same in both tables."
+   "term": "Dimension table",
+   "meaning": "A short lookup table that describes things: products, stores, customers, dates. You group and filter by its columns."
   },
   {
-   "term": "Join kind",
-   "meaning": "The rule for which rows survive a Merge. Left Outer, the default, keeps every row of the first table and fills in matches from the second."
+   "term": "Star schema",
+   "meaning": "Fact tables in the middle, dimension tables around them, each dimension joined to the facts by one line. Drawn out it looks like a star. Microsoft recommends this shape for Power BI."
   },
   {
-   "term": "Expand",
-   "meaning": "After a Merge, Power Query adds a column full of little tables. Expanding opens it up and lets you pick which columns to bring in."
+   "term": "Grain",
+   "meaning": "What one row of a fact table stands for. Sales: one order line. Returns: one return. Targets: one store in one month."
   },
   {
-   "term": "Custom column",
-   "meaning": "A new column you calculate with a formula that runs on every row, like an Excel formula filled down."
+   "term": "Primary key and foreign key",
+   "meaning": "The primary key is the unique ID in a dimension, like Products[ProductID] (each value once). The foreign key is the same ID inside a fact table, like Sales[ProductID], where it repeats."
   },
   {
-   "term": "Conditional column",
-   "meaning": "A new column filled by if / else-if / else rules that you set up in a dialog, no formula typing needed."
+   "term": "Cardinality",
+   "meaning": "How many rows on each side of a line can match. Many to one (*:1) means many sales lines point to one product. It is the normal kind."
   },
   {
-   "term": "Wide data vs long data",
-   "meaning": "Wide data spreads one kind of value across many columns (one column per month). Long data stacks them in rows with a label column (Month) and a value column (Target). Power BI prefers long."
+   "term": "Cross-filter direction",
+   "meaning": "Which way a filter travels along a line. Single means from the dimension (the 1 end) to the fact (the * end). Keep Single unless you have a strong reason."
   },
   {
-   "term": "Unpivot",
-   "meaning": "Turning wide columns into long rows. Twelve month columns become two columns: Month and Target."
+   "term": "Active and inactive relationship",
+   "meaning": "Between two tables only one path can be active (a solid line). Extra paths become inactive (a dotted line) and visuals ignore them."
   },
   {
-   "term": "Group By",
-   "meaning": "Collapsing many rows into one row per group with a total or count, like a subtotal in Excel."
+   "term": "Manage relationships",
+   "meaning": "A dialog that lists every relationship in the file, with buttons to create, edit and delete them. Your control panel for the model."
   },
   {
-   "term": "Reference (query)",
-   "meaning": "A new query that starts from the finished result of another query. If the original changes, the reference follows."
+   "term": "Date table",
+   "meaning": "A dimension with one row per day and no gaps, plus friendly columns like Year, Quarter and Month. Your Calendar table is one."
   },
   {
-   "term": "Enable load",
-   "meaning": "A switch on each query. When it is off, the query still runs inside Power Query but does not become a table in your report. Useful for helper queries."
+   "term": "Mark as date table",
+   "meaning": "A setting that tells Power BI: this table is the official calendar of the model. Time calculations on Day 9 rely on it."
+  },
+  {
+   "term": "Auto date/time",
+   "meaning": "An option that quietly builds a hidden mini calendar for every date column. Handy on Day 1, clutter once you have your own Calendar, so we switch it off."
+  },
+  {
+   "term": "Hierarchy",
+   "meaning": "A stack of columns from big to small, like Year > Quarter > Month, kept together as one field so visuals can drill from one level to the next."
   }
  ],
  "sections": [
   {
-   "title": "Warm up: what we combine today and why",
-   "minutes": 10,
-   "in_one_line": "Real reports rarely come from one file, so today you learn the six shaping moves that join files together.",
+   "title": "Why connect tables: the star schema in plain words",
+   "minutes": 15,
+   "in_one_line": "Sort your seven tables into facts and dimensions and see why the lines between them decide whether your numbers are right.",
    "blocks": [
     {
      "type": "p",
-     "text": "Until now each CSV became its own table. Real data is split: one file per year, costs in a product list, targets in a planning sheet. Today you join these pieces in **Power Query**, the cleaning kitchen you met on Day 3."
+     "text": "Right now you have seven tables that mostly do not talk to each other. A chart of sales by Category only works if a filter on Products (Category = Coffee) can reach the SalesAmount numbers in Sales. That bridge is a **relationship**, and today you build all of them with the mouse."
+    },
+    {
+     "type": "p",
+     "text": "Think of a cafe's bill book. Each bill line is an event (a **fact**). The menu card, the list of branches and the loyalty customer list **describe** things (**dimensions**). Nobody copies the whole menu onto each bill line; you write the product code and look it up."
     },
     {
      "type": "table",
      "head": [
-      "Move",
-      "Everyday picture",
-      "What happens to the table",
-      "Today's example"
+      "Table",
+      "Type",
+      "Grain (one row is...)",
+      "Rows"
      ],
      "rows": [
       [
-       "Append",
-       "Stack two registers",
-       "More rows, same columns",
-       "sales_2024 under sales_2025"
+       "Sales",
+       "Fact",
+       "one order line",
+       "23,073"
       ],
       [
-       "Merge",
-       "Look up a price list",
-       "More columns, matched on a key",
-       "UnitCost from Products into Sales"
+       "Returns",
+       "Fact",
+       "one return (2025 only)",
+       "260"
       ],
       [
-       "Custom column",
-       "Excel formula filled down",
-       "One new calculated column",
-       "Cost and Profit"
+       "Targets",
+       "Fact",
+       "one store in one month of 2025",
+       "144"
       ],
       [
-       "Conditional column",
-       "If / else label",
-       "One new label column",
-       "DiscountBand"
+       "Products",
+       "Dimension",
+       "one product",
+       "20"
       ],
       [
-       "Unpivot",
-       "Grid turned into a list",
-       "Wide becomes long",
-       "Targets: 12 month columns into rows"
+       "Stores",
+       "Dimension",
+       "one cafe",
+       "12"
       ],
       [
-       "Group By",
-       "Subtotal",
-       "Fewer rows, totals per group",
-       "Sales per Channel (demo)"
+       "Customers",
+       "Dimension",
+       "one loyalty customer",
+       "1,500"
+      ],
+      [
+       "Calendar",
+       "Dimension",
+       "one calendar day, 1 Jan 2024 to 31 Dec 2025",
+       "731"
       ]
      ]
     },
     {
-     "type": "steps",
+     "type": "list",
      "items": [
-      "Open **KettleCo.pbix** from your **Documents\\PowerBI-15-days** folder.",
-      "On the top ribbon, **Home** tab, **Queries** group, click **Transform data** (the top half of the button, not the small arrow). The Power Query Editor opens in a new window.",
-      "Look at the **Queries** pane on the left. You should see sales_2025, the three tables from Day 2 and Returns from Day 3 (plus any small Enter data table from Day 2)."
+      "Each dimension has a column whose values are all different: **ProductID**, **StoreID**, **CustomerID**, **Date**. That is its primary key.",
+      "Each fact table repeats those IDs many times (foreign keys). Sales has ProductID P006 on hundreds of lines.",
+      "Lines run from a dimension (the **1** end) to a fact (the ***** end). Filters flow the same way: click Coffee in Products and only Coffee lines in Sales are added up.",
+      "Dimensions never connect to each other, and facts never connect to each other. Sales and Returns meet only through the dimensions they share (Stores, Products, Calendar)."
      ]
     },
     {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Rename lower-case tables now",
-     "text": "If your Day 2 tables are still called products, stores and customers (Power Query names a query after its file), rename them: right-click each in the **Queries** pane > **Rename** > type **Products**, **Stores**, **Customers**. The rest of the course uses these capitalised names. Renames carry through to your report, so nothing breaks."
-    },
-    {
-     "type": "check",
-     "text": "What you should see: the Queries pane lists sales_2025, Products, Stores, Customers and Returns. Clicking each one shows its data in the middle."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why shape here and not later?",
-     "text": "Power Query does this work once, at every refresh, before the data reaches your report. That keeps the model simple and fast. Rule of thumb: fix and combine data in Power Query, calculate business numbers in DAX (from Day 8)."
-    }
-   ]
-  },
-  {
-   "title": "Append: stack 2024 under 2025 and rename to Sales",
-   "minutes": 20,
-   "in_one_line": "Add last year's rows under this year's inside the existing sales_2025 query, then rename it Sales so every old visual keeps working.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "**Append** puts the rows of one table under another. Power Query matches columns **by name**, not by position, and both sales files share the same 12 column names. First, bring sales_2024.csv into Power Query from inside the editor, so it does not get loaded as a separate table."
-    },
-    {
-     "type": "ui",
-     "path": [
-      "Power Query Editor",
-      "Home",
-      "New Source",
-      "Text/CSV"
+     "type": "table",
+     "head": [
+      "Dimension",
+      "Connects to"
      ],
-     "note": "New Source is in the New Query group near the left of the Power Query Home tab. If you only see a list, pick Text/CSV from it."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In the Power Query **Home** tab, click the small arrow under **New Source** and choose **Text/CSV**.",
-      "Browse to your data folder, select **sales_2024.csv**, click **Open**.",
-      "A preview dialog appears. Check that **Delimiter** says Comma and the columns look right. Click **OK**.",
-      "A new query **sales_2024** appears in the **Queries** pane and is selected.",
-      "Look at the small type icons on the column headers: **OrderDate** should show a calendar icon, **SalesAmount** should show **1.2**. If OrderDate shows **ABC**, click that icon and pick **Date**."
+     "rows": [
+      [
+       "Products (ProductID)",
+       "Sales, Returns"
+      ],
+      [
+       "Stores (StoreID)",
+       "Sales, Returns, Targets"
+      ],
+      [
+       "Customers (CustomerID)",
+       "Sales"
+      ],
+      [
+       "Calendar (Date)",
+       "Sales (OrderDate), Returns (ReturnDate), Targets (Month)"
+      ]
      ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: the status bar at the bottom says 12 COLUMNS, 999+ ROWS. The 999+ is normal: Power Query only previews the first 1,000 rows. You will see the exact count after Close & Apply."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Now the important part: we append **into** the existing query. In the **Queries** pane, click **sales_2025** to select it.",
-      "On the **Home** tab, in the **Combine** group (towards the right), click the small arrow next to **Append Queries** and choose **Append Queries**. Do NOT choose **Append Queries as New**.",
-      "In the **Append** dialog keep **Two tables** selected. In **Table to append** pick **sales_2024**. Click **OK**.",
-      "Look at **Applied Steps** on the right: a new step **Appended Query** is at the bottom.",
-      "Right-click **sales_2025** in the **Queries** pane > **Rename** > type **Sales** > press Enter. (You can also change **Name** under **Properties** at the top of the Query Settings pane.)",
-      "Right-click **sales_2024** in the **Queries** pane and click **Enable load** to untick it. If a warning about losing data appears, click **Continue**. The name turns italic."
-     ]
-    },
-    {
-     "type": "code",
-     "lang": "m",
-     "code": "= Table.Combine({#\"Changed Type\", sales_2024})"
-    },
-    {
-     "type": "p",
-     "text": "That is what the formula bar shows for the Appended Query step (turn it on with **View** > **Formula Bar** if hidden). The first name inside the braces is your previous step, so it may differ. Table.Combine simply means stack these tables."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why append into sales_2025 and rename, instead of Append as New?",
-     "text": "Your Day 1 and Day 2 visuals, the rupee format on SalesAmount and the relationships from Day 2 are all attached to the table created by the sales_2025 query. Appending in place keeps that same table and just gives it more rows. Renaming a query renames the table, and Power BI updates every visual that uses it automatically. **Append Queries as New** would create a brand-new third table; your old visuals would still point at the 2025-only table and you would redo formats and relationships."
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Do not delete sales_2024",
-     "text": "Sales now depends on sales_2024. Turning off Enable load only hides it from the report. If you delete the query, the Appended Query step breaks with an error."
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "Append is **UNION ALL**: it stacks rows and does not remove duplicates. Columns are matched by name; a column that exists in only one table is filled with null for the other table's rows."
+     "text": "A relationship is like a foreign key constraint plus a JOIN that is declared once. When a visual groups Sales by Products[Category], Power BI effectively runs `SELECT p.Category, SUM(s.SalesAmount) FROM Sales s LEFT JOIN Products p ON s.ProductID = p.ProductID GROUP BY p.Category`. You never write it; the line in Model view is the JOIN."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why not one giant flat table?",
+     "text": "A flat table would repeat Kettle & Co Bandra thousands of times and still could not hold Targets, which are monthly per store, next to sales lines, which are per order. A star keeps each fact at its own grain and lets all three share the same filters."
     },
     {
      "type": "check",
-     "text": "What you should see: the Queries pane shows **Sales** (normal text) and **sales_2024** (italic). Sales has Appended Query as its last applied step and still 12 columns."
+     "text": "Before moving on, say it in one sentence: Sales, Returns and Targets are facts; Products, Stores, Customers and Calendar are dimensions; filters flow from dimensions to facts. The model will have nine lines."
     }
    ]
   },
   {
-   "title": "Merge: look up UnitCost from Products",
-   "minutes": 15,
-   "in_one_line": "Bring each product's UnitCost into Sales by matching ProductID, so you can calculate cost per line.",
+   "title": "Tour Model view and clean up what Power BI guessed",
+   "minutes": 20,
+   "in_one_line": "Open Model view, arrange the boxes into a star, and use Manage relationships to keep the good guesses and delete the bad ones.",
    "blocks": [
     {
-     "type": "p",
-     "text": "Sales knows which product was sold (ProductID) but not what it cost Kettle & Co to make. Products has a **UnitCost** column. A **Merge** looks up each Sales row's ProductID in Products and copies the matching UnitCost across."
-    },
-    {
-     "type": "p",
-     "text": "The shared column is the **key**. The **join kind** decides which rows survive. We use **Left Outer**: keep every Sales row, and bring in the match from Products."
+     "type": "steps",
+     "items": [
+      "Open **KettleCo.pbix** from Documents\\PowerBI-15-days.",
+      "On the thin icon bar at the far left, click **Model view**: the icon that looks like three small connected boxes, usually third from the top. Hover over the icons if you are unsure; a label pops up.",
+      "If boxes are off screen, use the zoom slider at the bottom right, or the **Fit to screen** button next to it.",
+      "Drag each table box by its title bar into a star: **Sales** in the centre, **Products**, **Stores**, **Customers** and **Calendar** around it, **Returns** and **Targets** below Stores. Moving boxes changes nothing in the data; it only helps you see.",
+      "If a box is too small to show all its columns, drag its bottom edge down."
+     ]
     },
     {
      "type": "screen",
-     "label": "Merge dialog",
+     "label": "Model view",
      "areas": [
       {
-       "name": "Top table",
-       "where": "upper half",
-       "what": "The query you started from (Sales). Click its key column header to select it."
+       "name": "Canvas",
+       "where": "centre",
+       "what": "Each table is a box (Power BI calls it a card) that lists its columns. Lines between boxes are relationships."
       },
       {
-       "name": "Second table dropdown",
-       "where": "middle",
-       "what": "Pick the table to look things up in (Products)."
+       "name": "Relationship line",
+       "where": "between two boxes",
+       "what": "A **1** at the dimension end, a ***** at the fact end, and a small arrow in the middle showing which way filters flow. Solid = active, dotted = inactive."
       },
       {
-       "name": "Bottom table",
-       "where": "lower half",
-       "what": "Preview of the second table. Click its key column header too."
+       "name": "Properties pane",
+       "where": "right, next to the Data pane",
+       "what": "Shows the settings of whatever you click: a table, a column, a hierarchy or a line. Collapse or open it with its arrow."
       },
       {
-       "name": "Join Kind",
-       "where": "bottom left",
-       "what": "Left Outer, Right Outer, Full Outer, Inner, Left Anti, Right Anti. Keep Left Outer."
+       "name": "Data pane",
+       "where": "far right",
+       "what": "The same list of tables as in Report view. Right-click a column here or in a box for Hide, Rename, Create hierarchy."
       },
       {
-       "name": "Fuzzy matching",
-       "where": "under Join Kind",
-       "what": "Approximate matching for messy text. Leave it off."
+       "name": "Layout tabs",
+       "where": "bottom, above the status bar",
+       "what": "**All tables** shows everything. The **+** adds extra layouts for big models; you do not need them."
       },
       {
-       "name": "Match message",
-       "where": "bottom",
-       "what": "Says how many rows found a match. You want all of them."
+       "name": "Ribbon, Home tab",
+       "where": "top",
+       "what": "**Manage relationships** is in the Relationships group. The Modeling tab has it too."
+      },
+      {
+       "name": "Zoom and Fit to screen",
+       "where": "bottom right",
+       "what": "Zoom in and out of the diagram, or fit all boxes on screen."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Your version may look slightly different",
+     "text": "Newer builds show two tabs at the top of the Data pane in Model view, **Data** and **Model**. Stay on **Data** today. Some builds open a relationship's settings in the Properties pane instead of a pop-up dialog; the settings have the same names."
+    },
+    {
+     "type": "p",
+     "text": "On Day 2 Power BI drew some lines for you automatically (autodetect). It matches columns that have the same name and type, so it probably drew six lines and none to Calendar. Let us check each one."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Home",
+      "Manage relationships"
+     ],
+     "note": "In Model view: Home tab, Relationships group. Also on the Modeling tab."
+    },
+    {
+     "type": "screen",
+     "label": "Manage relationships dialog",
+     "areas": [
+      {
+       "name": "List of relationships",
+       "where": "centre",
+       "what": "One row per line: **From** table (column) and **To** table (column), with an **Active** tick box."
+      },
+      {
+       "name": "New relationship (or New...)",
+       "where": "button above or below the list",
+       "what": "Opens an empty relationship dialog to build one by picking tables and columns."
+      },
+      {
+       "name": "Edit (or Properties)",
+       "where": "button",
+       "what": "Opens the selected relationship's settings: columns, cardinality, cross-filter direction, active."
+      },
+      {
+       "name": "Delete",
+       "where": "button",
+       "what": "Removes the selected relationship. The tables and data stay."
+      },
+      {
+       "name": "Autodetect",
+       "where": "button",
+       "what": "Asks Power BI to guess again. Do not use it today; you are in charge now."
+      },
+      {
+       "name": "Close",
+       "where": "bottom right",
+       "what": "Closes the dialog. Changes are saved as you make them."
       }
      ]
     },
     {
      "type": "steps",
      "items": [
-      "Click **Sales** in the **Queries** pane.",
-      "**Home** tab, **Combine** group: click the arrow next to **Merge Queries** and choose **Merge Queries** (not as New).",
-      "In the top preview, click the **ProductID** column header. It turns green.",
-      "In the dropdown under it, choose **Products**. Its preview appears below. Click its **ProductID** header.",
-      "Check **Join Kind** says **Left Outer (all from first, matching from second)**.",
-      "Read the message at the bottom: it should say every row matched, for example The selection matches 23073 of 23073 rows from the first table. Some versions count only preview rows; what matters is all of them match. Click **OK**.",
-      "A new column called **Products** appears at the far right, with the word Table in every cell. Click the two-arrow **expand** icon in its header.",
-      "In the list, untick **(Select All Columns)**, then tick only **UnitCost**.",
-      "Untick **Use original column name as prefix** at the bottom. Click **OK**."
+      "Click **Home** > **Manage relationships**.",
+      "Compare each row with the target table below. Ignore the order of From and To; what matters is which two columns are joined.",
+      "If you see a relationship that is NOT in the target table (for example one joining City or State columns, or one directly between Sales and Returns), click it once and click **Delete**. Confirm with **Yes** or **Delete** if asked.",
+      "If you see a relationship that IS in the table, leave it for now. You check its settings in the next section.",
+      "Click **Close**."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "#",
+      "Fact column (many, *)",
+      "Dimension column (one, 1)",
+      "Autodetect usually made it?"
+     ],
+     "rows": [
+      [
+       "1",
+       "Sales[ProductID]",
+       "Products[ProductID]",
+       "Yes"
+      ],
+      [
+       "2",
+       "Sales[StoreID]",
+       "Stores[StoreID]",
+       "Yes"
+      ],
+      [
+       "3",
+       "Sales[CustomerID]",
+       "Customers[CustomerID]",
+       "Yes"
+      ],
+      [
+       "4",
+       "Returns[ProductID]",
+       "Products[ProductID]",
+       "Yes"
+      ],
+      [
+       "5",
+       "Returns[StoreID]",
+       "Stores[StoreID]",
+       "Yes"
+      ],
+      [
+       "6",
+       "Targets[StoreID]",
+       "Stores[StoreID]",
+       "Yes"
+      ],
+      [
+       "7",
+       "Sales[OrderDate]",
+       "Calendar[Date]",
+       "No, names differ"
+      ],
+      [
+       "8",
+       "Returns[ReturnDate]",
+       "Calendar[Date]",
+       "No, names differ"
+      ],
+      [
+       "9",
+       "Targets[Month]",
+       "Calendar[Date]",
+       "No, names differ"
+      ]
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: a new **UnitCost** column at the far right with a 123 icon. Every row with ProductID P006 (Filter Coffee) shows 20, every P001 (Masala Chai) row shows 14. Applied Steps now ends with Merged Queries and Expanded Products."
-    },
-    {
-     "type": "callout",
-     "tone": "warn",
-     "title": "Column called Products.UnitCost?",
-     "text": "You left the prefix box ticked. Just double-click the header and rename it to **UnitCost**, exactly that spelling, because the next step uses it."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why only UnitCost?",
-     "text": "Product name and Category stay in the Products table. On Day 5 a relationship lets Sales use them without copying. We copy UnitCost only because we need it inside a row-by-row formula (cost = quantity x unit cost)."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "This is `SELECT s.*, p.UnitCost FROM Sales s LEFT JOIN Products p ON s.ProductID = p.ProductID`. Inner join = Inner; Left Anti = rows in Sales with no match (handy for finding bad keys)."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Row order may change",
-     "text": "After a Merge the rows can appear in a different order. That is fine. Row order does not matter in Power BI; visuals sort the data themselves."
+     "text": "What you should see after Close: only lines that are in the table above. Most likely six lines and none touching Calendar. If you have fewer than six, that is fine; you will create the missing ones next."
     }
    ]
   },
   {
-   "title": "Custom and conditional columns: Cost, Profit, DiscountBand",
-   "minutes": 20,
-   "in_one_line": "Add three new columns: two with simple formulas and one with if / else rules.",
+   "title": "Drag to create the missing relationships",
+   "minutes": 25,
+   "in_one_line": "Drag a column from one box onto its partner in another box, then confirm Many to one and Single in the relationship dialog.",
    "blocks": [
     {
      "type": "p",
-     "text": "A **custom column** is a formula that runs once on every row. Column names go in square brackets. Power Query's formula language is called **M**, and it is case-sensitive: [Quantity] works, [quantity] does not."
+     "text": "First, see what a missing relationship looks like, so you will recognise it for the rest of your life."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **Report view** (top icon on the left bar). Click the **+** next to the page tabs at the bottom to add a page. Double-click its tab and type **Model test**, then press Enter.",
+      "In the **Visualizations** pane click the **Table** icon (a small grid).",
+      "In the **Data** pane expand **Calendar** and tick **Year**. Then expand **Sales** and tick **SalesAmount**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: two rows, 2024 and 2025, and BOTH show 4,492,942.50 (with a ₹ sign if you formatted SalesAmount as currency on Day 3). That repeated number is the classic sign of a missing relationship: Calendar cannot filter Sales yet, so every row shows the grand total."
+    },
+    {
+     "type": "p",
+     "text": "Now create the line. Go back to **Model view**."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the **Calendar** box, press and hold the mouse on **Date**.",
+      "Drag it onto **OrderDate** in the **Sales** box and let go when OrderDate is highlighted.",
+      "Depending on your version, either a line appears straight away, or a **New relationship** dialog opens. If the dialog opens, check the settings against the dialog map below and click **Save** (or **OK**).",
+      "Double-click the new line (or right-click it > **Properties**) to open **Edit relationship** and confirm: Sales (OrderDate) on one side, Calendar (Date) on the other, **Cardinality** = **Many to one (*:1)**, **Cross filter direction** = **Single**, **Make this relationship active** ticked.",
+      "Click **Save** (or **OK**)."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Edit relationship / New relationship dialog",
+     "areas": [
+      {
+       "name": "First table and column",
+       "where": "top half",
+       "what": "A dropdown to pick the table, a preview of its first rows below it; the selected column is highlighted. Click a column header in the preview to change it."
+      },
+      {
+       "name": "Second table and column",
+       "where": "middle",
+       "what": "The same for the other table."
+      },
+      {
+       "name": "Cardinality",
+       "where": "lower left",
+       "what": "Many to one (*:1), One to one (1:1), One to many (1:*), Many to many (*:*). Power BI guesses from the data; for us it should be Many to one, or One to many if the tables are listed the other way round. Both mean the same line."
+      },
+      {
+       "name": "Cross filter direction",
+       "where": "lower right",
+       "what": "**Single** or **Both**. Choose Single."
+      },
+      {
+       "name": "Make this relationship active",
+       "where": "tick box, bottom",
+       "what": "Ticked = solid line used by visuals. Unticked = dotted, ignored."
+      },
+      {
+       "name": "Assume referential integrity",
+       "where": "tick box, bottom",
+       "what": "Only for DirectQuery sources; greyed out for our imported CSV files. Ignore."
+      },
+      {
+       "name": "Save / OK and Cancel",
+       "where": "bottom right",
+       "what": "Save keeps your settings."
+      }
+     ]
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Repeat the drag for the other two date lines: **Calendar[Date]** onto **Returns[ReturnDate]**, then **Calendar[Date]** onto **Targets[Month]**. Confirm Many to one, Single, Active each time.",
+      "Create any of lines 1 to 6 from the target table that were missing in your file the same way, for example **Products[ProductID]** onto **Sales[ProductID]**.",
+      "Now check the six lines Power BI made for you: double-click each one, confirm **Many to one (*:1)** (or One to many), **Single**, **Active**, and click **Save** or **Cancel**.",
+      "Alternative way for any line: **Home** > **Manage relationships** > **New relationship**, pick the fact table and its column at the top, the dimension and its column below, set the options, click **Save**."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Targets[Month] goes to Calendar[Date], not Calendar[Month]",
+     "text": "The names tempt you, but Calendar[Month] is text (Jan, Feb...). Targets[Month] holds dates: the first day of each month of 2025 (1 Jan 2025, 1 Feb 2025...). Those dates exist in Calendar[Date], so the line works and targets still split by Year, Quarter and Month."
+    },
+    {
+     "type": "check",
+     "text": "What you should see in Model view: nine solid lines. Calendar has three (to Sales, Returns, Targets), Stores has three (to Sales, Returns, Targets), Products has two (to Sales, Returns), Customers has one (to Sales). Every line has **1** at the dimension and ***** at the fact. Open **Manage relationships**: nine rows, all with Active ticked."
+    },
+    {
+     "type": "check",
+     "text": "What you should see back on the **Model test** page: the table now shows 2024 = 2,022,784.40 and 2025 = 2,470,158.10, total 4,492,942.50. The filter from Calendar now reaches Sales."
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Power BI says Many to many, or the line is dotted",
+     "text": "Many to many means neither column is unique: you probably joined two fact tables (for example Sales[StoreID] to Returns[StoreID]). Delete that line and drag onto the dimension instead. A dotted line means a second path already exists between the same tables; open Manage relationships and delete the extra one."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Walk-in customers are fine",
+     "text": "Sales[CustomerID] is blank for walk-in customers without a loyalty ID (4,617 lines across both years). They simply have no match in Customers, so customer visuals show them under **(Blank)**. You will see this in the exercise."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why Single, not Both?",
+     "text": "Both lets filters flow backwards from facts into dimensions. It can create confusing paths (Returns filtering Sales through Stores) and slows the model. Microsoft's guidance is Single by default; this course never needs Both."
+    }
+   ]
+  },
+  {
+   "title": "Make Calendar the official calendar",
+   "minutes": 15,
+   "in_one_line": "Mark Calendar as the date table and switch off Auto date/time so every date in the report comes from one place.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Calendar is now connected, but Power BI does not yet know it is THE calendar. Two settings fix that. Both are one dialog each."
     },
     {
      "type": "ui",
      "path": [
-      "Power Query Editor",
-      "Add Column",
-      "General",
-      "Custom Column"
+      "Table tools",
+      "Mark as date table"
      ],
-     "note": "Add Column is the fourth ribbon tab. Custom Column is in the General group on the left."
+     "note": "The Table tools tab appears on the ribbon only when a table is selected in the Data pane or Table view."
     },
     {
      "type": "steps",
      "items": [
-      "With **Sales** selected, click the **Add Column** tab, then **Custom Column**.",
-      "In **New column name** type **Cost**.",
-      "Click in the **Custom column formula** box after the = sign. In the **Available columns** list on the right, double-click **Quantity**. It appears as [Quantity].",
-      "Type a space, then * and a space, then double-click **UnitCost**.",
-      "Check the message at the bottom says **No syntax errors have been detected**. If your dialog has a **Data type** dropdown, pick **Decimal number**. Click **OK**.",
-      "If the new Cost column header shows the **ABC123** icon, click that icon and choose **Decimal Number**.",
-      "Repeat for profit: **Add Column** > **Custom Column**, name **Profit**, formula [SalesAmount] - [Cost]. Click **OK**, then set its type to **Decimal Number** the same way."
+      "Click **Table view** on the left bar (the grid icon, second from the top).",
+      "In the **Data** pane on the right, click the table name **Calendar** (the name itself, not a column inside it).",
+      "On the ribbon, click the **Table tools** tab, then **Mark as date table**. In some older versions it is a dropdown: choose **Mark as date table** again.",
+      "In the dialog, switch on **Mark as a date table** if there is a switch, then open the **Choose a date column** dropdown and pick **Date**.",
+      "Wait a second for the green tick or **Validated successfully** message, then click **Save** (or **OK**)."
      ]
     },
     {
-     "type": "code",
-     "lang": "m",
-     "code": "// what you type in each dialog\nCost   = [Quantity] * [UnitCost]\nProfit = [SalesAmount] - [Cost]\n\n// the step Power Query writes for you (you never type this)\n= Table.AddColumn(#\"Expanded Products\", \"Cost\", each [Quantity] * [UnitCost])"
+     "type": "screen",
+     "label": "Mark as a date table dialog",
+     "areas": [
+      {
+       "name": "Mark as a date table switch",
+       "where": "top",
+       "what": "Turns the setting on or off. Older versions skip this and go straight to the column choice."
+      },
+      {
+       "name": "Choose a date column",
+       "where": "middle",
+       "what": "Dropdown listing the table's date columns. Pick **Date**."
+      },
+      {
+       "name": "Validation message",
+       "where": "under the dropdown",
+       "what": "Power BI checks the column has one row per day, no blanks and no gaps. Calendar.csv passes: 731 days in a row."
+      },
+      {
+       "name": "Save / OK",
+       "where": "bottom right",
+       "what": "Applies the setting."
+      }
+     ]
     },
     {
      "type": "check",
-     "text": "What you should see: on every row Cost = Quantity x UnitCost and Profit = SalesAmount - Cost. Example: a Filter Coffee line with Quantity 1, UnitCost 20 and SalesAmount 85 shows Cost 20 and Profit 65. Both new headers show the 1.2 icon."
+     "text": "What you should see: no error. In the Data pane, the Calendar table may show a small calendar badge next to its name in newer builds. Right-click **Calendar** in the Data pane: the menu now shows **Mark as date table** with a tick (or a **Date table settings** option)."
     },
     {
      "type": "callout",
-     "tone": "why",
-     "title": "Why set the type every time?",
-     "text": "ABC123 means any type. Power BI may then treat the column as text, and you cannot sum text. Always finish a new column by setting its type."
+     "tone": "tip",
+     "title": "Mark as date table is greyed out",
+     "text": "You selected a column, not the table. Click the word **Calendar** itself. Also right-click the table name in the Data pane: the same option is in that menu."
     },
     {
      "type": "p",
-     "text": "Next, a **conditional column**: a label decided by rules. We want to group lines by discount: 0 means No discount, 0.1 means 10% off, anything else (0.2) means 20% off."
+     "text": "Next, switch off **Auto date/time**. With it on, Power BI quietly builds a hidden mini calendar for every date column (OrderDate, ReturnDate, OpenDate, JoinDate, Month...). That is where the little Date Hierarchy under OrderDate came from on Day 1. Now that Calendar does the job, those hidden tables are clutter."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "File",
+      "Options and settings",
+      "Options",
+      "CURRENT FILE",
+      "Data Load",
+      "Auto date/time"
+     ],
+     "note": "In the Options window the left list has GLOBAL at the top and CURRENT FILE below it."
     },
     {
      "type": "steps",
      "items": [
-      "**Add Column** tab > **Conditional Column** (next to Custom Column).",
-      "**New column name**: **DiscountBand**.",
-      "First row (**If**): **Column name** = DiscountPct, **Operator** = equals, **Value** = 0, **Output** = No discount.",
-      "Click **Add Clause**. In the new **Else If** row: DiscountPct, equals, 0.1, Output = 10% off.",
-      "In the **Else** box at the bottom type **20% off**. Click **OK**.",
-      "Set the type of DiscountBand to **Text** (click its header icon > **Text**).",
-      "Turn on **View** > **Column distribution** to see a small bar chart under each header."
+      "Click **File** (top left) > **Options and settings** > **Options**.",
+      "In the left list, scroll to **CURRENT FILE** and click **Data Load**.",
+      "Under **Time intelligence**, untick **Auto date/time**.",
+      "Click **OK**.",
+      "Optional: in the same window under **GLOBAL** > **Data Load**, untick **Auto date/time for new files**, so your Day 15 capstone file starts clean."
      ]
     },
     {
-     "type": "code",
-     "lang": "m",
-     "code": "if [DiscountPct] = 0 then \"No discount\"\nelse if [DiscountPct] = 0.1 then \"10% off\"\nelse \"20% off\""
-    },
-    {
      "type": "check",
-     "text": "What you should see: DiscountBand shows No discount on most rows, with a few 10% off and 20% off. The column distribution under its header says 3 distinct values."
+     "text": "What you should see: in the Data pane, expand Sales. **OrderDate** no longer has a small arrow with a Date Hierarchy (Year, Quarter, Month, Day) under it."
     },
     {
      "type": "callout",
      "tone": "warn",
-     "title": "Every row says 20% off?",
-     "text": "DiscountPct is probably text (ABC icon). Click the gear next to the Added Conditional Column step to check your rules, and make sure DiscountPct's header shows 1.2. If not, click the Changed Type step, set DiscountPct to Decimal Number, then click back on the last step."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Custom column = a computed expression in SELECT. Conditional column = `CASE WHEN DiscountPct = 0 THEN 'No discount' WHEN DiscountPct = 0.1 THEN '10% off' ELSE '20% off' END`."
+     "title": "A Day 1 visual broke",
+     "text": "On Day 1 you added Year from OrderDate's automatic hierarchy to a table. That hierarchy is gone, so the visual now shows plain dates or a warning. Fix it: click the visual, remove the old Year field from its well (click the X next to it), and tick **Calendar** > **Year** instead. From now on every date grouping comes from Calendar."
     }
    ]
   },
   {
-   "title": "Unpivot the wide targets sheet",
+   "title": "Hide keys and build a date hierarchy",
    "minutes": 15,
-   "in_one_line": "Turn twelve month columns into a tidy three-column list so Power BI can filter targets by month.",
+   "in_one_line": "Hide ID and date columns on the fact tables so nobody builds visuals from them, and stack Year > Quarter > Month into one hierarchy.",
    "blocks": [
     {
      "type": "p",
-     "text": "The targets file was made by a planner in Excel: one row per store, one column per month. That is **wide data**. Easy for a person to read, hard for Power BI, because there is no single Month column to filter or chart."
-    },
-    {
-     "type": "table",
-     "head": [
-      "StoreID",
-      "2025-01-01",
-      "2025-02-01",
-      "... 10 more month columns"
-     ],
-     "rows": [
-      [
-       "KC01",
-       "30000",
-       "28000",
-       "..."
-      ],
-      [
-       "KC02",
-       "16000",
-       "19000",
-       "..."
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "text": "After **unpivot** the same data is **long**: one row per store per month."
-    },
-    {
-     "type": "table",
-     "head": [
-      "StoreID",
-      "Month",
-      "Target"
-     ],
-     "rows": [
-      [
-       "KC01",
-       "2025-01-01",
-       "30000"
-      ],
-      [
-       "KC01",
-       "2025-02-01",
-       "28000"
-      ],
-      [
-       "...",
-       "...",
-       "..."
-      ]
-     ]
+     "text": "When you build visuals, always group by dimension columns (Stores[Region], Calendar[Month]), never by the ID columns inside a fact table. Hiding those IDs removes the temptation. Hidden columns still work in relationships; they just disappear from the Data pane in Report view."
     },
     {
      "type": "steps",
      "items": [
-      "**Home** > **New Source** > **Text/CSV** > pick **targets_2025.csv** from your data folder > **Open** > **OK**.",
-      "Check the new query **targets_2025**: 13 columns (StoreID plus 12 month columns) and 12 rows.",
-      "Click the **StoreID** column header to select only that column.",
-      "Go to the **Transform** tab, **Any Column** group, click the arrow next to **Unpivot Columns** and choose **Unpivot Other Columns**. (Or right-click the StoreID header > **Unpivot Other Columns**.)",
-      "You now have three columns: StoreID, **Attribute** and **Value**. Double-click the **Attribute** header and rename it **Month**.",
-      "Click the type icon on the Month header and choose **Date**. If asked Replace current or Add new step, click **Replace current**.",
-      "Rename **Value** to **Target** and set its type to **Whole Number** (123).",
-      "Rename the query: right-click **targets_2025** > **Rename** > **Targets**. Leave Enable load ticked."
+      "Go to **Model view**.",
+      "In the **Sales** box, right-click **ProductID** > **Hide in report view**. The column turns grey and gets a crossed-out eye icon.",
+      "Hide **StoreID**, **CustomerID** and **OrderDate** in the Sales box the same way.",
+      "In the **Returns** box, hide **StoreID**, **ProductID** and **ReturnDate**.",
+      "In the **Targets** box, hide **StoreID** and **Month**.",
+      "Leave the dimension tables alone: Products[ProductID], Stores[StoreID], Customers[CustomerID] and Calendar[Date] stay visible."
      ]
-    },
-    {
-     "type": "code",
-     "lang": "m",
-     "code": "= Table.UnpivotOtherColumns(#\"Changed Type\", {\"StoreID\"}, \"Attribute\", \"Value\")"
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Targets has 3 columns and the status bar says 144 ROWS (12 stores x 12 months). The first row is KC01, 1 January 2025 (shown in your Windows date format), 30000."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why Unpivot OTHER Columns?",
-     "text": "You told Power Query which column to keep (StoreID) and to unpivot everything else. If next year's file has 13 or 24 month columns, the same step still works. Unpivot Only Selected Columns would hard-code today's 12 column names and miss new ones."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Month shows errors after changing to Date?",
-     "text": "Rare, but if your Windows region uses an unusual date order: delete that step (X in Applied Steps), then right-click the Month header > **Change Type** > **Using Locale...** > Data type **Date**, Locale **English (United States)** > OK. The text 2025-01-01 is year-month-day, which this reads correctly."
+     "title": "Hide several at once",
+     "text": "Click one column in a box, **Ctrl+click** the others in the same box, then right-click any of them > **Hide in report view**. Or select a column and switch on **Is hidden** in the Properties pane. To unhide, right-click again > **Unhide in report view**."
     },
     {
      "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "This is the UNPIVOT operator, or a UNION ALL of twelve SELECTs, one per month column."
+     "tone": "why",
+     "title": "Why hide OrderDate too?",
+     "text": "From now on dates always come from Calendar: Calendar[Year], Calendar[Month], Calendar[Date]. If OrderDate stays visible, sooner or later someone drags it into a chart and gets a different, unsorted axis. Optional extra: Returns[City] and Returns[State] repeat what Stores already holds; you may hide them too and use Stores[City] instead."
+    },
+    {
+     "type": "check",
+     "text": "What you should see: nine greyed-out columns with a crossed-out eye across Sales, Returns and Targets. Switch to **Report view**: in the Data pane, Sales no longer lists ProductID, StoreID, CustomerID or OrderDate."
+    },
+    {
+     "type": "p",
+     "text": "Now the hierarchy. A **hierarchy** keeps Year, Quarter and Month together as one field, so on Day 11 a chart can drill from years down to months with one click."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Data pane",
+      "Calendar",
+      "Year",
+      "right-click",
+      "Create hierarchy"
+     ],
+     "note": "Works in Report view, Table view or Model view."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the **Data** pane expand **Calendar**.",
+      "Right-click **Year** > **Create hierarchy**. A new field called **Year Hierarchy** appears in Calendar (icon of stacked lines), with Year inside it.",
+      "Right-click **Quarter** > **Add to hierarchy** > **Year Hierarchy**.",
+      "Right-click **Month** > **Add to hierarchy** > **Year Hierarchy**.",
+      "Expand **Year Hierarchy** with its little arrow to see the levels."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Calendar > **Year Hierarchy** with three levels in this order: **Year**, **Quarter**, **Month**. Year, Quarter and Month also still appear on their own below it; that is normal."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Wrong order or a wrong level?",
+     "text": "Right-click a level inside the hierarchy > **Remove from hierarchy**, then add it again; new levels go to the bottom. In Model view, clicking the hierarchy shows its levels in the Properties pane, where newer builds also let you reorder them. Keep the default name **Year Hierarchy**; later lessons use it."
     }
    ]
   },
   {
-   "title": "Group By, Close & Apply, and check the numbers",
+   "title": "Test the model on a new page",
    "minutes": 15,
-   "in_one_line": "Try Group By on a throwaway copy, load everything, and understand why the Day 1 card jumped to 4.49M.",
+   "in_one_line": "Prove with two quick visuals that Calendar, Products and Stores now filter all three fact tables.",
    "blocks": [
     {
      "type": "p",
-     "text": "**Group By** squashes many rows into one row per group with a total. We try it on a **Reference** of Sales, a new query that starts from Sales' finished result, so Sales itself keeps every detailed row."
+     "text": "A model is only finished when you have proved it. Use the **Model test** page you made earlier."
     },
     {
      "type": "steps",
      "items": [
-      "Right-click **Sales** in the **Queries** pane > **Reference**. A query called **Sales (2)** appears. Rename it **Channel Summary**.",
-      "With Channel Summary selected: **Home** tab > **Group By** (in the Transform group; it is also on the **Transform** tab).",
-      "Keep **Basic**. **Group by**: Channel. **New column name**: TotalSales. **Operation**: Sum. **Column**: SalesAmount. Click **OK**.",
-      "Now try Advanced: in **Applied Steps** click the gear next to **Grouped Rows**. Choose **Advanced**.",
-      "Click **Add grouping** and pick **PaymentMode**. Click **Add aggregation**: name **Lines**, operation **Count Rows**. Click **OK**.",
-      "Right-click **Channel Summary** > untick **Enable load**. It turns italic."
+      "Go to **Report view** and the **Model test** page. Click the table visual you made and press **Delete**.",
+      "Click empty canvas. In the Visualizations pane click the **Matrix** icon (a grid with a bold first row, next to Table).",
+      "In the Data pane, drag **Calendar** > **Year** into the **Rows** well.",
+      "Drag **Products** > **Category** into the **Columns** well.",
+      "Drag **Sales** > **SalesAmount** into the **Values** well. It shows as **Sum of SalesAmount**.",
+      "Drag the matrix's right edge to make it wide enough to read."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see with Basic: 3 rows. Dine-in 2178630.6, Takeaway 1401982.8, Delivery 912329.1 (together 4,492,942.50, both years). With Advanced: 9 rows, for example Dine-in + UPI = 1331909.7 with 6787 lines."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why not load the summary?",
-     "text": "A pre-summed table cannot be sliced by month or store later, because the detail is gone. In Power BI you normally keep detailed rows and let visuals and DAX measures do the summing. Group By is still handy for helper tables and for checking numbers, as you just did."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Basic Group By = `SELECT Channel, SUM(SalesAmount) AS TotalSales FROM Sales GROUP BY Channel`. Reference is like a view built on top of another view."
+     "text": "What you should see: rows 2024 and 2025, five category columns and a Total. Total column: 2024 = 2,022,784.40, 2025 = 2,470,158.10, grand total 4,492,942.50. Coffee: 2024 = 833,061.00, 2025 = 1,066,283.00. If both rows show the same numbers, the Calendar to Sales line is missing or inactive."
     },
     {
      "type": "steps",
      "items": [
-      "Click **Home** > **Close & Apply** (far left of the ribbon). A loading window lists each table as it loads. Wait until it closes.",
-      "Back in Power BI, open the **Data** pane on the right. You should see **Sales** (no more sales_2025), **Targets**, Products, Stores, Customers and Returns. No sales_2024 and no Channel Summary.",
-      "Click **Table view** on the left icon bar (grid icon). In the Data pane click **Sales**. Look at the status bar at the bottom left.",
-      "Click **Report view** (top icon on the left) and go to your **Overview** page from Day 1."
+      "Now swap in the hierarchy. Click the X next to **Year** in the Rows well to remove it.",
+      "Drag **Calendar** > **Year Hierarchy** (the whole hierarchy) into **Rows**.",
+      "Hover over the matrix. In the small header that appears at its top right, click the icon with two downward arrows that fork (**Expand all down one level in the hierarchy**). Click it once more to reach months."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: Table view status bar says Table: Sales (23,073 rows). Sales has the new columns UnitCost, Cost, Profit and DiscountBand. The Day 1 card now shows 4.49M instead of 2.47M, and the Dine-in bar is about 2.18M."
+     "text": "What you should see: 2024 and 2025, each opening into Q1 to Q4 and then Jan, Feb, Mar... in calendar order (thanks to Day 3's Sort by column). Totals per quarter: 2024 Q1 500,338.40, Q2 382,962.80, Q3 534,289.20, Q4 605,194.00; 2025 Q1 604,234.00 ... Q4 705,411.30. Do not worry about the other drill buttons; Day 11 covers them."
+    },
+    {
+     "type": "p",
+     "text": "Second test: does one dimension filter all three facts?"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click empty canvas and add a **Table** visual.",
+      "Drag in **Stores** > **Region**, then **Sales** > **SalesAmount**, **Returns** > **Refund** and **Targets** > **Target**.",
+      "Click empty canvas and add a **Slicer** (hover over the visual icons until the label says Slicer). Drag **Stores** > **Region** into its **Field** well.",
+      "In the slicer, tick **West**. Then tick **West** again to clear it."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Region",
+      "Sum of SalesAmount (both years)",
+      "Sum of Refund",
+      "Sum of Target"
+     ],
+     "rows": [
+      [
+       "East",
+       "541,355.90",
+       "4,022.60",
+       "338,000"
+      ],
+      [
+       "North",
+       "1,159,811.40",
+       "9,131.50",
+       "604,000"
+      ],
+      [
+       "South",
+       "1,476,158.80",
+       "9,544.50",
+       "788,000"
+      ],
+      [
+       "West",
+       "1,315,616.40",
+       "9,804.00",
+       "683,000"
+      ],
+      [
+       "Total",
+       "4,492,942.50",
+       "32,502.60",
+       "2,413,000"
+      ]
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: the table matches the numbers above (your formats may add ₹ or decimals). With **West** ticked in the slicer, the matrix and the table both shrink to West: sales 1,315,616.40, refunds 9,804.00, target 683,000. One click on a Stores column now filters Sales, Returns and Targets together. That is the star schema working."
     },
     {
      "type": "callout",
      "tone": "why",
-     "title": "Why did the card jump from 2.47M to 4.49M?",
-     "text": "The card is Sum of SalesAmount over every row in its table. That table is now Sales, holding 2024 and 2025: 2,022,784.40 + 2,470,158.10 = 4,492,942.50, shown as 4.49M (about 45 lakh). Nothing is wrong; there is just no year filter yet. Day 5 builds a Date table and Day 7 adds a Year slicer, so you can show 2025 alone (2.47M) again."
-    },
-    {
-     "type": "check",
-     "text": "Also on your Day 1 exercise page: Count of OrderID now shows 23,073 (all lines) and Count (Distinct) of OrderID shows 15,291 (8,231 orders in 2025 + 7,060 in 2024)."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Save now",
-     "text": "Press **Ctrl+S**. Power Query changes are saved inside KettleCo.pbix together with the report."
+     "title": "Connect the dots",
+     "text": "Tomorrow (Day 5) every chart you build slices Sales by Calendar, Stores or Products through these lines. On Day 7 slicers use Calendar[Year], on Day 8 and 9 quick measures rely on the marked Calendar, and on Day 11 the Year Hierarchy powers drill down. Press **Ctrl+S** to save."
     }
    ]
   }
  ],
  "exercise": {
-  "title": "Practise combining on your own",
-  "brief": "Use today's moves with less help. Do the Power Query work on Reference queries with load turned off, so your main tables stay exactly as built today.",
+  "title": "Prove each relationship on your own",
+  "brief": "On the Model test page, build one small visual per relationship below. If a number looks wrong, the line behind it is the suspect: open Model view and double-click it.",
   "tasks": [
-   "In **Table view**, select Sales[Cost] and use **Column tools** > **Format** to show it as rupee currency with 2 decimals. Do the same for Sales[Profit].",
-   "Add a new report page called Day 4 practice. Add a card with Sum of Profit.",
-   "On that page add a clustered bar chart of Sum of SalesAmount by Sales[DiscountBand].",
-   "In Power Query, create a Reference of **Targets**, rename it Target per Store, and Group By StoreID with Sum of Target. Turn off Enable load.",
-   "In Power Query, create a Reference of **Returns**, Merge it with **Products** on ProductID (Left Outer), expand only **Category**, then Group By Category with Count Rows. Turn off Enable load, then Close & Apply and save."
+   "Make a table visual with Stores[StoreName] and Targets[Target]. This uses Targets to Stores.",
+   "Make a table visual with Products[Category] and Returns[ReturnID], then use the dropdown arrow next to ReturnID in the well to choose **Count**. This uses Returns to Products.",
+   "Make a table visual with Calendar[Year], Returns[Refund] and Targets[Target]. This uses Returns and Targets to Calendar.",
+   "Make a matrix with Customers[LoyaltyTier] in Rows, Calendar[Year] in Columns and Sales[SalesAmount] in Values. This uses Sales to Customers.",
+   "Open Manage relationships and count the rows. Note which tables Calendar connects to.",
+   "Explain to yourself in one sentence why ticking a Region in a slicer filters Sales, but a Sales row can never filter Stores."
   ],
   "expected": [
-   "Cost and Profit show the rupee symbol in Table view.",
-   "The Profit card shows 3.24M (3,240,620.50 for both years).",
-   "The bars read about 3.84M for No discount, 0.51M for 10% off and 0.15M for 20% off.",
-   "Target per Store has 12 rows; KC01 is 308000 and KC04 is 309000. All 12 add up to 2,413,000.",
-   "Returns by category: Tea 97, Coffee 73, Snacks 72, Desserts 16, Merchandise 2 (260 in total)."
+   "Twelve stores with different targets, total 2,413,000. Kettle & Co Bandra shows 308,000 and Kettle & Co Indiranagar 309,000.",
+   "Tea 97, Coffee 73, Snacks 72, Desserts 16, Merchandise 2; total 260.",
+   "Only one row, 2025: Refund 32,502.60 and Target 2,413,000. There is no 2024 row because returns and targets exist only for 2025.",
+   "2025 column: Bronze 1,082,573.10, Silver 593,632.10, (Blank) 497,089.20 (walk-ins), Gold 296,863.70. 2024 column: Bronze 909,962.40, Silver 479,849.10, (Blank) 414,070.60, Gold 218,902.30.",
+   "Nine relationships, all Active. Calendar connects to Sales (OrderDate), Returns (ReturnDate) and Targets (Month).",
+   "Cross filter direction is Single, so filters flow only from the 1 end (Stores) to the * end (Sales)."
   ]
  },
  "quiz": [
   {
-   "q": "You want 2024 rows added under 2025 rows. Which Power Query action do you use?",
+   "q": "Which of these is a dimension table in the Kettle & Co model?",
    "options": [
-    "Merge Queries",
-    "Append Queries",
-    "Group By",
-    "Unpivot Columns"
-   ],
-   "answer": 1,
-   "why": "Append stacks rows of tables that share column names. Merge adds columns by matching a key."
-  },
-  {
-   "q": "Why did we append into sales_2025 and rename it Sales, instead of using Append Queries as New?",
-   "options": [
-    "Append as New is slower",
-    "It keeps the same table, so existing visuals, formats and relationships keep working",
-    "Append as New cannot handle CSV files",
-    "Renaming is required by Power BI"
-   ],
-   "answer": 1,
-   "why": "The table built by the sales_2025 query carries your visuals and settings. Appending in place and renaming keeps that table; Power BI follows the rename."
-  },
-  {
-   "q": "In a Left Outer merge of Sales with Products, which rows are kept?",
-   "options": [
-    "Only rows that match in both tables",
-    "All rows from Products",
-    "All rows from Sales, with matching Products data where found",
-    "All rows from both tables"
+    "Sales",
+    "Returns",
+    "Stores",
+    "Targets"
    ],
    "answer": 2,
-   "why": "Left Outer keeps everything from the first (left) table and brings in matches from the second."
+   "why": "Stores describes cafes, one row each. Sales, Returns and Targets record events or values, so they are facts."
   },
   {
-   "q": "A custom column formula [quantity] * [UnitCost] gives an error. The most likely reason?",
+   "q": "The relationship Sales[ProductID] to Products[ProductID] should normally be:",
    "options": [
-    "M is case-sensitive: the column is Quantity",
-    "You cannot multiply in Power Query",
-    "UnitCost must be text",
-    "Custom columns need the Advanced Editor"
-   ],
-   "answer": 0,
-   "why": "M treats Quantity and quantity as different names. Insert columns by double-clicking them in the Available columns list to avoid typos."
-  },
-  {
-   "q": "The targets file has one column per month. What should you do so Power BI can filter targets by month?",
-   "options": [
-    "Transpose the table",
-    "Unpivot Other Columns after selecting StoreID",
-    "Group By StoreID",
-    "Pivot the Month column"
+    "One to one, Both",
+    "Many to one, Single",
+    "Many to many, Both",
+    "Many to many, Single"
    ],
    "answer": 1,
-   "why": "Unpivot turns the month columns into rows with a Month column and a Target column."
+   "why": "Many sales lines share one product, and filters should flow from Products into Sales only."
   },
   {
-   "q": "After Close & Apply, the Day 1 card shows 4.49M instead of 2.47M. Why?",
+   "q": "A table of Calendar[Year] and Sum of SalesAmount shows 4,492,942.50 on both rows. Most likely cause?",
    "options": [
-    "The merge duplicated rows",
-    "Sales now holds both 2024 and 2025 rows and there is no year filter yet",
-    "The card switched to Count",
-    "Power BI changed the currency"
+    "Auto date/time is off",
+    "There is no active relationship between Calendar and Sales",
+    "Year is sorted wrongly",
+    "The matrix needs a hierarchy"
    ],
    "answer": 1,
-   "why": "2,022,784.40 (2024) + 2,470,158.10 (2025) = 4,492,942.50. A Year slicer on Day 7 lets you show one year."
+   "why": "Without a working line, the Year filter cannot reach Sales, so every row shows the grand total."
   },
   {
-   "q": "What does unticking Enable load on sales_2024 do?",
+   "q": "Which column should Targets[Month] connect to?",
    "options": [
-    "Deletes the query",
-    "Stops it refreshing",
-    "Keeps it working inside Power Query but does not create a separate table in the report",
-    "Merges it into Sales"
+    "Calendar[Month]",
+    "Calendar[MonthNo]",
+    "Calendar[Date]",
+    "Calendar[YearMonth]"
    ],
    "answer": 2,
-   "why": "Sales still uses it through the Append step; it just does not appear as its own table."
+   "why": "Targets[Month] holds real dates (the first of each month), and the Calendar's unique date column is Date."
+  },
+  {
+   "q": "Where do you mark Calendar as the date table?",
+   "options": [
+    "Home > Manage relationships",
+    "Select the Calendar table, then Table tools > Mark as date table",
+    "File > Options > Data Load",
+    "Column tools > Data type"
+   ],
+   "answer": 1,
+   "why": "Mark as date table is a table setting, on the Table tools tab or the table's right-click menu."
+  },
+  {
+   "q": "What does switching off Auto date/time do?",
+   "options": [
+    "Deletes the Calendar table",
+    "Stops Power BI building hidden date tables for every date column",
+    "Breaks all relationships",
+    "Removes all date columns"
+   ],
+   "answer": 1,
+   "why": "With your own marked Calendar, the hidden auto tables are unnecessary clutter."
+  },
+  {
+   "q": "Why hide Sales[StoreID] with Hide in report view?",
+   "options": [
+    "The relationship stops working otherwise",
+    "So report builders use Stores columns instead of the fact table's key",
+    "Hiding deletes the column and saves space",
+    "It makes the line solid"
+   ],
+   "answer": 1,
+   "why": "The hidden key still powers the relationship; hiding just steers everyone to the dimension's readable columns."
+  },
+  {
+   "q": "How do you add Quarter to an existing Year Hierarchy?",
+   "options": [
+    "Drag Quarter into the Rows well",
+    "Right-click Quarter > Add to hierarchy > Year Hierarchy",
+    "Column tools > Sort by column",
+    "Double-click the hierarchy"
+   ],
+   "answer": 1,
+   "why": "Add to hierarchy on the column's right-click menu adds it as the next level down."
   }
  ],
  "if_stuck": [
   {
-   "problem": "I cannot find New Source in the Power Query Editor.",
-   "fix": "Make sure you are in the Power Query window (title says Power Query Editor), Home tab, New Query group. If your window is narrow, the button may be shrunk into an icon; widen the window or look for New Source in the overflow."
+   "problem": "I can't find Model view.",
+   "fix": "Look at the thin vertical icon bar on the far left. Hover over each icon; Model view looks like three small connected boxes, usually third from the top."
   },
   {
-   "problem": "I clicked Append Queries as New by mistake and got a query called Append1.",
-   "fix": "Right-click Append1 > Delete. Then select sales_2025 (or Sales) and use Append Queries (not as New)."
+   "problem": "When I let go of the drag, nothing happens.",
+   "fix": "Make sure you drop exactly on the column name in the other box (it highlights). If the box is collapsed, drag its bottom edge down to show all columns, or use Home > Manage relationships > New relationship instead."
   },
   {
-   "problem": "After Close & Apply my Day 1 visuals show an error or a grey box.",
-   "fix": "Usually a query was deleted or a column renamed. Open Transform data, check Sales exists with the original 12 column names, fix any renamed column, then Close & Apply. If you used Append as New, rebuild the visual from the Sales table."
+   "problem": "The new line is dotted.",
+   "fix": "Another active path already joins those tables. Open Home > Manage relationships, find a duplicate or wrong line (for example one between two fact tables) and Delete it, then edit your line and tick Make this relationship active."
   },
   {
-   "problem": "The merged UnitCost column is empty (null) on many rows.",
-   "fix": "The keys do not match exactly. Check both ProductID columns are Text and have no extra spaces (Transform > Format > Trim on both). In the Merge dialog the match message should say all rows match."
+   "problem": "Mark as date table gives a validation error.",
+   "fix": "Check you picked the Date column, and that Calendar[Date] has data type Date (Table view > click the column > Column tools > Data type). Calendar.csv has 731 unique days with no gaps, so it passes once the type is right."
   },
   {
-   "problem": "My Data pane still shows a table called sales_2024 or Channel Summary.",
-   "fix": "Open Transform data, right-click that query, untick Enable load, then Close & Apply."
+   "problem": "I hid a column by mistake.",
+   "fix": "In Model view right-click the greyed column > Unhide in report view. In Report view's Data pane you can also open the pane's More options (...) > View hidden to see hidden fields."
   },
   {
-   "problem": "The Targets Month column shows dates as 01-01-2025 not 2025-01-01.",
-   "fix": "That is just your Windows date format. The value is the same date. Formatting is cosmetic."
+   "problem": "Year Hierarchy levels are in the wrong order.",
+   "fix": "Right-click the misplaced level inside the hierarchy > Remove from hierarchy, then right-click the column > Add to hierarchy again; it goes to the bottom."
   }
  ],
  "recap": [
-  "Append a second file into an existing query and rename the query without breaking visuals.",
-  "Merge two queries on a key with a Left Outer join and expand only the columns you need.",
-  "Add custom columns with M formulas and set their data types.",
-  "Build an if / else label with a conditional column.",
-  "Unpivot a wide sheet into a long table.",
-  "Use Group By on a Reference query and turn off Enable load for helper queries.",
-  "Explain why totals change when more rows are loaded."
+  "Explain facts, dimensions, grain and the star schema in plain words.",
+  "Delete, edit and create relationships by dragging in Model view or with Manage relationships.",
+  "Check a line's cardinality (Many to one), cross-filter direction (Single) and active setting.",
+  "Mark Calendar as the date table and switch off Auto date/time.",
+  "Hide key and date columns on fact tables and build a Year > Quarter > Month hierarchy.",
+  "Prove a model works with a quick matrix and a slicer."
  ],
- "next": "Tomorrow (Day 5) you connect all these tables properly in Model view, build a Date table with DAX and make 2024 and 2025 easy to separate, which fixes today's mixed-year totals.",
+ "next": "Tomorrow (Day 5) you put this model to work: pick the right chart for each business question and build a full Overview page of cards, a line chart by month, a region column chart, a donut, a matrix, a product table and a treemap.",
  "resources": [
   {
-   "title": "Append queries (Power Query docs)",
-   "url": "https://learn.microsoft.com/power-query/append-queries"
+   "title": "Understand star schema and its importance for Power BI",
+   "url": "https://learn.microsoft.com/power-bi/guidance/star-schema"
   },
   {
-   "title": "Merge queries overview",
-   "url": "https://learn.microsoft.com/power-query/merge-queries-overview"
+   "title": "Create and manage relationships in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-create-and-manage-relationships"
   },
   {
-   "title": "Unpivot columns",
-   "url": "https://learn.microsoft.com/power-query/unpivot-column"
+   "title": "Set and use date tables in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-date-tables"
   },
   {
-   "title": "Grouping or summarising rows",
-   "url": "https://learn.microsoft.com/power-query/group-by"
+   "title": "Auto date/time guidance in Power BI Desktop",
+   "url": "https://learn.microsoft.com/power-bi/guidance/auto-date-time"
   }
  ]
 }

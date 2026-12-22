@@ -1,13 +1,13 @@
 {
  "day": 13,
- "title": "Design, mobile and performance",
- "subtitle": "Turn a working report into a clear, accessible, phone-friendly and fast one.",
- "phase": "Polish and navigation",
+ "title": "Design, mobile layout and speed",
+ "subtitle": "Turn a working report into a clear, accessible, phone-friendly and fast one, all with the mouse.",
+ "phase": "Polish and share",
  "level": "Advanced",
  "minutes": 115,
- "goal": "By the end of today you can lay out a page so the eye finds the answer in seconds, make it usable with a keyboard and screen reader, build a phone layout, and find and fix slow visuals and a bloated model.",
- "you_will_build": "A redesigned Overview page with KPI cards on top, trends in the middle and detail at the bottom, a dynamic title, alt text, a sensible tab order, a phone layout, and a slimmer model.",
- "builds_on": "Day 6 (the Overview page and formatting), Day 7 (slicers), Days 8 to 10 (your measures, including YoY %), Day 11 (themes and conditional formatting) and Day 5 (star schema and filter direction).",
+ "goal": "By the end of today you can lay out a page so the eye finds the answer in seconds, make it usable with a keyboard and a screen reader, build a phone layout, time every visual with Performance analyzer, and keep the model lean.",
+ "you_will_build": "A redesigned Overview page with headline cards on top, trends in the middle and detail at the bottom, insight titles, alt text, a sensible tab order, a phone layout, and a slimmer model.",
+ "builds_on": "Day 5 (the Overview page), Day 6 (formatting, Format painter, Align), Day 7 (slicers), Days 8 and 9 (your quick measures such as Profit margin and Sales YoY%), Day 12 (Selection pane) and Day 4 (relationships, Auto date/time off).",
  "files": [],
  "plan": [
   {
@@ -28,11 +28,11 @@
   },
   {
    "minutes": 20,
-   "label": "Find slow visuals with Performance analyzer"
+   "label": "Time every visual with Performance analyzer"
   },
   {
    "minutes": 15,
-   "label": "Slim the model"
+   "label": "Keep the model lean"
   },
   {
    "minutes": 10,
@@ -49,63 +49,63 @@
    "meaning": "Making the most important thing on the page the most noticeable, using size, position (top-left is seen first) and colour. Like a newspaper: headline big, small print small."
   },
   {
-   "term": "Snap to grid",
-   "meaning": "A View tab setting that makes visuals jump to invisible grid lines when you move or resize them, so edges line up neatly."
+   "term": "Insight title",
+   "meaning": "A visual title that states what the reader should learn, such as \"South sells the most\", instead of the default \"Sum of SalesAmount by Region\"."
   },
   {
    "term": "Alt text",
-   "meaning": "A short written description of a visual that a screen reader reads aloud to someone who cannot see the screen. Set per visual in Format visual > General."
+   "meaning": "A short written description of a visual that a screen reader reads aloud to someone who cannot see the screen. You type it in Format visual > General."
   },
   {
    "term": "Tab order",
-   "meaning": "The order in which the Tab key moves from visual to visual for keyboard users. Set in the Selection pane."
+   "meaning": "The order in which the Tab key moves from visual to visual for people who use only a keyboard. You set it in the Selection pane."
   },
   {
    "term": "Colour contrast",
-   "meaning": "How different the text colour is from the background. Low contrast (light grey on white) is hard to read for many people. A common target is a contrast ratio of at least 4.5 to 1 for normal text."
-  },
-  {
-   "term": "Dynamic title",
-   "meaning": "A visual title that comes from a measure, so the words change with the slicers. Set with the small fx button next to the title text."
+   "meaning": "How different the text colour is from its background. Light grey on white is hard to read for many people. A common target is a contrast ratio of at least 4.5 to 1 for normal text."
   },
   {
    "term": "Mobile layout",
-   "meaning": "A separate, portrait arrangement of a page for phones. You choose which visuals appear and where. The normal desktop page is not changed."
+   "meaning": "A separate, tall arrangement of a page for phones. You pick which visuals appear and where. The normal desktop page does not change."
   },
   {
    "term": "Performance analyzer",
-   "meaning": "A pane that records how many milliseconds each visual takes to load, split into the DAX query, drawing the visual, and other waiting."
+   "meaning": "A pane that works like a stopwatch: it records how many milliseconds each visual takes to load, split into calculating, drawing and waiting."
   },
   {
    "term": "Visual display",
-   "meaning": "In Performance analyzer, the time the visual takes to draw itself on screen after the data arrives. Busy visuals with thousands of points take longer."
+   "meaning": "In Performance analyzer, the time a visual takes to draw itself after its numbers arrive. Visuals with thousands of points take longer."
   },
   {
-   "term": "VertiPaq",
-   "meaning": "The in-memory engine inside Power BI that stores imported data column by column and compresses it. Columns with few distinct values compress very well."
+   "term": "Optimization presets",
+   "meaning": "A button on the Optimize tab that switches several speed settings at once, for example adding an Apply button to slicers so visuals do not reload after every click."
   },
   {
    "term": "Column cardinality",
-   "meaning": "How many distinct values a column has. Channel has 3 (tiny), OrderID has thousands (large). High-cardinality columns take the most memory. Not the same as relationship cardinality from Day 5."
+   "meaning": "How many different values a column has. Channel has 3 (tiny), OrderID has 15,291 (large). Columns with many different values take the most memory. Not the same as relationship cardinality from Day 4."
   },
   {
-   "term": "Model slimming",
-   "meaning": "Removing columns, rows and tables the report does not need so the file is smaller and faster. Hiding a column does not slim the model; removing it does."
+   "term": "Lean model",
+   "meaning": "A model that holds only the tables and columns the report needs. Smaller files open, refresh and respond faster."
+  },
+  {
+   "term": "Delete from model",
+   "meaning": "The right-click command that removes a column or table from the file completely. Unlike Hide, it frees memory, and it breaks any visual that used the column."
   }
  ],
  "sections": [
   {
    "title": "Design rules in plain words",
    "minutes": 15,
-   "in_one_line": "A good report page answers one question fast; a few simple rules get you most of the way.",
+   "in_one_line": "A good page answers one question fast, and a few simple rules get you most of the way.",
    "blocks": [
     {
      "type": "p",
-     "text": "Until now you added visuals wherever there was space. That is normal while learning. Today you rearrange the page the way a professional would, so a busy manager understands it in a few seconds."
+     "text": "Until now you added visuals wherever there was space. That is normal while learning. Today you rearrange the **Overview** page the way a professional would, so a busy manager understands it in a few seconds."
     },
     {
      "type": "p",
-     "text": "Think of a newspaper front page. The headline is big and at the top. The story is below. The small print is at the bottom. A report page works the same way."
+     "text": "Think of a newspaper front page. The headline is big and at the top. The story is below it. The small print is at the bottom. A report page works the same way."
     },
     {
      "type": "table",
@@ -119,25 +119,25 @@
       [
        "Answer",
        "Top strip",
-       "4 to 6 KPI cards: Total Sales, Total Profit, Profit Margin %, Orders, Avg Order Value",
+       "4 or 5 cards: Sum of SalesAmount, Profit margin, Count (Distinct) of OrderID, Sales vs target, Sales YoY%",
        "3 seconds"
       ],
       [
        "Trend",
        "Middle band",
-       "Line chart of sales by month (Year as legend), column chart by Region",
+       "Line chart of sales by month (Year as legend) and the column chart by Region",
        "30 seconds"
       ],
       [
        "Detail",
        "Bottom band",
-       "Matrix Store x Year, table of top products",
+       "Matrix of StoreName by Year and the table of products",
        "300 seconds"
       ],
       [
        "Controls",
-       "Left column or thin top row",
-       "Slicers for Year and Region",
+       "Thin row under the cards, or a thin column on the left",
+       "Year and Region slicers from Day 7",
        "Any time"
       ]
      ]
@@ -145,10 +145,10 @@
     {
      "type": "list",
      "items": [
-      "**One page, one question.** The Overview page answers \"How is Kettle & Co doing?\". Store detail lives on the Store Details page from Day 12.",
+      "**One page, one question.** Overview answers \"How is Kettle & Co doing?\". Store detail already lives on the **Store Details** drill-through page from Day 11.",
       "**Fewer visuals.** Aim for about 6 to 10 visuals per page. Every extra visual costs reading time and loading time.",
       "**Top-left is read first.** Put the most important number there.",
-      "**Line up edges.** Same widths, same gaps. Misaligned boxes look careless even when the numbers are right.",
+      "**Line up edges.** Same widths, same gaps. Boxes that are slightly out of line look careless even when the numbers are right.",
       "**Colour means something.** Use one main colour and one highlight colour. Do not give every bar its own colour unless the colour carries meaning.",
       "**Titles that say the insight.** \"Sales grew 22% in 2025\" beats \"Sum of SalesAmount by Year\".",
       "**Remove clutter.** Turn off gridlines, legends and axis titles that repeat what the title already says."
@@ -158,52 +158,58 @@
      "type": "callout",
      "tone": "why",
      "title": "Why this matters for Day 14 and your job",
-     "text": "Tomorrow you share the report. People judge a report in the first few seconds. A tidy page also makes the mobile layout (later today) much easier, because the visuals are already in a sensible order."
+     "text": "Tomorrow you share the report. People judge a report in its first few seconds. A tidy page also makes today's phone layout much easier, because the visuals are already in a sensible order."
     },
     {
      "type": "callout",
      "tone": "tip",
      "title": "Sketch first",
-     "text": "Take a paper or a notepad and draw three boxes stacked: KPI strip, trend band, detail band. Two minutes of sketching saves twenty minutes of dragging visuals around."
+     "text": "Take paper or a notepad and draw three stacked boxes: card strip, trend band, detail band. Two minutes of sketching saves twenty minutes of dragging visuals around."
     },
     {
      "type": "check",
-     "text": "What you should have: a quick sketch of your Overview page with the three zones and a slicer area, and a list of which of your existing visuals goes in which zone."
+     "text": "What you should have: a quick sketch of the Overview page with the three zones and a slicer area, and a note of which of your existing visuals goes in which zone. The donut and the treemap from Day 5 probably have no zone; that is fine, you will move them."
     }
    ]
   },
   {
    "title": "Redesign the Overview page",
    "minutes": 25,
-   "in_one_line": "Set the canvas, switch on the grid, place visuals by zone, align them and give the page a dynamic title.",
+   "in_one_line": "Make a safety copy, switch on the grid, place visuals by zone, align them and give them insight titles.",
    "blocks": [
     {
      "type": "p",
-     "text": "Open **KettleCo.pbix** and go to the **Overview** page (page tabs along the bottom). Before moving anything, press **Ctrl+S** so you have a safe copy of the old layout. If you want to be extra safe, use **File > Save as** and save a copy called **KettleCo-before-day13.pbix**, then reopen **KettleCo.pbix**."
+     "text": "Open **KettleCo.pbix** and click the **Overview** page tab at the bottom. First make a safety copy, because today you also delete columns later on."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **File > Save as**. Save a copy called **KettleCo-before-day13.pbix** in Documents\\PowerBI-15-days.",
+      "Power BI now has the copy open. Click **File > Open report** (or **File > Recent**) and open **KettleCo.pbix** again. Check the file name in the title bar at the very top says **KettleCo**.",
+      "Click an empty white area of the canvas so no visual is selected.",
+      "In the **Visualizations** pane, click the **Format visual** icon (the paintbrush under the visual gallery). With nothing selected it shows page settings; some builds label it **Format page**.",
+      "Open **Canvas settings** and check **Type** is **16:9**. Leave it; it suits laptops and projectors.",
+      "Click the **View** tab on the ribbon and tick **Gridlines** and **Snap to grid**. Faint dotted lines appear on the canvas."
+     ]
     },
     {
      "type": "screen",
-     "label": "Format page (what you see when nothing is selected)",
+     "label": "Format pane with nothing selected (page settings)",
      "areas": [
       {
        "name": "Canvas",
        "where": "centre",
-       "what": "Click an empty white area of the page so no visual is selected."
-      },
-      {
-       "name": "Format visual icon",
-       "where": "Visualizations pane, the paintbrush icon under the visual gallery",
-       "what": "With nothing selected, it formats the PAGE instead of a visual."
+       "what": "Click an empty white area so no visual is selected; the Format pane then formats the page itself."
       },
       {
        "name": "Page information",
        "where": "top of the format list",
-       "what": "Page name; Allow use as tooltip (you used this on Day 12)."
+       "what": "Page name and the Allow use as tooltip switch you used on Day 11."
       },
       {
        "name": "Canvas settings",
        "where": "format list",
-       "what": "Type (16:9, 4:3, Letter, Custom), height and width, vertical alignment."
+       "what": "Type (16:9, 4:3, Letter, Custom), height, width and vertical alignment."
       },
       {
        "name": "Canvas background",
@@ -214,69 +220,72 @@
        "name": "Wallpaper",
        "where": "format list",
        "what": "Colour of the grey area around the page."
+      },
+      {
+       "name": "Search box",
+       "where": "top of the Format pane",
+       "what": "Type a word such as canvas to jump to a setting (Day 6)."
       }
      ]
     },
     {
+     "type": "p",
+     "text": "Now move the visuals into their zones. Drag a visual by its top edge or an empty part of it; drag a corner handle to resize."
+    },
+    {
      "type": "steps",
      "items": [
-      "Click an empty area of the canvas. In the **Visualizations** pane, click the **Format visual** (paintbrush) icon. It now says **Format page**.",
-      "Open **Canvas settings** and check **Type** is **16:9** (1280 x 720). Leave it there; it suits laptops and projectors.",
-      "Go to the **View** tab on the ribbon and tick **Gridlines** and **Snap to grid**. Faint dotted lines appear on the canvas.",
-      "Move the KPI cards to the top strip in one row: Total Sales first (top-left), then Total Profit, Profit Margin %, Orders, Avg Order Value. If you only have one or two cards, add the others now from your measures in the **_Measures** table (Day 8).",
-      "Select all the cards together: click the first, then **Ctrl+click** the others.",
-      "With the cards selected, open the **Format** tab on the ribbon (it appears when visuals are selected). In the **Arrange** group, click **Align > Align top**, then **Align > Distribute horizontally**.",
-      "Put the line chart (sales by month, Year legend) and the column chart by Region side by side in the middle band. Make them the same height.",
-      "Put the matrix (Store x Year) and the top products table side by side in the bottom band.",
-      "Move the Year and Region slicers into a thin column on the left or a thin row just under the cards. Keep them the same width.",
-      "The donut and treemap from Day 6 do not fit the three zones. Either move them to a separate page (select, **Ctrl+X**, go to a new page, **Ctrl+V**) or delete them. Fewer visuals is the point."
+      "Move your cards into one row along the top. Put the sales card (Sum of SalesAmount) at the top-left, then **Profit margin**, the orders card (Count (Distinct) of OrderID), **Sales vs target** and **Sales YoY%**. If one is missing, add a **Card** from the Visualizations gallery and drag the field or quick measure into its **Fields** well.",
+      "Select all the cards together: click the first card, then hold **Ctrl** and click each of the others.",
+      "With the cards selected, click the **Format** tab on the ribbon (it appears only while visuals are selected). In the **Arrange** group, click **Align > Align top**, then **Align > Distribute horizontally**.",
+      "Put the line chart (months, Year legend) and the Region column chart side by side in the middle band. Make them the same height.",
+      "Put the StoreName by Year matrix and the products table side by side in the bottom band.",
+      "Move the Year and Region slicers into a thin row just under the cards (or a thin column on the left). Keep them the same width.",
+      "The donut and the treemap do not fit the three zones. Click one, press **Ctrl+X**, add a page with the **+** next to the page tabs, name it **Extra visuals** (double-click the tab), and press **Ctrl+V**. Do the same with the other. Fewer visuals on Overview is the point."
      ]
     },
     {
      "type": "callout",
      "tone": "tip",
      "title": "Exact sizes without dragging",
-     "text": "Select a visual, open **Format visual > General > Properties**. Under **Size** and **Position** you can type exact width, height and position numbers. Give all five cards the same width and height (for example 200 x 110) so they look like one strip. Older builds show the same boxes under General."
+     "text": "Select a visual and open **Format visual > General > Properties**. Under **Size** and **Position** you can type exact width, height and position numbers. Give all the cards the same width and height (for example 200 by 110) so they look like one strip. In some builds these boxes sit directly under **General**."
     },
     {
      "type": "check",
-     "text": "What you should see: five cards in a straight row at the top, two charts in the middle with equal heights, two detail visuals at the bottom, and slicers in their own area. Nothing overlaps. With no slicer selected, Total Sales shows **4.49M** (both years); click 2025 in the Year slicer and it shows **2.47M**."
-    },
-    {
-     "type": "p",
-     "text": "Now the title that states the insight. You will write a text measure (Day 8 skills) that changes with the Year slicer, then use it as the line chart's title."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "In the **Data** pane, right-click the **_Measures** table and choose **New measure**.",
-      "Paste the code below into the formula bar and press **Enter**.",
-      "Select the line chart. Open **Format visual > General > Title**.",
-      "Next to the **Text** box, click the small **fx** button (conditional formatting).",
-      "In the dialog, set **Format style** to **Field value**, and under **What field should we base this on?** pick **_Measures > Overview Title**. Click **OK**.",
-      "Turn the title **Font size** up a little (for example 14) so it reads as a headline."
-     ]
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Overview Title =\nVAR SelYear = SELECTEDVALUE ( 'Date'[Year] )\nVAR Growth = [YoY %]\nRETURN\n    IF (\n        ISBLANK ( SelYear ),\n        \"Kettle & Co sales by month, 2024 and 2025\",\n        \"Sales in \" & SelYear & \": ₹\" & FORMAT ( [Total Sales], \"#,##0\" )\n            & IF ( NOT ISBLANK ( Growth ), \", \" & FORMAT ( Growth, \"+0.0%;-0.0%\" ) & \" on last year\" )\n    )"
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "How the measure thinks",
-     "text": "**SELECTEDVALUE** returns the year only when exactly one year is selected, otherwise blank. So with no year picked you get a neutral title, and with one year you get the sentence. 2024 has no growth part because there is no 2023 data, so **YoY %** is blank there."
-    },
-    {
-     "type": "check",
-     "text": "What you should see: with Year 2025 selected (and Region cleared), the line chart title reads **Sales in 2025: ₹2,470,158, +22.1% on last year**. With 2024 it reads **Sales in 2024: ₹2,022,784**. With nothing selected it reads **Kettle & Co sales by month, 2024 and 2025**."
+     "text": "What you should see: Five cards in a straight row at the top, two charts in the middle with equal heights, two detail visuals at the bottom, slicers in their own area, and nothing overlapping. With no year selected the sales card shows **4.49M** (both years). Click **2025** in the Year slicer: the sales card shows **2.47M**, Profit margin **72.65%**, orders **8,231**, Sales vs target **102.37%** and Sales YoY% **22.12%**."
     },
     {
      "type": "callout",
      "tone": "warn",
-     "title": "If the measure shows an error",
-     "text": "Your Day 10 measure may have a slightly different name, such as **YoY Growth %**. Look in the **_Measures** table and use your exact name inside the square brackets."
+     "title": "Sales vs target looks too high with no year picked",
+     "text": "Clear the Year slicer and Sales vs target jumps to about **186.20%**. Targets exist only for 2025, but with no year picked the sales side adds up both years. That is why the next step leaves the Year slicer on 2025 when you save."
+    },
+    {
+     "type": "p",
+     "text": "Now replace default titles with insight titles. You only type words in a box, no formula."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the line chart. Open **Format visual > General > Title** and make sure Title is **On**.",
+      "Click into the **Text** box, delete the default words and type **December is the peak month in both years**.",
+      "Set **Font size** to about **14** so it reads as a headline.",
+      "Select the Region column chart and give it the title **South sells the most; East the least**.",
+      "Select the products table and give it the title **Hazelnut Frappe is our top seller**.",
+      "Select the matrix and give it the title **Bandra is our biggest store**.",
+      "Use **Home > Format painter** (Day 6) to copy the title style from the line chart to the other charts: click the line chart, click **Format painter**, then click the next visual. Check the titles kept your words.",
+      "Leave the Year slicer on **2025** and press **Ctrl+S**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Read your titles against the visuals. The line chart peaks at **Dec** in both years (Dec 2025 **254,116.50**, Dec 2024 **219,386.50**). South is the tallest region column and East the shortest. Hazelnut Frappe is the top product row (**281,612** in 2025) and Bandra the top store (**336,571.10** in 2025)."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "A typed title does not change with slicers",
+     "text": "If someone picks 2024, your typed words stay the same. That is fine for a report about a fixed story. Titles that rewrite themselves with the slicers use a small measure and the **fx** button next to the title; that needs a formula, so it is a natural next step after this course."
     }
    ]
   },
@@ -287,7 +296,7 @@
    "blocks": [
     {
      "type": "p",
-     "text": "Accessibility means people who use a screen reader, only a keyboard, or have colour blindness can still use your report. Many companies require it. It also makes the report clearer for everyone."
+     "text": "Accessibility means people who use a screen reader, only a keyboard, or who are colour blind can still use your report. Many companies require it. It also makes the report clearer for everyone."
     },
     {
      "type": "screen",
@@ -296,12 +305,12 @@
       {
        "name": "Open it",
        "where": "View tab > Show panes group > Selection",
-       "what": "A pane opens next to the other right-hand panes."
+       "what": "The pane opens next to the other right-hand panes (you used it on Day 12)."
       },
       {
        "name": "Layer order tab",
        "where": "top of the pane",
-       "what": "Lists every object on the page. The eye icon hides or shows an object (you used this with bookmarks on Day 12)."
+       "what": "Lists every object on the page. The eye icon hides or shows an object."
       },
       {
        "name": "Tab order tab",
@@ -311,57 +320,62 @@
       {
        "name": "Move up / Move down arrows",
        "where": "top of the list",
-       "what": "Change the order of the selected item. You can also drag items."
+       "what": "Change the position of the selected item. You can also drag items."
+      },
+      {
+       "name": "Group names",
+       "where": "inside the list",
+       "what": "Groups from Day 12 show as one item with their members inside."
       }
      ]
     },
     {
      "type": "steps",
      "items": [
-      "Select the **Total Sales** card. Open **Format visual > General** and find **Alt text** (in older builds it sits under **General > Alt text**; newer builds may show it inside a section called **Alt text** or **Accessibility**).",
-      "Type: **Total sales for the selected period. Shows the sum of sales in rupees.**",
-      "Add alt text to the line chart: **Monthly sales trend, one line per year. Sales dip in spring and peak in December.**",
-      "Add alt text to the Region column chart: **Sales by region. South is highest, East is lowest.**",
-      "Open **View > Selection**, then click the **Tab order** tab.",
-      "Drag the items into reading order: slicers first, then cards left to right, then the middle charts, then the bottom visuals.",
-      "Click any visual on the canvas, then press **Tab** a few times and watch the focus move in your new order. Press **Esc** to leave a visual."
+      "Select the sales card. Open **Format visual > General** and find **Alt text**. Newer builds may show it inside a section called **Alt text** or **Accessibility**.",
+      "Type: **Total sales in rupees for the selected year and region.**",
+      "Select the line chart and type the alt text: **Monthly sales trend, one line per year. Sales dip in spring and peak in December.**",
+      "Select the Region column chart and type: **Sales by region. South is highest, East is lowest.**",
+      "Click **View > Selection**, then click the **Tab order** tab at the top of the pane.",
+      "Drag the items into reading order: slicers first, then the cards from left to right, then the two middle charts, then the two bottom visuals.",
+      "Click any visual on the canvas, then press **Tab** a few times and watch the focus box move in your new order. Press **Esc** to leave a visual."
      ]
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Alt text can be dynamic too",
-     "text": "Next to the **Alt text** box there is usually an **fx** button, just like titles. You could point it at a measure that writes \"Total sales 2.47M\". Optional for today."
+     "title": "A visual you never need to reach",
+     "text": "In the **Tab order** list, a decorative shape or text box can be hidden from the Tab key with the small icon next to it (in most builds a crossed-out keyboard or tab icon). Keyboard users then skip it."
     },
     {
      "type": "p",
-     "text": "Now contrast and colour. Check each item below on your page."
+     "text": "Now check contrast and colour. Look at each point below on your page."
     },
     {
      "type": "list",
      "items": [
-      "Text on cards and titles is dark on a light background (or the reverse). Avoid light grey text on white.",
-      "Do not rely on red versus green alone to mean bad versus good. About 1 in 12 men have some red-green colour blindness. Add an icon, a label or a word as well (your Day 11 icon rules help here).",
-      "Data labels are big enough to read (at least about 9 to 10 pt).",
-      "If you want a ready-made safe palette: **View > Themes** dropdown. Current versions include a few themes with **Accessible** in the name. Pick one and check your conditional formatting still looks right."
+      "Card numbers and titles are dark on a light background (or light on dark). Avoid light grey text on white.",
+      "Never rely on red versus green alone to mean bad versus good. About 1 in 12 men have some red-green colour blindness. Add an icon, a label or a word as well (your Day 10 icon rules help here).",
+      "Data labels are big enough to read, at least about 9 to 10 pt.",
+      "For a ready-made safe palette, open the **View** tab, click the dropdown arrow of the **Themes** gallery and pick a theme with **Accessible** in its name. Then check your conditional formatting colours still make sense."
      ]
     },
     {
      "type": "callout",
      "tone": "tip",
      "title": "Show as a table",
-     "text": "Any visual's **More options (...)** menu in the visual header has **Show as a table**. Screen reader users and auditors use it to read exact numbers. Try it on the Region chart, then click **Back to report**."
+     "text": "Hover over any visual and click **More options (...)** in its header, then **Show as a table**. Screen reader users and auditors use this to read exact numbers. Try it on the Region chart, then click **Back to report** at the top-left."
     },
     {
      "type": "check",
-     "text": "What you should see: Tab moves through the slicers, then the cards left to right, then the charts, in that order. Hovering over nothing changes, but alt text is saved on at least three visuals (reopen **Format visual > General** to confirm)."
+     "text": "What you should see: pressing Tab moves through the slicers, then the cards from left to right, then the charts, in that order. Reopen **Format visual > General** on the sales card, line chart and Region chart: your alt text is still there."
     }
    ]
   },
   {
    "title": "Build the phone layout",
    "minutes": 15,
-   "in_one_line": "Arrange a portrait version of the Overview page for the Power BI phone app.",
+   "in_one_line": "Arrange a tall version of the Overview page for the Power BI phone app, without touching the desktop page.",
    "blocks": [
     {
      "type": "p",
@@ -387,17 +401,22 @@
       {
        "name": "Page visuals pane",
        "where": "right side",
-       "what": "Lists every visual on this page. A visual already placed on the phone shows a tick or is marked as in use."
+       "what": "Lists every visual on this page. A visual already placed on the phone shows a mark that it is in use."
       },
       {
        "name": "Visualizations pane",
        "where": "right side",
-       "what": "Still available. Formatting changes you make here (font size, labels) apply to the phone version only."
+       "what": "Still there. Format changes you make here (font size, labels) affect the phone version only."
       },
       {
        "name": "Page tabs",
        "where": "bottom",
        "what": "Each page has its own mobile layout. Pages without one show the desktop page sideways in the app."
+      },
+      {
+       "name": "Back to desktop",
+       "where": "View tab",
+       "what": "Click Mobile layout again to return to the normal page."
       }
      ]
     },
@@ -405,20 +424,20 @@
      "type": "steps",
      "items": [
       "Click **View > Mobile layout**.",
-      "From the **Page visuals** pane, drag the **Total Sales** card onto the top-left of the phone canvas.",
-      "Drag **Total Profit** next to it, so two cards sit side by side. Then drag **Profit Margin %** and **Orders** to a second row of two.",
+      "From the **Page visuals** pane, drag the sales card onto the top-left of the phone canvas.",
+      "Drag **Profit margin** next to it so two cards sit side by side. Then drag the orders card and **Sales vs target** into a second row of two.",
       "Drag the **Year** slicer under the cards and stretch it across the full width.",
       "Drag the line chart below and make it full width and about as tall as it is wide.",
       "Drag the Region column chart below that.",
-      "Leave the big matrix and the products table off the phone; they are hard to read on a small screen. Users can still see them on desktop.",
-      "Click **View > Mobile layout** again to go back to the normal desktop layout. Press **Ctrl+S**."
+      "Leave the matrix and the products table off the phone; they are hard to read on a small screen. People can still see them on a laptop.",
+      "Click **View > Mobile layout** again to go back to the desktop layout. Press **Ctrl+S**."
      ]
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Mobile-only formatting",
-     "text": "While in mobile layout, select the line chart and reduce the X-axis font or turn off the legend title. These changes only affect the phone version. Some builds show a small icon or a reset option to go back to the desktop formatting."
+     "title": "Phone-only formatting",
+     "text": "While in mobile layout, select the line chart and make the X-axis font smaller or turn off the legend title. These changes affect only the phone version. Some builds show a small reset option to go back to the desktop formatting. Newer builds may also offer a preview option to build a phone layout automatically; you can try it, but check its choices."
     },
     {
      "type": "callout",
@@ -428,14 +447,14 @@
     },
     {
      "type": "check",
-     "text": "What you should see: in mobile layout, four cards in two rows, the Year slicer, then the line chart and the Region chart stacked below. Back in the desktop layout, the page is unchanged. Clicking 2025 in the slicer still shows **2.47M**."
+     "text": "What you should see: in mobile layout, four cards in two rows, the Year slicer, then the line chart and the Region chart stacked below. Back in the desktop layout, the page is unchanged and the sales card still shows **2.47M** for 2025."
     }
    ]
   },
   {
-   "title": "Find slow visuals with Performance analyzer",
+   "title": "Time every visual with Performance analyzer",
    "minutes": 20,
-   "in_one_line": "Record how long each visual takes and learn what the three timings mean.",
+   "in_one_line": "Record how long each visual takes, learn what the three timings mean, and meet the other Optimize buttons.",
    "blocks": [
     {
      "type": "p",
@@ -476,17 +495,17 @@
       {
        "name": "Export",
        "where": "top of the pane",
-       "what": "Saves the timings as a JSON file to share with a colleague."
+       "what": "Saves the timings as a file you could send to a colleague."
       },
       {
        "name": "Visual list",
        "where": "middle",
-       "what": "One row per visual with total time in milliseconds (ms). 1,000 ms = 1 second. Click the + to expand."
+       "what": "One row per visual with its total time in milliseconds (ms). 1,000 ms = 1 second. Click the + to expand a row."
       },
       {
        "name": "DAX query / Visual display / Other",
        "where": "inside an expanded row",
-       "what": "The three parts of the total time."
+       "what": "The three parts of the total time. DAX is the language Power BI uses behind the scenes to calculate; you do not need to read it."
       }
      ]
     },
@@ -497,8 +516,8 @@
       "Click **Optimize > Performance analyzer**. The pane opens on the right.",
       "Click **Start recording**.",
       "Click **Refresh visuals**. Rows appear, one per visual, each with a time.",
-      "Click the **+** next to the slowest visual to expand it.",
-      "Now click **2025** in the Year slicer. New rows appear for the visuals that reloaded.",
+      "Click the **+** next to the visual with the biggest number to expand it.",
+      "Now click **2024** in the Year slicer, then **2025** again. New rows appear for the visuals that reloaded.",
       "Click **Stop**."
      ]
     },
@@ -513,151 +532,152 @@
       [
        "DAX query",
        "Time for the engine to calculate the numbers",
-       "Simpler measures, fewer columns in a table visual, remove unused columns, avoid bi-directional relationships"
+       "Fewer columns in a table visual, remove unused columns, keep relationships Single direction"
       ],
       [
        "Visual display",
        "Time to draw the picture",
-       "Fewer data points (Top N filter), fewer visuals, simpler custom visuals"
+       "Fewer data points (a Top N filter from Day 7), fewer visuals"
       ],
       [
        "Other",
        "Waiting in the queue behind other visuals",
-       "Fewer visuals on the page; the more visuals, the longer each waits"
+       "Fewer visuals on the page; the more visuals, the longer each one waits"
       ]
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: one row per visual (cards, charts, slicers, matrix, table). With this small dataset most totals are well under 1,000 ms. Cards are usually fastest; the matrix and table usually take the longest. Exact numbers depend on your computer, so yours will differ."
+     "text": "What you should see: one row per visual (cards, charts, slicers, matrix, table). With this small data most totals are well under 1,000 ms. Cards are usually fastest; the matrix and the table usually take longest. Exact numbers depend on your computer, so yours will differ from anyone else's."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Copy query is for later",
+     "text": "An expanded row also has **Copy query**. It copies the calculation Power BI sent, written in DAX. You do not need it in this course; it is useful once you learn DAX."
     },
     {
      "type": "p",
-     "text": "Now look at the actual query Power BI sent. This connects Performance analyzer to the DAX you learned on Days 8 to 10."
+     "text": "The **Optimize** tab has three more buttons worth knowing. Try each one."
     },
     {
      "type": "steps",
      "items": [
-      "Expand the matrix row and click **Copy query**.",
-      "On the left icon bar, click **DAX query view** (the icon below Model view; hover to see names).",
-      "Click into the query editor, press **Ctrl+V** to paste, then click **Run**.",
-      "Read the result grid at the bottom: it is the same numbers as the matrix. Close the query tab when done."
+      "Click **Optimize > Pause visuals**. Click 2024 in the Year slicer: the visuals do not change. This is handy when you make many changes on a big report.",
+      "Click **Optimize > Refresh visuals** to update them once, then click **Resume visuals** (the same button, now renamed) to switch back to normal.",
+      "Click **Optimize > Optimization presets**. A small menu or dialog offers **Query reduction**, **Interactivity** and **Customized**.",
+      "Pick **Query reduction** and look at the Year slicer: some builds now show an **Apply** button, so visuals reload only when you click it. Read the settings it changed.",
+      "Switch back with **Optimize > Optimization presets > Interactivity**, because on this small data instant updates are nicer."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: with visuals paused, slicer clicks do nothing until you refresh. With Query reduction, slicer changes wait for an Apply click (or the setting list shows it). After choosing Interactivity, clicking a year updates the page straight away again."
+    }
+   ]
+  },
+  {
+   "title": "Keep the model lean",
+   "minutes": 15,
+   "in_one_line": "See which columns are big, delete the ones nobody uses, and keep the model simple.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Power BI keeps imported data in memory, column by column. A column with only a few different values (Channel: 3) shrinks to almost nothing. A column with many different values (OrderID: 15,291) takes much more space. So the biggest win is removing columns you do not need."
+    },
+    {
+     "type": "p",
+     "text": "You can see a column's number of different values without any formula. **Table view** shows it in the status bar at the bottom."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **Table view** on the left icon bar (the grid icon).",
+      "In the **Data** pane on the right, click the **Sales** table.",
+      "Click the **OrderID** column header in the grid. Read the status bar at the bottom-left: it shows the table's row count and the column's number of distinct values.",
+      "Click the **Channel**, **OrderDate** and **SalesAmount** column headers in turn and read the status bar each time."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: The status bar reads **Sales (23,073 rows)** and, for each column: OrderID **15,291** distinct values, Channel **3**, OrderDate **731**, SalesAmount **173**. If your build hides the distinct count, skip ahead; the idea is the same."
+    },
+    {
+     "type": "p",
+     "text": "Now delete columns nobody needs. The **Returns** table has **City** and **State**, but the **Stores** table already holds the same city and state for every store, and Returns is linked to Stores by StoreID (Day 4). So Returns[City] and Returns[State] are dead weight."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the **Data** pane, click **>** next to **Returns** to expand it.",
+      "Right-click **City** and choose **Delete from model**.",
+      "A box asks if you are sure. Click **Yes** (or **Delete**).",
+      "Do the same for **State** in Returns.",
+      "Click **Report view** (the bar chart icon at the top of the left bar) and visit each page. If any visual now shows a grey cross or an error, it used Returns[City] or Returns[State]: drag **Stores[City]** or **Stores[State]** into that well instead.",
+      "Press **Ctrl+S**."
+     ]
+    },
+    {
+     "type": "callout",
+     "tone": "warn",
+     "title": "Delete is not Hide",
+     "text": "**Hide in report view** (Day 4) only hides a column from the field list; it still uses memory. **Delete from model** removes it from the file. To get a deleted column back, the simple way is your safety copy **KettleCo-before-day13.pbix**, so only delete columns you are sure about. Never delete key columns such as StoreID or OrderDate: the relationships need them."
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Returns now lists ReturnID, ReturnDate, StoreID, ProductID, Qty, Refund and Reason (7 columns instead of 9). In Table view, Returns still has **260** rows, and a card with Sum of Refund still shows **32,502.60** (32.50K)."
+    },
+    {
+     "type": "p",
+     "text": "Last, confirm the model stays simple."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click **Model view** on the left icon bar.",
+      "Look at the small arrow in the middle of each relationship line. One arrow means **Single**; two arrows pointing both ways mean **Both**.",
+      "If any line shows two arrows, double-click it, set **Cross filter direction** to **Single** and click **OK** (or **Save** in newer builds).",
+      "Confirm Auto date/time is still off: **File > Options and settings > Options > CURRENT FILE > Data Load**, the **Auto date/time** box unticked (you did this on Day 4). Click **Cancel**."
+     ]
+    },
+    {
+     "type": "table",
+     "head": [
+      "Lean-model habit",
+      "Why it helps"
+     ],
+     "rows": [
+      [
+       "Delete columns no visual or measure uses",
+       "Less memory and faster refresh. Hiding alone saves nothing."
+      ],
+      [
+       "Delete whole tables you do not use",
+       "Right-click the table > Delete from model. Every table costs memory."
+      ],
+      [
+       "Quick measures instead of extra columns",
+       "Measures are calculated when needed and take no storage."
+      ],
+      [
+       "Star schema, Single direction",
+       "Simple filter paths, predictable totals, faster answers (Day 4)."
+      ],
+      [
+       "Auto date/time off",
+       "Stops Power BI making a hidden date table for every date column."
+      ],
+      [
+       "Fewer visuals per page",
+       "Less waiting in the Other part of Performance analyzer."
+      ]
      ]
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "This is like looking at the SQL an ORM generated. You will see **SUMMARIZECOLUMNS**, which is roughly a SELECT with GROUP BY, and your measures used as the aggregated columns. Newer builds also show a **Run in DAX query view** link next to Copy query, which does the paste for you."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Two buttons that help while editing",
-     "text": "**Optimize > Pause visuals** stops visuals reloading while you make many changes, then **Refresh visuals** when you are ready. **Optimize > Optimization presets** has a **Query reduction** option that adds Apply buttons to slicers, so a report on big data does not reload after every click."
-    }
-   ]
-  },
-  {
-   "title": "Slim the model",
-   "minutes": 15,
-   "in_one_line": "Remove what the report does not use, keep relationships simple, and see why few distinct values means small files.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "Power BI keeps imported data in memory, column by column. A column with only a few distinct values (Channel: 3) shrinks to almost nothing. A column with many distinct values (OrderID: thousands) takes much more space. So the biggest win is removing columns you do not need."
-    },
-    {
-     "type": "p",
-     "text": "First, measure your column cardinality with a small DAX query."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **DAX query view** on the left icon bar.",
-      "Click **New query** (or use the empty query tab) and paste the code below.",
-      "Click **Run**."
-     ]
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "EVALUATE\nROW (\n    \"OrderID values\", DISTINCTCOUNT ( Sales[OrderID] ),\n    \"OrderDate values\", DISTINCTCOUNT ( Sales[OrderDate] ),\n    \"CustomerID values\", DISTINCTCOUNT ( Sales[CustomerID] ),\n    \"Channel values\", DISTINCTCOUNT ( Sales[Channel] ),\n    \"Sales rows\", COUNTROWS ( Sales )\n)"
-    },
-    {
-     "type": "check",
-     "text": "What you should see: OrderID values **15,291**, OrderDate values **731**, CustomerID values **1,500** (1,499 real IDs plus one blank for walk-ins, because DISTINCTCOUNT counts blank as a value), Channel values **3**, Sales rows **23,073**."
-    },
-    {
-     "type": "p",
-     "text": "Now remove a column the report no longer needs. On Day 4 you merged **UnitCost** into Sales only to calculate **Cost**. Cost is already calculated, so UnitCost in Sales is dead weight (the Products table still has its own UnitCost)."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **Home > Transform data** to open Power Query Editor.",
-      "In the **Queries** pane on the left, click **Sales**.",
-      "Scroll right to the **UnitCost** column and click its header.",
-      "Click **Home > Remove Columns**. A new step **Removed Columns** appears at the bottom of **Applied Steps**, after your Cost and Profit steps.",
-      "In the **Queries** pane, check that **sales_2024** and your Day 4 Group By reference query are shown in italics. Italic means **Enable load** is off, so they do not use memory in the model. If one is not italic, right-click it and untick **Enable load**.",
-      "Click **Close & Apply**."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: in the **Data** pane, Sales no longer lists UnitCost. Your cost numbers still work: with Year 2025 selected, **Total Cost** is **675,619** (shows as 675.62K) and **Total Profit** is **1,794,539.10** (1.79M), margin **72.65%**."
-    },
-    {
-     "type": "p",
-     "text": "Last, check the relationships stay simple. Bi-directional filters (Cross filter direction **Both**) make the engine work harder and can give confusing totals."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **Model view** on the left icon bar.",
-      "Look at the small arrow in the middle of each relationship line. One arrow means **Single**; two arrows pointing both ways means **Both**.",
-      "If any line shows two arrows, double-click it, set **Cross filter direction** to **Single**, and click **OK** (or **Save** in newer builds).",
-      "Confirm Auto date/time is still off: **File > Options and settings > Options > CURRENT FILE > Data Load**, the **Auto date/time** box unticked (you did this on Day 5)."
-     ]
-    },
-    {
-     "type": "table",
-     "head": [
-      "Slimming habit",
-      "Why it helps"
-     ],
-     "rows": [
-      [
-       "Remove unused columns (in Power Query)",
-       "Less memory, faster refresh. Hiding only hides; it still uses memory."
-      ],
-      [
-       "Disable load for helper queries",
-       "Staging queries like sales_2024 stay out of the model."
-      ],
-      [
-       "Use the right data type",
-       "Date instead of Date/Time, Whole Number instead of Decimal where possible; fewer distinct values."
-      ],
-      [
-       "Measures instead of calculated columns where you can",
-       "Measures use no storage; calculated columns are stored on every row."
-      ],
-      [
-       "Star schema, Single direction",
-       "Simple filter paths, predictable numbers, faster queries (Day 5)."
-      ],
-      [
-       "Auto date/time off",
-       "Stops Power BI making a hidden date table for every date column."
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "See your saved file size",
-     "text": "Press **Ctrl+S**, then look at KettleCo.pbix in File Explorer (Documents\\PowerBI-15-days). With this small data the file is small anyway; the habit matters at work, where removing a few high-cardinality columns can cut a file from hundreds of MB to tens."
+     "text": "This is like dropping unused columns from a wide table and indexing only what you query. The engine compresses each column separately, so a 3-value column such as Channel is almost free, while a unique ID column is the expensive one."
     }
    ]
   },
@@ -670,33 +690,39 @@
      "type": "steps",
      "items": [
       "Press **Ctrl+S** to save **KettleCo.pbix**.",
-      "Do the exercise below on the **Store Details** drill-through page from Day 12.",
-      "Answer the quiz questions without looking back, then check the explanations.",
+      "Do the exercise below on the **Store Details** drill-through page from Day 11.",
+      "Answer the quiz without looking back, then read the explanations.",
       "Save again when done."
      ]
     },
     {
      "type": "check",
-     "text": "What you should have now: a redesigned Overview page with a dynamic title, alt text on key visuals, a tab order, a mobile layout, and a model without Sales[UnitCost]. Total Sales still shows 4.49M with no slicer and 2.47M for 2025."
+     "text": "What you should have now: a redesigned Overview page with insight titles, alt text on key visuals, a tab order, a phone layout, the donut and treemap moved to **Extra visuals**, and a Returns table without City and State. The sales card shows **4.49M** with no year and **2.47M** for 2025."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Keep the safety copy",
+     "text": "Keep **KettleCo-before-day13.pbix** until the end of the course. If something you deleted turns out to be needed, open the copy and see how it looked."
     }
    ]
   }
  ],
  "exercise": {
   "title": "Polish the Store Details page",
-  "brief": "Apply the 3-30-300 layout, accessibility and mobile layout to the Store Details drill-through page you built on Day 12, then time it.",
+  "brief": "Apply the 3-30-300 layout, accessibility and a phone layout to the Store Details drill-through page from Day 11, then time it.",
   "tasks": [
-   "Rearrange Store Details so KPI cards for the selected store are on top, a monthly trend in the middle and a product table at the bottom. Align and distribute the cards.",
-   "Give the trend chart a dynamic title using a new measure that shows the store name, for example \"Monthly sales: \" & SELECTEDVALUE ( Stores[StoreName] ).",
-   "Add alt text to at least three visuals and set the tab order top to bottom.",
+   "Rearrange Store Details so cards for the selected store are on top, a monthly trend in the middle and a product table at the bottom. Align and distribute the cards with Format > Align.",
+   "Give the trend chart a typed insight title and turn off any legend or axis title it does not need.",
+   "Add alt text to at least three visuals and set the tab order top to bottom in View > Selection > Tab order.",
    "Build a mobile layout for Store Details with the cards and the trend chart.",
-   "Drill through from the Overview page to Kettle & Co Park Street, then use Performance analyzer (Start recording, Refresh visuals) and note the slowest visual."
+   "With Year 2025 selected, drill through from the Overview matrix to Kettle & Co Park Street, then use Performance analyzer (Start recording, Refresh visuals) and note the slowest visual."
   ],
   "expected": [
-   "Drilling through to Kettle & Co Park Street with Year 2025 selected shows Total Sales 206,922.20 (206.92K) and the title reads Monthly sales: Kettle & Co Park Street.",
-   "Tab moves cards first, then the trend, then the table.",
-   "Mobile layout for Store Details shows the cards and trend stacked; the desktop page is unchanged.",
-   "Performance analyzer lists every visual on the page; the table or matrix is usually the slowest, and all are well under a few seconds on this data."
+   "On Store Details for Kettle & Co Park Street with 2025, the sales card shows 206,922.20 (206.92K).",
+   "Tab moves through the cards first, then the trend, then the table.",
+   "The mobile layout shows the cards and the trend stacked; the desktop page is unchanged.",
+   "Performance analyzer lists every visual on the page; the table or matrix is usually the slowest, and all load in well under a few seconds on this data."
   ]
  },
  "quiz": [
@@ -709,21 +735,21 @@
     "The company logo and a long description"
    ],
    "answer": 1,
-   "why": "The top is read first, so it holds the 3-second answer: KPI cards. Trends go in the middle and detail at the bottom."
+   "why": "The top is read first, so it holds the 3-second answer: the cards. Trends go in the middle and detail at the bottom."
   },
   {
-   "q": "You hide Sales[LineNo] in report view. What happens to the model size?",
+   "q": "You right-click Sales[LineNo] and choose Hide in report view. What happens to the file's memory use?",
    "options": [
-    "It shrinks a lot",
-    "It shrinks a little",
+    "It drops a lot",
+    "It drops a little",
     "Nothing; the column is still stored",
     "The column is deleted"
    ],
    "answer": 2,
-   "why": "Hiding only removes it from the field list. To save memory, remove the column in Power Query."
+   "why": "Hide only takes the column out of the field list. To free memory, use Delete from model, and only for columns nothing uses."
   },
   {
-   "q": "Which column would take the most memory in the Sales table?",
+   "q": "Which Sales column takes the most memory?",
    "options": [
     "Channel (3 values)",
     "PaymentMode (3 values)",
@@ -731,15 +757,15 @@
     "OrderID (15,291 values)"
    ],
    "answer": 3,
-   "why": "Memory depends mostly on column cardinality. OrderID has by far the most distinct values."
+   "why": "Memory depends mostly on how many different values a column has. OrderID has by far the most."
   },
   {
-   "q": "In Performance analyzer a visual shows a large Other time but small DAX query and Visual display times. What is the most likely fix?",
+   "q": "In Performance analyzer a visual shows a big Other time but small DAX query and Visual display times. What is the most likely fix?",
    "options": [
-    "Rewrite every measure",
+    "Rebuild every quick measure",
     "Put fewer visuals on the page",
     "Change the theme",
-    "Turn on bi-directional filters"
+    "Set relationships to Both"
    ],
    "answer": 1,
    "why": "Other is mostly waiting in line behind other visuals. Fewer visuals per page means less waiting."
@@ -748,7 +774,7 @@
    "q": "Where do you set the order in which the Tab key moves through visuals?",
    "options": [
     "Format visual > General > Title",
-    "View > Selection pane > Tab order",
+    "View > Selection > Tab order",
     "File > Options > Report settings",
     "Modeling > Manage roles"
    ],
@@ -756,26 +782,26 @@
    "why": "The Selection pane has a Tab order tab where you drag items into reading order."
   },
   {
-   "q": "You format the line chart's legend off while in Mobile layout. What happens on the desktop page?",
+   "q": "You turn off the line chart's legend while in Mobile layout. What happens on the desktop page?",
    "options": [
-    "The legend is also removed on desktop",
-    "Nothing; mobile formatting only affects the phone version",
+    "The legend disappears on desktop too",
+    "Nothing; phone formatting affects only the phone version",
     "The visual is deleted from desktop",
     "Power BI asks you to publish first"
    ],
    "answer": 1,
-   "why": "Mobile layout reuses the same visual but formatting changes made there apply only to the phone version."
+   "why": "Mobile layout reuses the same visual, but format changes made there apply only to the phone version."
   },
   {
-   "q": "Why is Cross filter direction Both usually avoided?",
+   "q": "Why did the lesson delete Returns[City] but not Returns[StoreID]?",
    "options": [
-    "It is not allowed in Power BI",
-    "It can slow queries and give confusing totals",
-    "It deletes the relationship",
-    "It only works in the Service"
+    "City is text and StoreID is a number",
+    "Stores already holds each store's city, while StoreID is the key the relationship needs",
+    "Power BI cannot delete key columns at all",
+    "City had more rows"
    ],
    "answer": 1,
-   "why": "Both-direction filters add extra filter paths. Keep Single in a star schema unless you have a specific reason."
+   "why": "Returns reaches city and state through its link to Stores. StoreID is that link; deleting it would cut the relationship."
   }
  ],
  "if_stuck": [
@@ -784,36 +810,36 @@
    "fix": "Look on the **Optimize** tab first. If your version has no Optimize tab, use **View > Performance analyzer** in the Show panes group."
   },
   {
-   "problem": "The fx button next to the title is missing.",
-   "fix": "Make sure the visual is selected and you are on **Format visual > General > Title**, with Title switched on. The fx sits right of the Text box; hover to reveal it in some builds."
-  },
-  {
-   "problem": "The dynamic title shows an error or the wrong words.",
-   "fix": "Check your Day 10 measure name and use it exactly in [YoY %]. Make sure only one year is selected and the Region slicer is cleared."
-  },
-  {
-   "problem": "After removing UnitCost, a measure or visual shows an error.",
-   "fix": "Something used Sales[UnitCost]. Change it to use Products[UnitCost] (with RELATED inside an iterator), or open Power Query and delete the **Removed Columns** step with the X in Applied Steps."
-  },
-  {
    "problem": "Align and Distribute are greyed out.",
-   "fix": "Select two or more visuals (Ctrl+click) first. Distribute needs at least three."
+   "fix": "Select two or more visuals first (click one, then **Ctrl+click** the others). Distribute needs at least three. The **Format** tab only appears while visuals are selected."
+  },
+  {
+   "problem": "I can't find Alt text.",
+   "fix": "Select the visual, click the paintbrush (**Format visual**), then the **General** tab at the top of the pane. Alt text is in its own section there; type alt in the Format pane's search box to jump to it."
+  },
+  {
+   "problem": "After deleting a column, a visual shows a grey cross or an error.",
+   "fix": "That visual used the deleted column. Replace it with the matching column from Stores (City or State), or open **KettleCo-before-day13.pbix** to see what it used."
   },
   {
    "problem": "I can't get back from Mobile layout.",
-   "fix": "Click **View > Mobile layout** again; it switches between the phone and desktop layouts."
+   "fix": "Click **View > Mobile layout** again; the same button switches between the phone and desktop layouts."
+  },
+  {
+   "problem": "The status bar does not show distinct values.",
+   "fix": "Make sure you are in **Table view** and clicked a column header, not a cell. Some builds show only the row count; the lesson still works without it."
   }
  ],
  "recap": [
-  "Lay out a page with the 3-30-300 idea: KPIs on top, trends in the middle, detail at the bottom.",
-  "Align and size visuals precisely with gridlines, snap to grid, Align, Distribute and the Properties boxes.",
-  "Write a text measure and use it as a dynamic title with the fx button.",
+  "Lay out a page with the 3-30-300 idea: cards on top, trends in the middle, detail at the bottom.",
+  "Align and size visuals precisely with Gridlines, Snap to grid, Format > Align and the Size and Position boxes.",
+  "Write insight titles and copy their style with Format painter.",
   "Add alt text, set the tab order and check colour contrast.",
   "Build a mobile layout without changing the desktop page.",
-  "Use Performance analyzer to time visuals and copy their DAX query into DAX query view.",
-  "Slim a model by removing unused columns, disabling helper queries and keeping filters single-direction."
+  "Time visuals with Performance analyzer and use Pause visuals and Optimization presets.",
+  "Keep a model lean: read distinct counts in Table view, Delete from model carefully, keep relationships Single and Auto date/time off."
  ],
- "next": "Tomorrow you share and secure the report: what the Power BI Service is, licences in plain words, publishing, exporting to PDF, saving a template, and row-level security so a regional manager sees only their region.",
+ "next": "Tomorrow you share and secure the report: the Power BI Service in plain words, licences, publishing, exporting to PDF, saving a template, and row-level security made with the Manage roles dropdowns so a regional manager sees only their region.",
  "resources": [
   {
    "title": "Use Performance analyzer to examine report element performance",

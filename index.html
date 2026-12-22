@@ -147,22 +147,22 @@ pre code{background:none;border:0;padding:0;font-size:inherit}
     <a href="#/days" data-r="days">All days</a>
     <a href="#/data" data-r="data">Practice data</a>
     <a href="#/glossary" data-r="glossary">Glossary</a>
-    <a href="#/dax" data-r="dax">Formulas</a>
+    <a href="#/dax" data-r="dax">Extras</a>
   </nav>
 </div></header>
 <main id="app"><p class="muted">Loading…</p></main>
 <div class="foot">Built for Aastha. Practice data is made up (Kettle &amp; Co is not a real company). Your progress is saved in this browser on this device.</div>
 <script>
-const N=15, KEY="pbi15:";
-const PHASE_COL={"Foundations":"#e0a800","Power Query":"#0f7a43","Data modelling":"#0e7490","Visuals and interactivity":"#1d4ed8","DAX":"#6d28d9","Polish and navigation":"#be123c","Share and secure":"#c2410c","Capstone":"#1f1a10"};
+const N=15, KEY="pbi15v2:";
+const PHASE_COL={"Foundations":"#e0a800","Visuals and interactivity":"#1d4ed8","Measures without code":"#6d28d9","Advanced visuals and navigation":"#be123c","Polish and share":"#c2410c","Capstone":"#1f1a10"};
 const FILES=[
- ["sales_2025.csv","Sales lines for 2025 (12,439 rows). Used from Day 1."],
- ["products.csv","20 products with category, price and cost. Day 2."],
+ ["sales.csv","Every sale line for 2024 and 2025 (23,073 rows), with cost and profit. Day 1."],
+ ["products.csv","20 menu items with category, price and cost. Day 2."],
  ["stores.csv","12 cafes with city, state and region. Day 2."],
  ["customers.csv","1,500 loyalty customers. Day 2."],
- ["returns_messy.csv","A deliberately messy returns export to clean. Day 3."],
- ["sales_2024.csv","Sales lines for 2024 (10,634 rows). Day 4."],
- ["targets_2025.csv","Monthly sales targets per store, in a wide layout. Day 4."]];
+ ["returns.csv","260 returned items in 2025, with reason and refund. Day 2."],
+ ["targets_2025.csv","Monthly sales target for each store in 2025. Day 2."],
+ ["calendar.csv","One row per day for 2024 and 2025, with year, quarter and month. Day 2."]];
 const cache={};
 const st={get(k,d){try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -178,13 +178,13 @@ function dayCard(L){const d=done(),nx=nextDay();const cls=d[L.day]?"done":(L.day
 function setNav(r){document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===r))}
 const app=document.getElementById("app");
 async function home(){setNav("home");const Ls=await all();const nx=nextDay(),L=Ls[nx-1],pct=Object.keys(done()).length/N*100,allDone=Object.keys(done()).length===N;
- app.innerHTML=`<div class="hero"><div><p class="eyebrow">Hands-on in Power BI Desktop · 1.5 to 2 hours a day</p><h1>${allDone?"You finished all 15 days":"Hi Aastha, Day "+nx+" is ready"}</h1><p class="lead">${allDone?"Go back to any day, retry the quizzes, or rebuild the capstone from scratch to keep the skills sharp.":"Open Power BI Desktop on one side and this page on the other. Follow the steps, tick them off as you go, and check your numbers against the green boxes."}</p><div class="row" style="margin-top:16px"><a class="btn amber" href="#/day/${nx}">${done()[nx]?"Open":"Start"} Day ${nx}: ${esc(L.title)}</a><a class="btn ghost" href="#/days">See all 15 days</a></div></div>${ring(pct)}</div>
+ app.innerHTML=`<div class="hero"><div><p class="eyebrow">Hands-on in Power BI Desktop · 1.5 to 2 hours a day</p><h1>${allDone?"You finished all 15 days":"Hi Aastha, Day "+nx+" is ready"}</h1><p class="lead">${allDone?"Go back to any day, retry the quizzes, or rebuild the capstone from scratch to keep the skills sharp.":"Open Power BI Desktop on one side and this page on the other. Everything is done with the mouse: menus, panes and right-clicks, no code. Tick the steps as you go and check your numbers against the green boxes."}</p><div class="row" style="margin-top:16px"><a class="btn amber" href="#/day/${nx}">${done()[nx]?"Open":"Start"} Day ${nx}: ${esc(L.title)}</a><a class="btn ghost" href="#/days">See all 15 days</a></div></div>${ring(pct)}</div>
  <div class="panel"><p class="eyebrow">Today · Day ${nx} · ${esc(L.phase)}</p><h2>${md(L.title)}</h2><p class="lead" style="font-size:16px">${md(L.goal)}</p>${planHTML(L)}<p style="margin:12px 0 0"><b>You will build:</b> ${md(L.you_will_build)}</p></div>
  ${nx===1&&!st.get("seenStart",false)?`<div class="panel soft"><h3>Before Day 1</h3><ul class="dots" style="margin-top:8px"><li>Use a laptop or desktop with Power BI Desktop for the hands-on part. Your phone is fine for reading ahead, the glossary and the quizzes.</li><li>Make a folder <code>Documents\\PowerBI-15-days\\data</code> and download the files from <a href="#/data">Practice data</a> into it. Day 1 walks you through this.</li><li>Every day ends with a short exercise and a quiz. Your ticks and answers are saved in this browser.</li></ul></div>`:""}
  <h2 style="margin-top:28px">Your path</h2><div class="grid">${Ls.map(dayCard).join("")}</div>`}
 function planHTML(L){const tot=L.plan.reduce((a,p)=>a+p.minutes,0);const cols=["#e0a800","#0f7a43","#1d4ed8","#6d28d9","#be123c","#0e7490","#c2410c","#7a6f57"];
  return `<div class="planbar" aria-hidden="true">${L.plan.map((p,i)=>`<i style="width:${p.minutes/tot*100}%;background:${cols[i%cols.length]}"></i>`).join("")}</div><ul class="planlist">${L.plan.map(p=>`<li><span class="m">${p.minutes} min</span><span>${md(p.label)}</span></li>`).join("")}</ul>`}
-async function days(){setNav("days");const Ls=await all();let html=`<h1>All 15 days</h1><p class="lead">From your first click to a full dashboard. Each day builds on the one before, in one file called KettleCo.pbix. Day 15 is a capstone where you build everything again from a blank file.</p>`;let ph="";
+async function days(){setNav("days");const Ls=await all();let html=`<h1>All 15 days</h1><p class="lead">From your first click to a full dashboard. Each day builds on the one before, in one file called KettleCo.pbix, all with the mouse. Day 15 is a capstone where you build everything again from a blank file.</p>`;let ph="";
  for(const L of Ls){if(L.phase!==ph){if(ph)html+=`</div>`;ph=L.phase;html+=`<p class="phase-h" style="color:${PHASE_COL[ph]||"var(--muted)"}">${esc(ph)}</p><div class="grid" style="margin-top:10px">`}html+=dayCard(L)}
  html+=`</div><div class="row noprint" style="margin-top:24px"><button class="btn ghost small" id="reset">Reset all progress</button></div>`;app.innerHTML=html;
  document.getElementById("reset").onclick=()=>{if(confirm("Clear all ticks, quiz answers and done days on this device?")){Object.keys(localStorage).filter(k=>k.startsWith(KEY)).forEach(k=>localStorage.removeItem(k));days()}}}
@@ -223,22 +223,22 @@ async function day(n){setNav("days");n=Math.max(1,Math.min(N,n|0));const L=await
  app.querySelectorAll("button.copy").forEach(b=>b.addEventListener("click",()=>{const t=b.closest("pre").querySelector("code").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)}).catch(()=>{const r=document.createRange();r.selectNodeContents(b.closest("pre").querySelector("code"));getSelection().removeAllRanges();getSelection().addRange(r)})}));
  document.getElementById("mark").onclick=()=>{const d=done();if(d[n])delete d[n];else d[n]=new Date().toISOString().slice(0,10);st.set("done",d);if(d[n]&&n<N)location.hash="#/day/"+(n+1);else day(n)};
  app.querySelectorAll(".toc a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"})}));}
-function data(){setNav("data");app.innerHTML=`<h1>Practice data</h1><p class="lead">All the files are for a made-up chain of 12 tea and coffee cafes called Kettle &amp; Co. Save them into <code>Documents\\PowerBI-15-days\\data</code> on your computer and don't move them afterwards: Power BI remembers where each file lives.</p>
+function data(){setNav("data");app.innerHTML=`<h1>Practice data</h1><p class="lead">All the files are clean and ready to load, for a made-up chain of 12 tea and coffee cafes called Kettle &amp; Co. Save them into <code>Documents\\PowerBI-15-days\\data</code> on your computer and don't move them afterwards: Power BI remembers where each file lives.</p>
  <div class="row" style="margin-top:14px"><a class="btn amber" href="data/kettleco-data.zip" download>Download all files (zip)</a></div>
  <div class="files" style="margin-top:16px">${FILES.map(([f,t])=>`<div class="file"><div><b>${f}</b><small>${t}</small></div><a class="btn small" href="data/${f}" download>Download</a></div>`).join("")}</div>
- <div class="panel soft"><h3>How the tables connect</h3><p style="margin:6px 0 0">Sales is the big table of what was sold. Products, Stores and Customers describe the who and what. You'll join them on Day 5.</p><div class="tw" style="margin-top:10px"><table><thead><tr><th>Table</th><th>One row is</th><th>Key column</th><th>Links to</th></tr></thead><tbody>
- <tr><td>Sales (2024 + 2025)</td><td>one line of an order</td><td>OrderID + LineNo</td><td>Products, Stores, Customers, Date</td></tr>
+ <div class="panel soft"><h3>How the tables connect</h3><p style="margin:6px 0 0">Sales is the big table of what was sold. Products, Stores and Customers describe the who and what. You'll connect them with the mouse on Day 4.</p><div class="tw" style="margin-top:10px"><table><thead><tr><th>Table</th><th>One row is</th><th>Key column</th><th>Links to</th></tr></thead><tbody>
+ <tr><td>Sales (2024 + 2025)</td><td>one line of an order</td><td>OrderID + LineNo</td><td>Products, Stores, Customers, Calendar</td></tr>
  <tr><td>Products</td><td>one menu item</td><td>ProductID</td><td>Sales, Returns</td></tr>
  <tr><td>Stores</td><td>one cafe</td><td>StoreID</td><td>Sales, Returns, Targets</td></tr>
  <tr><td>Customers</td><td>one loyalty member</td><td>CustomerID</td><td>Sales (blank = walk-in)</td></tr>
- <tr><td>Returns</td><td>one returned item</td><td>ReturnID</td><td>Stores, Products, Date</td></tr>
- <tr><td>Targets</td><td>one store for one month of 2025</td><td>StoreID + Month</td><td>Stores, Date</td></tr></tbody></table></div></div>
+ <tr><td>Returns</td><td>one returned item</td><td>ReturnID</td><td>Stores, Products, Calendar</td></tr>
+ <tr><td>Targets</td><td>one store for one month of 2025</td><td>StoreID + Month</td><td>Stores, Calendar</td></tr><tr><td>Calendar</td><td>one day</td><td>Date</td><td>Sales, Returns, Targets</td></tr></tbody></table></div></div>
  <div class="panel"><h3>On a phone?</h3><p style="margin:6px 0 0">Download the files on the computer where Power BI Desktop is installed. Power BI Desktop runs on Windows only.</p></div>`}
 async function glossary(){setNav("glossary");const Ls=await all();const seen=new Map();Ls.forEach(L=>L.terms.forEach(t=>{const k=t.term.toLowerCase();if(!seen.has(k))seen.set(k,{...t,day:L.day})}));const items=[...seen.values()].sort((a,b)=>a.term.localeCompare(b.term));
  app.innerHTML=`<h1>Glossary</h1><p class="lead">${items.length} Power BI words in plain language, with the day each one is taught.</p><input class="search" id="gq" type="search" placeholder="Search, e.g. measure, slicer, CALCULATE" aria-label="Search glossary" style="margin-top:14px"><div class="gl" id="gl"></div>`;
  const draw=q=>{q=q.toLowerCase();document.getElementById("gl").innerHTML=items.filter(t=>!q||t.term.toLowerCase().includes(q)||t.meaning.toLowerCase().includes(q)).map(t=>`<div class="term"><b>${md(t.term)} <small>· <a href="#/day/${t.day}">Day ${t.day}</a></small></b><span>${md(t.meaning)}</span></div>`).join("")||'<p class="muted">No match.</p>'};
  draw("");document.getElementById("gq").addEventListener("input",e=>draw(e.target.value))}
-async function dax(){setNav("dax");const Ls=await all();let h=`<h1>Formulas cheat sheet</h1><p class="lead">Every DAX and Power Query formula from the course in one place, by day. Tap Copy to paste one into Power BI.</p>`;
+async function dax(){setNav("dax");const Ls=await all();let h=`<h1>Optional formulas</h1><p class="lead">You never need these: the course is done with the mouse. If you get curious, here are the few optional formula versions from Days 8 and 9.</p>`;
  Ls.forEach(L=>{const codes=[];L.sections.forEach(s=>s.blocks.forEach(b=>{if(b.type==="code")codes.push(b)}));if(codes.length)h+=`<h2 style="margin-top:26px">Day ${L.day}: ${md(L.title)}</h2>${codes.map(b=>`<div class="blk">${block(b)}</div>`).join("")}`});
  app.innerHTML=h;app.querySelectorAll("button.copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard&&navigator.clipboard.writeText(b.closest("pre").querySelector("code").textContent).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)})}))}
 async function route(){const h=location.hash.replace(/^#\/?/,"");const [a,b]=h.split("/");

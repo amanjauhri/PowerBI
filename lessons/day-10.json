@@ -1,676 +1,757 @@
 {
  "day": 10,
- "title": "DAX time intelligence",
- "subtitle": "Year-to-date, last year, month-on-month and rolling totals, built on your Date table",
- "phase": "DAX",
- "level": "Intermediate",
- "minutes": 110,
- "goal": "By the end of today you can write the time measures every business report asks for (YTD, same period last year, YoY %, previous month, MoM %, rolling 3 months) and explain why they only work with a proper, marked Date table.",
- "you_will_build": "A new **Time** page with a Year > Month matrix of eight time measures, a this-year vs last-year line chart and three cards.",
- "builds_on": "Day 5 (the Date table you created, marked and joined to Sales), Day 8 (measures in the `_Measures` table, especially [Total Sales]) and Day 9 (CALCULATE changes the filter, VAR / RETURN).",
+ "title": "Advanced visuals and conditional formatting",
+ "subtitle": "Make numbers speak: colour rules, KPI and gauge, combo and waterfall, analytics lines and forecast, small multiples, decomposition tree and a metric switcher",
+ "phase": "Advanced visuals and navigation",
+ "level": "Advanced",
+ "minutes": 115,
+ "goal": "By the end of today you can build the advanced visuals managers expect (KPI, gauge, combo, waterfall, small multiples, decomposition tree), colour table cells by rules, add reference lines and a forecast from the Analytics pane, and let viewers switch the metric with a field parameter, all with the mouse.",
+ "you_will_build": "Three new pages: **Targets** (colour-coded store table, KPI, gauge), **Analysis** (combo, waterfall, lines with an average, goal, trend and forecast, small multiples) and **Explore** (decomposition tree and a chart whose metric changes with a slicer).",
+ "builds_on": "Day 3 (Month sorted by MonthNo), Day 4 (relationships to Targets and the marked Calendar table), Days 5 and 6 (building and formatting visuals), Day 7 (page filters and slicers), and the quick measures from Days 8 and 9: **Profit margin**, **Sales vs target** and **Sales YoY%**.",
  "files": [],
  "plan": [
   {
-   "minutes": 15,
-   "label": "Why time intelligence needs the Date table"
-  },
-  {
-   "minutes": 20,
-   "label": "Time matrix, year-to-date and month-to-date"
-  },
-  {
-   "minutes": 20,
-   "label": "Last year and YoY %"
-  },
-  {
-   "minutes": 20,
-   "label": "Previous month, MoM % and rolling 3 months"
+   "minutes": 25,
+   "label": "Conditional formatting on a Targets page"
   },
   {
    "minutes": 15,
-   "label": "Put the time measures on the page"
+   "label": "KPI and gauge"
   },
   {
    "minutes": 20,
+   "label": "Combo chart, waterfall and the Tooltips well"
+  },
+  {
+   "minutes": 20,
+   "label": "Analytics pane and small multiples"
+  },
+  {
+   "minutes": 10,
+   "label": "Decomposition tree and key influencers"
+  },
+  {
+   "minutes": 15,
+   "label": "Field parameter: let viewers switch the metric"
+  },
+  {
+   "minutes": 10,
    "label": "Exercise and quiz"
   }
  ],
  "terms": [
   {
-   "term": "Time intelligence",
-   "meaning": "DAX functions that answer questions about time, like 'so far this year' or 'same month last year'. They work by moving the date filter to other dates for you."
+   "term": "Conditional formatting",
+   "meaning": "Formatting that changes with the value, such as a red background when a store is below target. Mostly used in tables and matrices."
   },
   {
-   "term": "Base measure",
-   "meaning": "A simple measure, like [Total Sales], that other measures reuse. Every time measure today wraps [Total Sales] instead of repeating SUM ( Sales[SalesAmount] )."
+   "term": "Formatting rule",
+   "meaning": "One 'if the value is between X and Y, use this colour' line inside conditional formatting."
   },
   {
-   "term": "Year-to-date (YTD)",
-   "meaning": "A running total from 1 January up to the current date, which restarts every new year. Like a fuel meter that resets each New Year."
+   "term": "Data bars",
+   "meaning": "Small horizontal bars drawn inside table cells, so you can compare sizes without a separate chart."
   },
   {
-   "term": "Month-to-date (MTD)",
-   "meaning": "A running total from the 1st of the month up to the current date. It restarts every month."
+   "term": "KPI visual",
+   "meaning": "A visual that shows the latest value of a measure, whether it is above or below its goal (green or red), and a faint trend behind it."
   },
   {
-   "term": "Same period last year (LY)",
-   "meaning": "The same dates one year earlier. For December 2025 that is December 2024."
+   "term": "Gauge",
+   "meaning": "A half-circle dial, like a car speedometer, showing a value against a target and a maximum."
   },
   {
-   "term": "Year-over-year (YoY) %",
-   "meaning": "How much bigger (or smaller) this period is than the same period last year, as a percentage: (this year - last year) / last year."
+   "term": "Combo chart",
+   "meaning": "Columns and a line in one chart, used when two numbers share an axis but have very different scales, like sales in rupees and margin in %."
   },
   {
-   "term": "Month-over-month (MoM) %",
-   "meaning": "How much this month changed compared with the month just before it, as a percentage."
+   "term": "Secondary axis",
+   "meaning": "A second value scale, on the right side of a chart, used by the line in a combo chart."
   },
   {
-   "term": "Rolling total",
-   "meaning": "A total over a window that slides forward, such as 'the last 3 months'. It smooths out one-off spikes. Also called a moving total."
+   "term": "Waterfall chart",
+   "meaning": "Bars that step up or down from where the last bar ended, showing how parts add up to a total or a change. Like a bank statement of credits and debits."
   },
   {
-   "term": "Date shift",
-   "meaning": "Taking the dates in the current filter and moving them all by a fixed amount, like back 1 month or back 1 year. DATEADD is the general date-shift function."
+   "term": "Analytics pane",
+   "meaning": "The third tab of the Visualizations pane (magnifying glass icon). Adds reference lines, trend lines and forecasts to the selected visual."
   },
   {
-   "term": "Contiguous dates",
-   "meaning": "Dates with no gaps: every single day is present, one row each. Time intelligence needs this in the Date table."
+   "term": "Reference line",
+   "meaning": "A line from the Analytics pane, such as an average, a fixed goal (constant line), minimum or maximum, that gives the data a yardstick."
   },
   {
-   "term": "Financial year (fiscal year)",
-   "meaning": "A company's accounting year, which may not start in January. In India most companies use 1 April to 31 March."
+   "term": "Continuous axis",
+   "meaning": "An axis made from dates or numbers, spaced by their real distance. Needed for trend lines and forecasts. A text axis is categorical: just a list of labels."
   },
   {
-   "term": "Blank (in a time measure)",
-   "meaning": "What a measure shows when there is nothing to compare with, for example last year's sales for 2024, because the data has no 2023."
+   "term": "Small multiples",
+   "meaning": "The same small chart repeated once per category (for example one per Region) side by side, all on the same scale."
+  },
+  {
+   "term": "Decomposition tree",
+   "meaning": "An interactive visual that splits a total step by step (Region, then City, then Store), letting you choose the next split or let AI pick it."
+  },
+  {
+   "term": "Field parameter",
+   "meaning": "A helper table, made with a dialog, that lists measures or columns so a slicer can switch which one a chart shows."
   }
  ],
  "sections": [
   {
-   "title": "Why time intelligence needs the Date table",
-   "minutes": 15,
-   "in_one_line": "Time functions slide your date filter to other dates, and they need one complete, marked calendar to slide along.",
+   "title": "Conditional formatting on a Targets page",
+   "minutes": 25,
+   "in_one_line": "Colour each store's target achievement red, amber or green, and draw bars inside cells, all from a field's dropdown menu.",
    "blocks": [
     {
      "type": "p",
-     "text": "Managers ask about time all the time: **How much have we sold so far this year?** **Is this December better than last December?** **Did sales grow since last month?** DAX has ready-made functions for these. Together they are called **time intelligence**."
+     "text": "Today is about making numbers speak. A manager looking at 12 stores should see the problem stores in one second, without reading every number. **Conditional formatting** does that: the colour changes with the value."
     },
     {
      "type": "p",
-     "text": "Picture the **Date table** from Day 5 as the company's wall calendar. A time function puts its finger on the dates of the current row, then slides: back one year, back one month, or from 1 January up to today. It can only slide along a calendar that has every day and no gaps."
-    },
-    {
-     "type": "table",
-     "head": [
-      "Business question",
-      "Measure you will build",
-      "DAX function"
-     ],
-     "rows": [
-      [
-       "Sales so far this year",
-       "Sales YTD",
-       "TOTALYTD"
-      ],
-      [
-       "Sales so far this month",
-       "Sales MTD",
-       "TOTALMTD"
-      ],
-      [
-       "Same dates last year",
-       "Sales LY",
-       "SAMEPERIODLASTYEAR"
-      ],
-      [
-       "Growth vs last year",
-       "YoY %",
-       "DIVIDE + Sales LY"
-      ],
-      [
-       "Last month's sales",
-       "Sales Prev Month",
-       "DATEADD (-1, MONTH)"
-      ],
-      [
-       "Growth vs last month",
-       "MoM %",
-       "DIVIDE + Sales Prev Month"
-      ],
-      [
-       "Last 3 months together",
-       "Rolling 3M",
-       "DATESINPERIOD (-3, MONTH)"
-      ],
-      [
-       "Last year's YTD, to compare",
-       "Sales LY YTD",
-       "SAMEPERIODLASTYEAR on Sales YTD"
-      ]
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why the marked Date table matters",
-     "text": "1) **Complete calendar.** Time functions expect one row per day with no gaps, covering whole years. Your `CALENDAR(DATE(2024,1,1), DATE(2025,12,31))` table has exactly that: 731 rows. Marking it makes Power BI check this. 2) **Clean jumps.** When a row says Year = 2025 and the measure asks for 2024 dates, the two filters would clash and give blank. Because the Date table is marked as the official calendar (and joined on a real date column), CALCULATE drops the Year and Month filters and keeps only the moved dates. 3) **No hidden copies.** With Auto date/time off (Day 5), there are no hidden date tables competing with yours."
+     "text": "You build it on a new **Targets** page. Targets exist only for 2025, so this page gets a page-level filter for 2025 (the Filters pane from Day 7)."
     },
     {
      "type": "steps",
      "items": [
-      "Open **KettleCo.pbix** from `Documents\\PowerBI-15-days\\`.",
-      "Go to **Table view** (left edge, the grid icon) and click the **Date** table in the **Data** pane on the right.",
-      "On the ribbon, open the **Table tools** tab and click **Mark as date table**.",
-      "If the dialog shows the mark switched **On** with **Date** chosen as the date column, it is already marked: click **Cancel**. If not, switch it on, pick **Date**, and click **OK** (the Day 5 step).",
-      "Go to **Model view** (left edge, three connected boxes). Find the line from **Date** to **Sales**.",
-      "Double-click that line. In **Edit relationship** check: Date[Date] to Sales[OrderDate], **One to many (1:*)**, **Single** direction, **Make this relationship active** ticked. Click **Cancel**.",
-      "Go back to **Report view** (bar chart icon, top of the left edge)."
+      "Open **KettleCo.pbix** from your **Documents\\PowerBI-15-days** folder.",
+      "Click the **+** next to the page tabs at the bottom of the canvas. Double-click the new tab and rename it **Targets**.",
+      "Open the **Filters** pane (the pane nearest the canvas; click its **<<** arrow if it is collapsed).",
+      "In the **Data** pane expand **Calendar** and drag **Year** into **Filters on this page**.",
+      "In that filter card tick **2025**.",
+      "Click an empty spot on the canvas. In the **Visualizations** pane click the **Table** icon (a small grid).",
+      "Drag in, in this order: **Stores[StoreName]**, **Sales[SalesAmount]**, **Targets[Target]** and your Day 8 quick measure **Sales vs target**. Tip: type the name in the search box at the top of the Data pane if you cannot see it.",
+      "Drag the table's bottom edge down until all 12 stores and the Total row show.",
+      "Click the **Sales vs target** column header once or twice until it sorts high to low."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: the Date table has 731 rows (status bar at the bottom-left of Table view), it is marked as a date table, and an active one-to-many line joins Date[Date] to Sales[OrderDate]. Older versions name the dialog **Date table settings**; it does the same thing."
+     "text": "What you should see: 12 store rows. Top: Kettle & Co Park Street 117.57%. Bottom: Kettle & Co Salt Lake 72.54%. Total row: Sum of SalesAmount 2,470,158.10, Sum of Target 2,413,000 and Sales vs target 102.37%. If Sales vs target shows about 186% instead, the 2025 page filter is missing (sales for both years divided by 2025 targets)."
+    },
+    {
+     "type": "p",
+     "text": "Now the colour rule. The question: which stores missed target? Red below 95%, amber from 95% to just under 100%, green at 100% or more."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Visualizations",
+      "Build visual",
+      "Columns well",
+      "Sales vs target (dropdown arrow)",
+      "Conditional formatting",
+      "Background color"
+     ],
+     "note": "Right side of the screen; each field in a well has a small down-arrow at its right end"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Keep the table selected. In the **Visualizations** pane click the **Build visual** icon (the first small icon under the gallery) to see the wells.",
+      "In the **Columns** well, find **Sales vs target** and click the small dropdown arrow at its right end.",
+      "Point to **Conditional formatting** and click **Background color**. A dialog opens.",
+      "Set **Format style** to **Rules**. Leave **Apply to** as **Values only**.",
+      "First rule: **If value** `>=` `0` **Number** **and** `<` `0.95` **Number**, then click the colour box and pick a red.",
+      "Click **+ New rule**: `>=` `0.95` **Number** and `<` `1` **Number**, then pick amber or yellow.",
+      "Click **+ New rule**: `>=` `1` **Number** and `<` `10` **Number**, then pick green.",
+      "Click **OK**."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Conditional formatting dialog (Background color)",
+     "areas": [
+      {
+       "name": "Format style",
+       "where": "top left dropdown",
+       "what": "Gradient (colour scale from low to high), Rules (if-then bands you type) or Field value (colour name stored in a field)"
+      },
+      {
+       "name": "Apply to",
+       "where": "top right dropdown",
+       "what": "Values only, Values and totals, or Total only"
+      },
+      {
+       "name": "What field should we base this on?",
+       "where": "middle",
+       "what": "Which field drives the colour; by default the same field you clicked"
+      },
+      {
+       "name": "Rules list",
+       "where": "centre",
+       "what": "Each line: If value, a comparison, a number, the Percent/Number dropdown, then the colour box"
+      },
+      {
+       "name": "+ New rule",
+       "where": "above the rules",
+       "what": "Adds another band"
+      },
+      {
+       "name": "Reverse order / arrows",
+       "where": "right of the rules",
+       "what": "Change which rule is checked first"
+      },
+      {
+       "name": "OK / Cancel",
+       "where": "bottom right",
+       "what": "OK applies the formatting to the visual"
+      }
+     ]
     },
     {
      "type": "callout",
      "tone": "warn",
-     "title": "Always use the Date table's columns",
-     "text": "From today, put **Date[Year]**, **Date[Month]** and **Date[Date]** in visuals, never Sales[OrderDate]. Time measures read the Date table. If a visual groups by Sales[OrderDate], the measures cannot slide correctly and you get blanks or the same number on every row."
+     "title": "Number, not Percent",
+     "text": "Each rule has a dropdown: **Percent** or **Number**. **Percent** does NOT mean the value's percentage. It means 'percent of the way from the lowest to the highest value in the column'. Your measure stores 102.37% as the number 1.0237, so choose **Number** and type 0.95 for 95% and 1 for 100%. The 10 in the last rule just means 'anything up to 1000%'."
+    },
+    {
+     "type": "check",
+     "text": "What you should see: 7 green rows; 3 amber (Hazratganj 97.48%, Indiranagar 96.00%, Koregaon Park 95.15%); 2 red (Jubilee Hills 92.51%, Salt Lake 72.54%). The Total row stays uncoloured because Apply to is Values only."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "In the **Columns** well, click the dropdown arrow on **Sum of SalesAmount** > **Conditional formatting** > **Data bars**.",
+      "Leave the default positive bar colour and click **OK**.",
+      "Click the dropdown arrow on **Sales vs target** > **Conditional formatting** > **Icons**.",
+      "Set **Format style** to **Rules**. The three default rules split the range by **Percent**; change each to **Number** with limits 0 to 0.95, 0.95 to 1, and 1 to 10.",
+      "Pick an icon style from the **Style** dropdown (for example red, amber, green circles) and click **OK**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a bar inside each SalesAmount cell. Kettle & Co Bandra has the longest bar (336,571.10) and Salt Lake the shortest (117,520.70). Each Sales vs target cell also has a coloured icon that agrees with its background colour."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "The same settings, another way in",
+     "text": "Select the table, click **Format visual** (paintbrush) > **Visual** > **Cell elements**. Choose the column in **Apply settings to**, then switch on **Background color**, **Font color**, **Data bars** or **Icons** and click the **fx** button. To remove formatting, use the field dropdown > **Remove conditional formatting**."
     },
     {
      "type": "callout",
      "tone": "sql",
      "title": "If you know SQL",
-     "text": "In SQL you would write a window function, like `SUM(sales) OVER (PARTITION BY year ORDER BY order_date)`, for YTD, or self-join on `order_date - INTERVAL '1 year'` for last year. DAX time functions hide that plumbing: you name the measure and the calendar column, and they work out the date range for each row."
+     "text": "A Rules format is a CASE expression on the result: `CASE WHEN pct < 0.95 THEN 'red' WHEN pct < 1 THEN 'amber' ELSE 'green' END`, applied to how the cell looks instead of to the data."
     }
    ]
   },
   {
-   "title": "Time matrix, year-to-date and month-to-date",
-   "minutes": 20,
-   "in_one_line": "Build a Year > Month matrix and add running totals that restart every year and every month.",
+   "title": "KPI and gauge",
+   "minutes": 15,
+   "in_one_line": "One headline number against its goal, two ways.",
    "blocks": [
+    {
+     "type": "p",
+     "text": "A **KPI visual** answers 'are we on target right now?' It shows the value for the LAST point on its trend axis (here December 2025), colours it green or red against the goal, and draws the monthly trend faintly behind."
+    },
     {
      "type": "steps",
      "items": [
-      "At the bottom of the canvas, click the **+** next to the page tabs to add a page.",
-      "Double-click the new tab and rename it **Time**. Press Enter.",
-      "In the **Visualizations** pane (right side), click the **Matrix** icon (a small grid with bold headers; hover to see the name).",
-      "From the **Data** pane, expand **Date** and drag **Year** into the **Rows** well, then drag **Month** under it in the same **Rows** well.",
-      "From **_Measures**, drag **Total Sales** into the **Values** well.",
-      "Hover over the matrix. In the small header that appears at its top-right, click the forked-arrow icon **Expand all down one level in the hierarchy**. Months now show under each year.",
-      "Drag the matrix's corner to make it tall and about half the page wide. You will add more columns soon."
+      "Still on **Targets**, click an empty spot on the canvas.",
+      "In the **Visualizations** gallery hover over the icons until the name **KPI** shows (an icon with a small up-arrow and a trend), and click it.",
+      "Drag **Sales[SalesAmount]** into **Value**.",
+      "Drag **Calendar[Month]** into **Trend axis**.",
+      "Drag **Targets[Target]** into **Target**.",
+      "Resize it to a small box beside the table."
      ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a big number of about 254.12K (December 2025 sales of 254,116.50) in green, and a line like **Goal: 253000 (+0.44%)** (wording and number format vary by version). December's target is 253,000, so December beat it by 0.44%. A faint shaded trend of Jan to Dec sits behind the number."
     },
     {
      "type": "callout",
      "tone": "tip",
-     "title": "Can't find the expand icon?",
-     "text": "Right-click any year in the matrix and choose **Expand** > **Entire level**. Some versions also show small **+** / **-** buttons next to each year (Format visual > Visual > **Row headers** > **+/- icons**)."
-    },
-    {
-     "type": "check",
-     "text": "What you should see: rows 2024 and 2025, each with Jan to Dec under it. The 2024 subtotal is 2,022,784.40 and 2025 is 2,470,158.10. Dec 2025 shows 254,116.50. If months show in alphabetical order (Apr, Aug, Dec...), select Date[Month] and set **Column tools** > **Sort by column** > **MonthNo** (Day 5)."
+     "title": "KPI blank or showing January?",
+     "text": "The KPI needs all three wells filled and the 2025 page filter. If it shows January as the latest point, Calendar[Month] is sorting alphabetically: on Day 3 you set **Column tools** > **Sort by column** > **MonthNo** for it; check that is still set. **Format visual** > **Visual** > **Trend axis** and **Target label** control direction (High is good / Low is good), colours and the goal label."
     },
     {
      "type": "p",
-     "text": "**Sales YTD** is a running total from 1 January to the last date in the row. On the March row it adds Jan + Feb + Mar of that year. On 1 January it starts again from zero."
+     "text": "A **gauge** shows the whole year as a dial, like a car speedometer: how far along the arc sales have got, and where the target needle sits."
     },
     {
      "type": "steps",
      "items": [
-      "In the **Data** pane, click the **_Measures** table so the new measure lands there.",
-      "On the **Home** tab, **Calculations** group, click **New measure**. A formula bar opens above the canvas.",
-      "Replace the text with the formula below and press **Enter** (or click the tick).",
-      "With the new measure selected, open the **Measure tools** tab and set **Format** to **Currency** (pick ₹ if your list offers it) with 2 decimals, like Total Sales.",
-      "Drag **Sales YTD** into the matrix **Values** well, under Total Sales."
-     ]
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales YTD = TOTALYTD ( [Total Sales], 'Date'[Date] )"
-    },
-    {
-     "type": "table",
-     "head": [
-      "Part",
-      "Plain meaning"
-     ],
-     "rows": [
-      [
-       "TOTALYTD ( ... )",
-       "Add up the measure from 1 January to the current date."
-      ],
-      [
-       "[Total Sales]",
-       "What to add up: your base measure from Day 8."
-      ],
-      [
-       "'Date'[Date]",
-       "Which calendar to walk along: the date column of your marked Date table. Quotes are needed because Date is also a DAX word."
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "text": "Behind the scenes TOTALYTD is a shortcut for CALCULATE (Day 9) with a list of dates. DATESYTD returns every date from 1 January up to the last date in the current filter. Both lines below give the same answer."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales YTD (long form) = CALCULATE ( [Total Sales], DATESYTD ( 'Date'[Date] ) )"
-    },
-    {
-     "type": "check",
-     "text": "What you should see in the Sales YTD column: Jan 2025 = 236,952.60 (same as the month), Jun 2025 = 1,116,662.60, Dec 2025 = 2,470,158.10 (the whole year). Jun 2024 = 883,301.20. You do not need to keep the long-form measure; delete it if you created it (right-click > **Delete from model**)."
-    },
-    {
-     "type": "p",
-     "text": "**Sales MTD** works the same way but restarts on the 1st of every month. On a month row it simply equals that month's sales. It becomes useful when you look at single days, for example 'sales so far this month' on a daily chart."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales MTD = TOTALMTD ( [Total Sales], 'Date'[Date] )"
-    },
-    {
-     "type": "check",
-     "text": "What you should see after adding Sales MTD (format it as Currency): each month row equals Total Sales for that month. On the 2025 subtotal row it shows 254,116.50, which is December. On a subtotal the 'current date' is the last date of that row, 31 December, so MTD means 'December so far'."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "The total rows of time measures look odd, and that is correct",
-     "text": "The grand **Total** of Sales YTD is 2,470,158.10, not 4.49M. The grand total covers both years, its last date is 31 Dec 2025, and YTD from 1 Jan 2025 to 31 Dec 2025 is the 2025 figure. Time measures answer 'as of the last date in this row', so read totals with that in mind. **Home** > **Quick measure** can also generate time measures for you, but writing them yourself is what makes you fluent."
-    }
-   ]
-  },
-  {
-   "title": "Last year and YoY %",
-   "minutes": 20,
-   "in_one_line": "Shift the dates back one year to get last year's number, then compare.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "**SAMEPERIODLASTYEAR** takes whatever dates are in the current row and moves each one back exactly one year. Dec 2025 becomes Dec 2024; the whole of 2025 becomes the whole of 2024. You wrap it in CALCULATE so [Total Sales] is calculated on those moved dates."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Click **_Measures** in the Data pane, then **Home** > **New measure**.",
-      "Type the Sales LY formula and press Enter.",
-      "Set **Measure tools** > **Format** to **Currency**.",
-      "Drag **Sales LY** into the matrix **Values** well."
+      "Click an empty spot and choose the **Gauge** icon (a half circle).",
+      "Drag **Sales[SalesAmount]** into **Value** and **Targets[Target]** into **Target value**.",
+      "Click **Format visual** (paintbrush) > **Visual** > expand **Gauge axis**. Type `0` in **Min** and `3000000` in **Max**.",
+      "Optional: **Format visual** > **General** > **Title**, and type **2025 sales vs target** in **Text**."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: Dec 2025 Sales LY = 219,386.50, which is exactly the Total Sales of the Dec 2024 row higher up the matrix. The 2025 subtotal shows 2,022,784.40 (all of 2024). Every 2024 row is **blank**, because the data has no 2023 to look back to. Blank is correct, not an error."
+     "text": "What you should see: the arc filled to 2.47M, a thin target line at 2.41M (2,413,000), and the scale running from 0 to 3M. Without a Max, Power BI picks the end of the arc itself, which can make a good result look tiny or huge."
     },
     {
      "type": "callout",
      "tone": "why",
-     "title": "Here is the marked Date table at work",
-     "text": "The Dec 2025 row filters Year = 2025 and Month = Dec. SAMEPERIODLASTYEAR asks for dates in December 2024. If Power BI kept 'Year = 2025' as well, no date could be in both 2025 and 2024, so the answer would be blank. Because Date is the marked calendar, CALCULATE removes the other Date filters and keeps only the shifted dates."
-    },
-    {
-     "type": "p",
-     "text": "Now the growth percentage. Use VAR / RETURN from Day 9 so each piece has a readable name. DIVIDE returns blank instead of an error when last year is blank, so 2024 rows stay empty."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "YoY % =\nVAR CurrentSales = [Total Sales]\nVAR LastYearSales = [Sales LY]\nRETURN\n    DIVIDE ( CurrentSales - LastYearSales, LastYearSales )"
-    },
+     "title": "Card, KPI or gauge?",
+     "text": "Use a **card** for a plain number, a **KPI** when you also care about the latest period versus its goal and the trend, and a **gauge** for progress toward one target. Gauges take a lot of space for one number, so use them sparingly (more on layout on Day 13)."
+    }
+   ]
+  },
+  {
+   "title": "Combo chart, waterfall and the Tooltips well",
+   "minutes": 20,
+   "in_one_line": "Show two different scales in one chart, show how the year adds up, and put extra numbers in the hover box.",
+   "blocks": [
     {
      "type": "steps",
      "items": [
-      "Create **YoY %** with the formula above (Home > New measure, with _Measures selected).",
-      "In **Measure tools**, click the **%** button (or set Format to **Percentage**) and set decimals to **2**.",
-      "Drag **YoY %** into the matrix Values."
+      "Add a page with **+** and rename it **Analysis**.",
+      "In the **Filters** pane drag **Calendar[Year]** into **Filters on this page** and tick **2025**.",
+      "Click the canvas. In **Visualizations** click **Line and clustered column chart** (columns with a line drawn over them).",
+      "Drag **Calendar[Month]** into **X-axis**.",
+      "Drag **Sales[SalesAmount]** into **Column y-axis**.",
+      "Drag your Day 8 quick measure **Profit margin** into **Line y-axis**."
      ]
     },
     {
      "type": "check",
-     "text": "What you should see: the 2025 subtotal YoY % = 22.12% (2,470,158.10 vs 2,022,784.40). Dec 2025 = 15.83% (254,116.50 vs 219,386.50). All 2024 rows are blank."
+     "text": "What you should see: 12 columns with December the tallest (254.12K), plus a line for margin with its own scale on the right side (the secondary axis). Margin stays between about 72% and 73%: highest in July (72.98%), lowest in September (72.13%)."
     },
     {
-     "type": "p",
-     "text": "To compare 'this year so far' against 'last year at the same point', apply the same one-year shift to Sales YTD. A measure can wrap another measure, so this is a one-liner."
+     "type": "callout",
+     "tone": "tip",
+     "title": "Margin line looks flat?",
+     "text": "If the right-hand axis starts at 0%, a 1-point wiggle looks flat. In **Format visual** > **Visual**, open **Secondary y-axis** (in some versions it sits inside the **Y-axis** card) and set **Range** Minimum `0.7` and Maximum `0.75`. Type decimals because 72% is stored as 0.72."
     },
     {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales LY YTD = CALCULATE ( [Sales YTD], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
+     "type": "steps",
+     "items": [
+      "Keep the combo chart selected. In **Build visual** scroll down to the **Tooltips** well, below the axes wells.",
+      "Drag **Sales[OrderID]** into **Tooltips**. Click its dropdown arrow and choose **Count (Distinct)**.",
+      "Drag **Sales[Profit]** into **Tooltips** (it shows as **Sum of Profit**).",
+      "Hover over the December column."
+     ]
     },
     {
      "type": "check",
-     "text": "What you should see after adding Sales LY YTD (Currency format): Jun 2025 = 883,301.20, which matches Sales YTD on the Jun 2024 row. So by the end of June 2025, Kettle & Co was at 1,116,662.60 vs 883,301.20 a year earlier, about 26% ahead. Dec 2025 = 2,022,784.40."
+     "text": "What you should see in the hover box: Month Dec, Sum of SalesAmount 254,116.50, Profit margin 72.89%, Count of OrderID 866 and Sum of Profit 185,216.50. The Tooltips well adds numbers to the hover without cluttering the chart. Tomorrow you build a whole report page as a tooltip."
+    },
+    {
+     "type": "p",
+     "text": "Next, a **waterfall** chart. It shows how a total is built up (or knocked down) step by step, like a bank statement: each bar starts where the previous one ended."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click an empty spot on **Analysis** and choose **Waterfall chart** (bars floating up and down).",
+      "Drag **Calendar[Quarter]** into **Category**.",
+      "Drag **Sales[SalesAmount]** into **Y-axis**.",
+      "If the quarters are not in Q1 to Q4 order, hover the chart, click **More options (...)** > **Sort axis** > **Quarter**, then **Sort ascending**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: four rising bars, Q1 604.23K, Q2 512.43K, Q3 648.08K, Q4 705.41K, each starting where the last one ended, then a **Total** bar at 2.47M (2,470,158.10)."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "The Breakdown well",
+     "text": "A waterfall shines when it explains a CHANGE, such as last year to this year or budget to actual; decreases step down in a different colour. Its **Breakdown** well splits each step further, for example by **Products[Category]**, showing which categories pushed the total up or down between one quarter and the next. Try it after the lesson; the chart gets busy, so keep **Format visual** > **Breakdown** > **Max breakdowns** small."
+    }
+   ]
+  },
+  {
+   "title": "Analytics pane and small multiples",
+   "minutes": 20,
+   "in_one_line": "Add yardstick lines and a forecast without any formulas, then repeat one chart per region.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The **Analytics** pane is the third small icon under the visual gallery. It adds lines that give a chart a yardstick: an average, a goal, a trend. It only lists what the selected visual type supports."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "On **Analysis**, click an empty spot and add a **Line chart** with **Calendar[Month]** on **X-axis** and **Sales[SalesAmount]** on **Y-axis**.",
+      "With the line chart selected, click the **Analytics** icon (a magnifying glass over a chart) under the visual gallery.",
+      "Expand **Average line**, click **+ Add line**, and switch its **Data label** on.",
+      "Expand **Constant line** (for the Y-axis), click **+ Add line**, type `200000` in **Value**, give it another colour and switch its **Data label** on.",
+      "Optional: add a **Max line** and a **Min line** the same way."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Analytics pane (line chart selected)",
+     "areas": [
+      {
+       "name": "Constant line",
+       "where": "top",
+       "what": "A fixed value you type, such as a goal; X-axis and Y-axis versions"
+      },
+      {
+       "name": "Min line / Max line",
+       "where": "middle",
+       "what": "Lines at the lowest and highest point"
+      },
+      {
+       "name": "Average line / Median line",
+       "where": "middle",
+       "what": "Lines at the average or median of the series"
+      },
+      {
+       "name": "Percentile line",
+       "where": "middle",
+       "what": "A line at, say, the 90th percentile"
+      },
+      {
+       "name": "Trend line",
+       "where": "lower",
+       "what": "A straight best-fit line; only listed when the X-axis is continuous (dates or numbers)"
+      },
+      {
+       "name": "Forecast",
+       "where": "lower",
+       "what": "Predicted future points with a shaded range; line charts with a continuous date axis only"
+      },
+      {
+       "name": "Find anomalies / Error bars",
+       "where": "bottom (newer builds)",
+       "what": "Flags unusual points, or draws upper and lower bounds"
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: an average line at about 205.85K (2,470,158.10 / 12) and a constant line at 200K. Five months sit below 200K: Feb, Mar, Apr, May and Jun. If you added them, the max line touches December (254.12K) and the min line May (162.38K)."
+    },
+    {
+     "type": "p",
+     "text": "Calendar[Month] is text, so this axis is **categorical** (a list of labels) and Power BI hides **Trend line** and **Forecast**. A date column gives a **continuous** axis, which unlocks them."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Select the line chart and press **Ctrl+C**, then **Ctrl+V** to make a copy. Drag the copy below the original.",
+      "In the copy's **X-axis** well, click the **X** on **Month** to remove it, then drag **Calendar[Date]** in.",
+      "Click **Format visual** > **Visual** > **X-axis** and check **Type** is **Continuous**.",
+      "Click the **Analytics** icon. Expand **Trend line** and switch it on.",
+      "Expand **Forecast**, click **+ Add line**, set **Forecast length** to `1` with units **Months** (or `30` **Points** if your version only offers points), and click **Apply** if a button shows."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: a spiky daily line for 2025 (one point per day, average about 6.77K a day), a straight dashed trend line sloping gently upwards from left to right, and a forecast extending into January 2026 with a grey shaded band around it."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "What the forecast band means",
+     "text": "Power BI uses a statistical method (exponential smoothing) on the past points. The shaded band is the confidence interval: the range where the real value will probably fall. Treat it as a rough guide, not a promise; the more irregular the data, the wider the band."
+    },
+    {
+     "type": "p",
+     "text": "**Small multiples** repeat one chart for each value of a field, all on the same scale, so you can compare shapes at a glance."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Click an empty spot and add a **Clustered column chart**.",
+      "Drag **Calendar[Month]** into **X-axis** and **Sales[SalesAmount]** into **Y-axis**.",
+      "Drag **Stores[Region]** into the **Small multiples** well.",
+      "Open **Format visual** > **Visual** > **Small multiples** (some versions call it **Grid layout**) and set **Rows** to 2 and **Columns** to 2."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: four mini column charts titled East, North, South and West, sharing one Y-axis scale. East's bars are clearly the shortest (324,442.90 for the year); South and West are the tallest (790,957.10 and 722,196.40)."
+    },
+    {
+     "type": "callout",
+     "tone": "why",
+     "title": "Why the same scale matters",
+     "text": "Four separate charts would each pick their own scale, so East would look as big as South. Small multiples share the axis, which keeps the comparison honest."
+    }
+   ]
+  },
+  {
+   "title": "Decomposition tree and key influencers",
+   "minutes": 10,
+   "in_one_line": "Let a viewer break a total down level by level, and peek at Power BI's AI visuals.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A **decomposition tree** splits one total into parts, then splits a part again, choosing the next split as you go. Like opening a bill and asking 'which region? which city? which store?'"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Add a page and rename it **Explore**. Add a page filter **Calendar[Year]** = **2025**, as before.",
+      "Click the canvas and choose **Decomposition tree** (an icon like a branching tree). Make it wide.",
+      "Drag **Sales[SalesAmount]** into **Analyze**.",
+      "Drag these into **Explain by**: **Stores[Region]**, **Stores[City]**, **Stores[StoreName]**, **Products[Category]**, **Sales[Channel]**.",
+      "On the canvas, click the **+** just right of the **SalesAmount** bubble and choose **Region**.",
+      "Click **+** next to **South** and choose **City**.",
+      "Click **+** next to **Bengaluru** and choose **StoreName**."
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: SalesAmount 2.47M splits into South 790.96K, West 722.20K, North 632.56K and East 324.44K. South splits into Bengaluru 422.94K, Chennai 198.73K and Hyderabad 169.29K. Bengaluru splits into Indiranagar 296.65K and HSR Layout 126.29K."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "AI splits and undoing a level",
+     "text": "In the **+** menu you also see **High value** and **Low value** with a light-bulb icon. Pick one and Power BI chooses the field that leads to the highest (or lowest) number at that point. To remove a level, click the **x** at the top of that column of bubbles."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Optional: Key influencers",
+     "text": "The **Key influencers** visual (icon with a light bulb and bars) asks 'what makes this number go up?' Put a field in **Analyze** and candidate fields in **Explain by**, and it lists the factors with the biggest effect. It is statistics, not proof, and it is picky about data shape. Explore it in your own time if curious; it is not needed for the rest of the course."
+    }
+   ]
+  },
+  {
+   "title": "Field parameter: let viewers switch the metric",
+   "minutes": 15,
+   "in_one_line": "Build one chart that shows margin, target achievement or growth, chosen from a slicer, using only a dialog.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A **field parameter** is a small helper table that lists fields. A slicer on it lets the viewer choose which field a chart uses. You make it with a dialog; Power BI writes everything behind the scenes."
+    },
+    {
+     "type": "p",
+     "text": "You will make a **Metric** switcher with three of your quick measures that are all percentages: **Profit margin** (Day 8), **Sales vs target** (Day 8) and **Sales YoY%** (Day 9). If you named them differently, pick yours."
+    },
+    {
+     "type": "ui",
+     "path": [
+      "Modeling",
+      "New parameter",
+      "Fields"
+     ],
+     "note": "Top ribbon, Modeling tab, the New parameter button has a small dropdown arrow"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Stay on the **Explore** page. Click the **Modeling** tab, then **New parameter** > **Fields**.",
+      "In **Parameter name** type `Metric`.",
+      "In the field list on the right, use its search box or expand the tables, and tick **Profit margin**, **Sales vs target** and **Sales YoY%** in that order.",
+      "Keep **Add slicer to this page** ticked and click **Create**.",
+      "A slicer appears on the page and a new table **Metric** appears in the Data pane. Select the slicer, open **Format visual** > **Visual** > **Slicer settings** > **Selection** and switch **Single select** on.",
+      "Click an empty spot, add a **Clustered column chart**, drag **Stores[Region]** to **X-axis** and the **Metric** field (inside the **Metric** table) to **Y-axis**.",
+      "Click each option in the slicer and watch the chart."
+     ]
+    },
+    {
+     "type": "screen",
+     "label": "Parameters dialog (Fields)",
+     "areas": [
+      {
+       "name": "Parameter name",
+       "where": "top",
+       "what": "The name of the new table and slicer, here Metric"
+      },
+      {
+       "name": "Add and reorder fields",
+       "where": "left",
+       "what": "The fields you ticked, in slicer order; drag to reorder, double-click to rename the label viewers see"
+      },
+      {
+       "name": "Fields list",
+       "where": "right",
+       "what": "Every table with its columns and measures; tick to add; search box at the top"
+      },
+      {
+       "name": "Add slicer to this page",
+       "where": "bottom left",
+       "what": "Creates the slicer for you"
+      },
+      {
+       "name": "Create / Cancel",
+       "where": "bottom right",
+       "what": "Create builds the Metric table"
+      }
+     ]
+    },
+    {
+     "type": "check",
+     "text": "What you should see: Profit margin: all four regions near 72.6% (West highest at 72.70%). Sales vs target: West 105.74%, North 104.73%, South 100.38%, East 95.99%. Sales YoY%: East 49.57% (its Salt Lake store opened mid-2024, so 2024 was small), West 21.70%, North 19.97%, South 15.43%. The axis title changes with the choice."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "You can read the formula bar, but never need to type in it",
+     "text": "Click the **Metric** table in the Data pane: a formula appears in the bar above the canvas. Power BI wrote it from your dialog choices. Each line is: the label in the slicer, the field it points to, and its order. To change the list later, the simplest route is to delete the Metric table (right-click > **Delete from model**) and run the dialog again."
+    },
+    {
+     "type": "callout",
+     "tone": "tip",
+     "title": "Nothing selected shows everything",
+     "text": "With no slicer item selected the chart shows all three metrics side by side, which is why you turned on **Single select**. Field parameters can also hold columns, for example Region, Category and Channel, to switch what a chart is broken down by; you will try that in the exercise."
     },
     {
      "type": "callout",
      "tone": "warn",
-     "title": "Ignore the grand Total row for YoY %",
-     "text": "The grand Total row covers both years, but Sales LY there can only find 2024 data. So its YoY % compares two years of sales with one year and looks hugely positive. Always read YoY % per year or month, or use a Year slicer."
-    },
-    {
-     "type": "callout",
-     "tone": "sql",
-     "title": "If you know SQL",
-     "text": "Sales LY is like a LEFT JOIN of each month to the row where `month = this_month - INTERVAL '1 year'`. The blank 2024 rows are the NULLs you would get when no matching 2023 row exists."
-    }
-   ]
-  },
-  {
-   "title": "Previous month, MoM % and rolling 3 months",
-   "minutes": 20,
-   "in_one_line": "DATEADD shifts by any amount; DATESINPERIOD builds a sliding window.",
-   "blocks": [
-    {
-     "type": "p",
-     "text": "**DATEADD** is the general date-shift tool. You give it the calendar column, how many steps to move (negative means back) and the step size: DAY, MONTH, QUARTER or YEAR. `DATEADD ( 'Date'[Date], -1, MONTH )` means 'the same dates, one month earlier'."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Sales Prev Month = CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )"
+     "title": "No Fields option under New parameter?",
+     "text": "In older versions field parameters are a preview feature. Turn it on at **File** > **Options and settings** > **Options** > **GLOBAL** > **Preview features** > **Field parameters**, click **OK** and restart Power BI Desktop."
     },
     {
      "type": "steps",
      "items": [
-      "Create **Sales Prev Month** in _Measures and format it as **Currency**.",
-      "Drag it into the matrix Values."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Dec 2025 Sales Prev Month = 236,574.30 (November 2025). Jan 2025 = 219,386.50: it correctly crosses the year boundary into Dec 2024. Jan 2024 is blank (no Dec 2023)."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "MoM % = DIVIDE ( [Total Sales] - [Sales Prev Month], [Sales Prev Month] )"
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Create **MoM %**, set Format to **Percentage** with 2 decimals.",
-      "Drag it into the matrix Values."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Dec 2025 MoM % = 7.42% (254,116.50 vs 236,574.30). Feb 2025 is negative, shown with a minus sign, because February 2025 sold less than January."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Two ways to say 'last year'",
-     "text": "`DATEADD ( 'Date'[Date], -1, YEAR )` gives the same result as SAMEPERIODLASTYEAR here. SAMEPERIODLASTYEAR is simply easier to read."
-    },
-    {
-     "type": "p",
-     "text": "**Rolling 3M** adds up the last three months ending at the current row. **DATESINPERIOD** returns a block of dates: start from an end date and go back a number of steps. MAX ( 'Date'[Date] ) is the last date visible in the row, so for the Dec 2025 row it is 31 Dec 2025, and the window is 1 Oct to 31 Dec 2025."
-    },
-    {
-     "type": "code",
-     "lang": "dax",
-     "code": "Rolling 3M =\nCALCULATE (\n    [Total Sales],\n    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )\n)"
-    },
-    {
-     "type": "table",
-     "head": [
-      "Argument",
-      "Value here",
-      "Plain meaning"
-     ],
-     "rows": [
-      [
-       "Dates",
-       "'Date'[Date]",
-       "The calendar to pick dates from"
-      ],
-      [
-       "Start date",
-       "MAX ( 'Date'[Date] )",
-       "The last day in the current row"
-      ],
-      [
-       "Number of intervals",
-       "-3",
-       "Go back three steps"
-      ],
-      [
-       "Interval",
-       "MONTH",
-       "Each step is one month"
-      ]
-     ]
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Create **Rolling 3M** in _Measures (Currency format) and add it to the matrix.",
-      "Click an empty spot on the canvas. In **Visualizations**, click the **Slicer** icon and drag **Date[Year]** into its **Field** well.",
-      "Tick **2025** in the slicer."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see: Dec 2025 Rolling 3M = 705,411.30 (Oct 214,720.50 + Nov 236,574.30 + Dec 254,116.50). Now look at Jan 2025: 653,697.60. That is Nov 2024 + Dec 2024 + Jan 2025. The slicer says 2025, yet the window reaches back into 2024, because the time function replaces the Year filter with its own dates (marked Date table again). Untick the slicer: Jan 2024 shows only 186,482.50 because there is nothing before it."
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Why rolling totals matter",
-     "text": "Single months jump around (festivals, holidays, a store opening). A rolling 3-month line is smoother, so managers see the real direction. Change -3 to -12 and you have a rolling 12-month total, a common board-report number."
-    }
-   ]
-  },
-  {
-   "title": "Put the time measures on the page",
-   "minutes": 15,
-   "in_one_line": "A this-year vs last-year line chart and three headline cards.",
-   "blocks": [
-    {
-     "type": "steps",
-     "items": [
-      "Keep the **Year** slicer set to **2025**.",
-      "Click an empty spot. In **Visualizations**, click **Line chart**.",
-      "Drag **Date[Month]** into **X-axis**.",
-      "Drag **Total Sales** and then **Sales LY** into **Y-axis**. You get two lines.",
-      "Select the chart, open **Format visual** (paintbrush) > **General** > **Title**, and type **Sales 2025 vs 2024**.",
-      "Click an empty spot and add a **Card** visual with **Sales YTD**. Add two more cards: **YoY %** and **Rolling 3M**.",
-      "Arrange: cards in a row at the top, matrix on the left, line chart on the right. Use **Format** tab > **Align** if needed (Day 6)."
-     ]
-    },
-    {
-     "type": "check",
-     "text": "What you should see with 2025 selected: Sales YTD card 2.47M, YoY % card 22.12%, Rolling 3M card 705.41K. On the line chart the 2025 line sits above the 2024 line in every month; December ends at about 254K vs 219K. Remember 1M = 10 lakh, so 2.47M is about 24.7 lakh rupees."
-    },
-    {
-     "type": "callout",
-     "tone": "tip",
-     "title": "Card says something different?",
-     "text": "A card has no month of its own, so it uses everything the slicer allows: all of 2025, last date 31 Dec 2025. Select 2024 in the slicer and YoY % goes blank, Sales YTD shows 2.02M. That is the same 'as of the last date' rule you saw on total rows."
-    },
-    {
-     "type": "list",
-     "items": [
-      "Every time measure today uses [Total Sales]. Change Total Sales once and all eight update.",
-      "Every time measure uses 'Date'[Date]. That one column of the marked Date table is the heart of time intelligence.",
-      "Swap [Total Sales] for [Total Profit] or [Orders] and the same patterns give Profit YTD, Orders LY and so on."
-     ]
-    },
-    {
-     "type": "callout",
-     "tone": "why",
-     "title": "Where this goes next",
-     "text": "Tomorrow (Day 11) you use these measures in a KPI visual, a waterfall of growth vs last year, and conditional formatting. On Day 15 you will rebuild them from memory in the capstone, so the patterns are worth learning by heart."
-    },
-    {
-     "type": "steps",
-     "items": [
-      "Press **Ctrl+S** to save KettleCo.pbix."
+      "Press **Ctrl+S** to save."
      ]
     }
    ]
   }
  ],
  "exercise": {
-  "title": "Your own time measures",
-  "brief": "Use the same patterns on other measures and on India's financial year. Add each new measure to the Time page matrix (clear the Year slicer first) and check the numbers.",
+  "title": "Polish on your own",
+  "brief": "Repeat today's techniques on other fields with less guidance. Save when done.",
   "tasks": [
-   "Create **Sales QTD** with TOTALQTD ( [Total Sales], 'Date'[Date] ) and add it to the matrix.",
-   "Create **Profit YTD** using TOTALYTD on [Total Profit].",
-   "Create **Orders LY** using CALCULATE on [Orders] with SAMEPERIODLASTYEAR, formatted as a whole number.",
-   "Create **Sales FYTD** for the Indian financial year (April to March): TOTALYTD ( [Total Sales], 'Date'[Date], \"3-31\" ). The third argument is the year-end date (month-day).",
-   "Duplicate the line chart (Ctrl+C, Ctrl+V) and change it to show **Sales YTD** and **Sales LY YTD** by Date[Month], with the slicer on 2025."
+   "On the **Targets** table, add **Sales[OrderID]** as a column, set it to **Count (Distinct)**, and give it data bars.",
+   "On the **Analysis** monthly line chart, add a **Median line** with a data label and compare it with the Average line.",
+   "Copy the waterfall (Ctrl+C, Ctrl+V) and change its **Category** to **Products[Category]**.",
+   "On **Explore**, make a second field parameter called `Breakdown` with the columns **Stores[Region]**, **Products[Category]** and **Sales[Channel]**. Add a clustered bar chart with the **Breakdown** field on **Y-axis** and **Sales[SalesAmount]** on **X-axis**, and set the new slicer to Single select.",
+   "On the **Targets** page, change the **Sales vs target** background colour from Rules to **Gradient** (lowest red, highest green) and compare the look. Undo with **Ctrl+Z** if you prefer the rules."
   ],
   "expected": [
-   "Sales QTD: Jun 2025 = 512,428.60 (Apr+May+Jun 2025); Dec 2025 = 705,411.30, the same as Rolling 3M that month, because Q4 is Oct to Dec.",
-   "Profit YTD on the Dec 2025 row = 1,794,539.10 (the full 2025 profit).",
-   "Orders LY on the 2025 subtotal row = 7,060 (distinct orders in 2024); 2024 rows blank.",
-   "Sales FYTD: Mar 2025 = 2,126,680.00 (Apr 2024 to Mar 2025), and it restarts in April. Dec 2025 = 1,865,924.10 (Apr to Dec 2025). If \"3-31\" gives an error in your regional settings, try \"31-3\".",
-   "Two rising lines that never go down; at December 2025 the YTD line ends at about 2.47M and the LY YTD line at about 2.02M."
+   "Count of OrderID bars: Connaught Place (1,083) and Bandra (1,076) longest; Hazratganj (392) shortest. Total 8,231.",
+   "Median line at about 213.54K, a little above the 205.85K average, because a few weak months (Apr, May) pull the average down.",
+   "Five rising bars by category, largest step Coffee (1,066,283), total still 2.47M.",
+   "Breakdown = Category: Coffee longest (1,066,283), Merchandise shortest (94,880.60). Breakdown = Channel: Dine-in 1,211,756.30, Takeaway 763,685.70, Delivery 494,716.10.",
+   "With Gradient the colours shade smoothly; Salt Lake is the reddest cell and Park Street the greenest, but there is no clear 'below 95%' cut-off, which is why rules suit targets better."
   ]
  },
  "quiz": [
   {
-   "q": "What does Sales YTD show on the Jun 2025 row?",
+   "q": "Your measure shows 102.37%. In a colour rule using the Number option, what do you type for 'below 100%'?",
    "options": [
-    "June 2025 sales only",
-    "Sales from 1 Jan 2025 to 30 Jun 2025",
-    "Sales from Jun 2024 to Jun 2025",
-    "All sales up to June in both years"
+    "< 100",
+    "< 1",
+    "< 100%",
+    "< 0.1"
    ],
    "answer": 1,
-   "why": "Year-to-date runs from 1 January of that row's year up to the last date in the row: 1,116,662.60."
+   "why": "The measure stores the value as 1.0237, so 100% is the number 1. The Percent option means percent of the column's range, not the value itself."
   },
   {
-   "q": "Why are all 2024 rows blank in Sales LY?",
+   "q": "Where do you open conditional formatting for a column in a table, using only the mouse?",
    "options": [
-    "The formula is wrong",
-    "The Date table is not marked",
-    "There is no 2023 data to look back to",
-    "SAMEPERIODLASTYEAR only works on 2025"
+    "Home > Enter data",
+    "The dropdown arrow on the field in the Columns well > Conditional formatting",
+    "Modeling > New column",
+    "View > Themes"
+   ],
+   "answer": 1,
+   "why": "Each field in a well has a dropdown arrow; Conditional formatting lists Background color, Font color, Data bars, Icons and Web URL."
+  },
+  {
+   "q": "What does a KPI visual show as its big number?",
+   "options": [
+    "The total for all dates",
+    "The average of the trend axis",
+    "The value at the last point of the trend axis",
+    "The target"
    ],
    "answer": 2,
-   "why": "Last year of 2024 is 2023, and the data starts on 1 Jan 2024. Blank is the honest answer."
+   "why": "The KPI shows the latest period on the trend axis (December 2025 here) compared with its goal."
   },
   {
-   "q": "Which column should every time intelligence function point at?",
+   "q": "Why put Profit margin on the Line y-axis of a combo chart instead of next to SalesAmount in the columns?",
    "options": [
-    "Sales[OrderDate]",
-    "'Date'[Date]",
-    "'Date'[Month]",
-    "Targets[Month]"
+    "Lines are prettier",
+    "Margin is around 0.73 while sales are in lakhs, so it needs its own (secondary) scale",
+    "Columns cannot show percentages",
+    "Combo charts need two measures"
    ],
    "answer": 1,
-   "why": "The date column of the marked Date table is the complete calendar the functions slide along."
+   "why": "On the same scale as lakhs of rupees, a value of 0.73 would be a flat line at zero; the secondary axis gives it its own scale."
   },
   {
-   "q": "In `DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )`, what does MAX ( 'Date'[Date] ) give on the Dec 2025 row?",
+   "q": "Why might Trend line and Forecast be missing from the Analytics pane?",
    "options": [
-    "1 Dec 2025",
-    "31 Dec 2025",
-    "The latest date in the whole table",
-    "Today's date"
+    "Your licence is Free",
+    "The X-axis is text (categorical) instead of dates or numbers",
+    "The chart has a title",
+    "They only work on pie charts"
    ],
    "answer": 1,
-   "why": "MAX returns the last date visible in the current row's filter, which for December 2025 is 31 Dec 2025."
+   "why": "Trend line and Forecast need a continuous axis, such as Calendar[Date]."
   },
   {
-   "q": "With the Year slicer on 2025, Rolling 3M for Jan 2025 includes Nov and Dec 2024. Why?",
+   "q": "What is the main benefit of small multiples?",
    "options": [
-    "A bug in Power BI",
-    "The time function replaces the Year filter with its own date range, which the marked Date table allows",
-    "The slicer is not connected",
-    "Rolling 3M ignores all filters"
+    "They load faster",
+    "Each mini chart has its own scale",
+    "The same chart repeats per category on a shared scale, so shapes compare fairly",
+    "They replace slicers"
+   ],
+   "answer": 2,
+   "why": "A shared axis keeps the comparison honest: East looks smaller because it is smaller."
+  },
+  {
+   "q": "How do you create a field parameter in this course?",
+   "options": [
+    "Type a formula in the formula bar",
+    "Modeling > New parameter > Fields, tick the fields, Create",
+    "Insert > Buttons > Navigator",
+    "Right-click a page tab > Duplicate"
    ],
    "answer": 1,
-   "why": "Time functions put a filter on 'Date'[Date]; on a marked date table CALCULATE then removes other Date filters such as Year."
-  },
-  {
-   "q": "Why use DIVIDE in YoY % instead of the / operator?",
-   "options": [
-    "DIVIDE is faster to type",
-    "DIVIDE returns blank instead of an error when last year is blank or zero",
-    "The / operator does not exist in DAX",
-    "DIVIDE formats the result as a percentage"
-   ],
-   "answer": 1,
-   "why": "DIVIDE handles division by blank or zero safely, so 2024 rows stay empty instead of showing errors."
-  },
-  {
-   "q": "Which measure gives last month's sales?",
-   "options": [
-    "CALCULATE ( [Total Sales], DATEADD ( 'Date'[Date], -1, MONTH ) )",
-    "TOTALMTD ( [Total Sales], 'Date'[Date] )",
-    "CALCULATE ( [Total Sales], 'Date'[MonthNo] - 1 )",
-    "SAMEPERIODLASTYEAR ( [Total Sales] )"
-   ],
-   "answer": 0,
-   "why": "DATEADD with -1 and MONTH shifts the current dates back one month; CALCULATE evaluates Total Sales there."
+   "why": "The Fields dialog builds the helper table and slicer for you; the formula it writes is only for reading."
   }
  ],
  "if_stuck": [
   {
-   "problem": "My time measures show blank, or the same number on every row.",
-   "fix": "Check the matrix uses Date[Year] and Date[Month], not Sales[OrderDate]. Then in Model view check the Date[Date] to Sales[OrderDate] line exists and is active (solid line, not dotted)."
+   "problem": "My colour rule paints every row the same colour.",
+   "fix": "Open the rule again (field dropdown > Conditional formatting > Background color) and change each dropdown from **Percent** to **Number**, and type decimals (0.95, 1) instead of 95 or 100."
   },
   {
-   "problem": "I get an error about contiguous dates or a date column.",
-   "fix": "You probably pointed the function at Sales[OrderDate]. Change it to 'Date'[Date], the column of your marked Date table."
+   "problem": "I can't find Conditional formatting in the field dropdown.",
+   "fix": "It appears for values in a **Table** or **Matrix**, for fields in the **Columns** or **Values** well. For charts, use **Format visual** > **Visual** > **Columns** (or **Bars**) > **Colors** and the **fx** button."
   },
   {
-   "problem": "YoY % shows 0.22 instead of 22.12%.",
-   "fix": "Select the measure in the Data pane, then on Measure tools click the % button or set Format to Percentage with 2 decimals."
+   "problem": "Sales vs target shows about 186% or the KPI is blank.",
+   "fix": "The page needs the filter **Calendar[Year]** = **2025** in **Filters on this page**, because targets exist only for 2025. Also check all three KPI wells are filled."
   },
   {
-   "problem": "My new measure ended up in the Sales table.",
-   "fix": "Select the measure, then on Measure tools change **Home table** to **_Measures**. Next time click _Measures in the Data pane before New measure."
+   "problem": "New parameter has no Fields option.",
+   "fix": "Turn on the preview feature: **File** > **Options and settings** > **Options** > **GLOBAL** > **Preview features** > **Field parameters**, then restart Power BI Desktop."
   },
   {
-   "problem": "Months appear as Apr, Aug, Dec...",
-   "fix": "Select Date[Month] in the Data pane, then Column tools > Sort by column > MonthNo."
+   "problem": "The decomposition tree shows no + button.",
+   "fix": "Add at least one field to **Explain by**, then hover just right of the SalesAmount bubble; the + appears on hover."
   },
   {
-   "problem": "The matrix shows only years, no months.",
-   "fix": "Hover the matrix and click the forked-arrow 'Expand all down one level' icon, or right-click a year > Expand > Entire level."
+   "problem": "The Forecast section is missing even with Calendar[Date] on the axis.",
+   "fix": "Forecast works on **Line chart** only, with a continuous date axis. Check **Format visual** > **X-axis** > **Type** is **Continuous**, and that there is no field in the Legend or Small multiples well."
   }
  ],
  "recap": [
-  "Explain time intelligence and why it needs a complete, marked Date table.",
-  "Write Sales YTD and Sales MTD with TOTALYTD and TOTALMTD.",
-  "Shift dates with SAMEPERIODLASTYEAR and DATEADD to get Sales LY and Sales Prev Month.",
-  "Turn comparisons into YoY % and MoM % safely with VAR and DIVIDE.",
-  "Build a sliding window with DATESINPERIOD for Rolling 3M.",
-  "Read the total rows of time measures correctly ('as of the last date in the row')."
+  "Colour table cells with rules (using Number, not Percent), data bars and icons, all from a field's dropdown in the wells.",
+  "Build KPI and gauge visuals against Targets with a 2025 page filter.",
+  "Use a combo chart with a secondary axis, a waterfall that builds the year from quarters, and the Tooltips well.",
+  "Add average, constant, min, max and median lines from the Analytics pane, and a trend line and forecast on a continuous date axis.",
+  "Repeat a chart per region with small multiples and break a total down with a decomposition tree.",
+  "Create a field parameter with the New parameter > Fields dialog so viewers can switch the metric."
  ],
- "next": "Day 11 makes the report look professional: conditional formatting on Sales vs Target %, KPI and gauge visuals, a waterfall of growth vs last year (using today's Sales LY), the Analytics pane, small multiples, themes and a field parameter.",
+ "next": "Day 11 is about moving through detail: drilling down the Year > Quarter > Month hierarchy from Day 4, a Store Details drill-through page reached from today's Targets table, and a report page tooltip on today's Explore chart.",
  "resources": [
   {
-   "title": "Time intelligence functions (DAX reference)",
-   "url": "https://learn.microsoft.com/dax/time-intelligence-functions-dax"
+   "title": "Apply conditional formatting in tables and matrices",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/desktop-conditional-table-formatting"
   },
   {
-   "title": "Set and use date tables in Power BI Desktop",
-   "url": "https://learn.microsoft.com/power-bi/transform-model/desktop-date-tables"
+   "title": "Create key performance indicator (KPI) visualizations",
+   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-kpi"
   },
   {
-   "title": "DATESINPERIOD function",
-   "url": "https://learn.microsoft.com/dax/datesinperiod-function-dax"
+   "title": "Create and view decomposition tree visuals",
+   "url": "https://learn.microsoft.com/power-bi/visuals/power-bi-visualization-decomposition-tree"
   },
   {
-   "title": "SAMEPERIODLASTYEAR function",
-   "url": "https://learn.microsoft.com/dax/sameperiodlastyear-function-dax"
+   "title": "Let report readers use field parameters to change visuals",
+   "url": "https://learn.microsoft.com/power-bi/create-reports/power-bi-field-parameters"
   }
  ]
 }
